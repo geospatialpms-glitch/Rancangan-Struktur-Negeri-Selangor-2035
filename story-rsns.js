@@ -1,0 +1,264 @@
+'use strict';
+const pdfUrl='https://drive.google.com/file/d/19VA8PXdJJ-dIYwDzwRsj-fDcd4sYFdG7/view';
+const videoUrl='https://drive.google.com/file/d/1-cQJPc0D0U0UAfq5MdXUqH3vNg7Ly9K8';
+const chapters=[
+{n:1,title:'Pengenalan',short:'Pengenalan',range:[19,27],intro:'Definisi, fungsi, kerangka perundangan, kawasan kajian dan proses penyediaan RS Negeri Selangor 2035 (Pengubahan).',topics:[
+['1.1','Pengenalan','RS Negeri Selangor 2035 asal diwartakan pada 2 Februari 2017 (No. Warta 301). Pengubahan mengambil kira keperluan kajian berkala, trend pembangunan dan agenda perancangan baharu.',19],
+['1.1.1','Definisi Rancangan Struktur','Pernyataan bertulis dasar dan cadangan strategik pemajuan serta penggunaan tanah, persekitaran, perhubungan dan lalu lintas, kesejahteraan dan pertumbuhan ekonomi.',19],
+['1.1.2','Fungsi Rancangan Struktur','Tujuh fungsi: memenuhi keperluan statutori; menterjemahkan dasar baharu; melengkapkan sistem RFN–RS–RT; membentuk matlamat dan dasar; menyelaras keputusan kerajaan/swasta; menyediakan rangka kerja RT; memasukkan perkara yang ditentukan JPN/MPFN.',20],
+['1.1.3','Kerangka perundangan dan keperluan pengubahan','Subseksyen 8(1), 11(1) dan 11(2) Akta 172 menjadi kerangka penyediaan dan pengubahan seperti yang diterangkan dalam dokumen. Keperluan turut mengambil kira agenda baharu global, nasional dan negeri.',21],
+['1.2','Kawasan Kajian','Seluruh Negeri Selangor di pantai barat Semenanjung Malaysia; bersempadan Perak, Pahang, Negeri Sembilan serta Wilayah Persekutuan Kuala Lumpur dan Putrajaya.',23],
+['1.3','Proses Penyediaan RS Negeri Selangor 2035 (Pengubahan)','Empat peringkat: penetapan semula matlamat/teras/hala tuju; penyediaan draf; kelulusan dan pewartaan; pengemaskinian sistem LPFNS.',26]]},
+{n:2,title:'Keperluan Pengubahan RS Negeri Selangor 2035',short:'Keperluan Pengubahan',range:[31,76],intro:'Dapatan pemantauan rancangan asal, penerapan agenda perancangan, senario penduduk dan ekonomi, perubahan guna tanah serta projek dan isu utama.',topics:[
+['2.1','Laporan Pemantauan dan Penilaian Outcome (LPPO)','LPPO mengukur pencapaian dasar selepas pewartaan 2017, menilai pelaksanaan inisiatif, indikator serta keberhasilan.',31],
+['2.1.1','Status Pelaksanaan Keseluruhan Dasar','64 daripada 70 dasar dikekalkan, 3 perlu ditambah baik dan 3 tidak lagi relevan. Status pelaksanaan inisiatif: 358 telah dilaksana, 34 belum dan 2 tidak lagi diguna pakai. Penilaian status inisiatif: 368 kekal, 65 ditambah baik, 14 dikeluarkan.',31],
+['2.1.2','Pencapaian dan Penilaian Outcome Dasar','Penilaian melibatkan 70 dasar, 447 inisiatif, 104 indikator dan 51 keberhasilan. Angka ini merujuk rancangan asal yang dinilai, bukan jumlah dasar baharu.',32],
+['2.1.3','Penilaian Hala Tuju Pembangunan Spatial','Peta cadangan RT dan projek Rancangan Selangor Pertama dinilai untuk menyelaras hala tuju spatial seluruh daerah dan PBT.',33],
+['2.2','Penerapan Agenda Perancangan','Dasar RS diselaraskan dengan agenda perancangan global, nasional dan negeri.',34],
+['2.2.1','Peringkat Global','Agenda 2030 (SDG), Agenda Perbandaran Baharu, dan rangka kerja pembangunan mampan, daya tahan dan kesejahteraan.',34],
+['2.2.2','Peringkat Nasional','Dokumen mengenal pasti 20 dasar/polisi nasional termasuk RFN4, RMKe-12, Dasar Perbandaran Negara Kedua dan Dasar Perancangan Fizikal Desa Negara.',38],
+['2.2.3','Peringkat Negeri','Lapan dasar/polisi negeri diterapkan, termasuk Rancangan Selangor Pertama. Isu bandar pintar, daya tahan, ekonomi dan data raya turut diberikan perhatian.',56],
+['2.3','Trend Pembangunan Negeri Selangor','Profil penduduk, pertumbuhan ekonomi dan guna tanah 2022 digunakan sebagai konteks pengubahan.',61],
+['2.3.1','Senario Semasa Penduduk dan Pertumbuhan Ekonomi','Pada 2022: 7,050,300 penduduk, sumbangan KDNK negara 25.5%, KDNK RM384.9 bilion dan pertumbuhan KDNK 11.9%.',62],
+['2.3.2','Guna Tanah Negeri Selangor 2022','Rajah 2.2 menunjukkan 568,229.07 ha bukan tepu bina (71.73%) dan 223,887.02 ha tepu bina (28.27%).',68],
+['2.4','Isu, Cabaran dan Potensi Pembangunan Baharu','Tujuh isu utama: perubahan iklim, kesesakan lalu lintas, jaminan bekalan makanan, ekonomi digital, perancangan bandar pasca-COVID, penubuhan SUO dan pertumbuhan IMT-GT.',71],
+['2.5','Projek Utama','Tujuh projek utama disenaraikan: IDRISS, ZPE SMG, SABDA, SARP, KLIA Aeropolis, ECRL dan Kompleks Sukan Shah Alam.',74]]},
+{n:3,title:'Parameter Perancangan RS Negeri Selangor 2035 (Pengubahan)',short:'Parameter Perancangan',range:[79,100],intro:'Kepentingan Selangor dalam konteks nasional, aspirasi kerajaan negeri, potensi dan isu strategik serta unjuran sehingga 2035.',topics:[
+['3.1','Dasar Pembangunan Berkualiti (Quality Growth) dan Peduli Rakyat','Perancangan mengutamakan pertumbuhan berkualiti, kesejahteraan masyarakat, pemeliharaan alam sekitar dan kejiranan hijau.',79],
+['3.2','Kepentingan Selangor di Peringkat Negara','Kedudukan sebagai penyumbang utama ekonomi negara dan peranan Pelabuhan Klang, pelaburan serta jaringan perhubungan.',80],
+['3.3','Hala Tuju Perancangan dan Pembangunan Selangor','Penyelarasan strategi pembangunan negeri dengan dasar kerajaan serta keperluan rakyat dan ekonomi.',82],
+['3.4','Potensi Pembangunan dan Isu-isu Strategik','Potensi dan cabaran dilihat dari tiga aspek: ekonomi, sosial dan fizikal.',83],
+['3.4.1','Potensi Pembangunan','Potensi ekonomi termasuk akuakultur dan industri; sosial meliputi kejiranan hijau dan teknologi mampan; fizikal merangkumi pembaharuan semula bandar dan guna tanah yang seimbang.',83],
+['3.5','Unjuran','Semua unjuran Bab 3.5 berasaskan RS Negeri Selangor 2035 yang diwartakan pada 2017, bukan angka sebenar tahun terkini.',85],
+['3.5.1','Unjuran Penduduk dan Sumber Manusia','Jumlah penduduk diunjur 9.0 juta pada 2035; KPPT 2.0%. Kadar penyertaan tenaga buruh diunjur 78.5%. Rujuk Jadual 3.1–3.3.',85],
+['3.5.2','Unjuran Asas Ekonomi','Unjuran KDNK meningkat menerusi sektor perkhidmatan, pembuatan, pembinaan, pertanian dan sektor lain. Rujuk Jadual 3.4.',87],
+['3.5.3','Unjuran Keperluan Tanah Perindustrian','Keperluan tanah perindustrian 2035 diunjur 24,291 ha; penyediaan kawasan strategik dengan infrastruktur menjadi cabaran. Jadual 3.5.',89],
+['3.5.4','Unjuran Keperluan Ruang Lantai Perniagaan','45,800,205 m² diperlukan menjelang 2035. Petaling merekodkan keperluan tertinggi (31.95%). Jadual 3.6.',90],
+['3.5.5','Unjuran Kedatangan Pelancong','23,677,547 kedatangan pelancong diunjurkan bagi 2035 pada pertumbuhan 6% setahun. Jadual 3.7.',91],
+['3.5.6','Unjuran Keperluan Perumahan','598,562 unit rumah baharu diperlukan menurut Jadual 3.8. Dasar MM1 P1 membundarkan sasaran kepada 600,000 unit tambahan.',92],
+['3.5.7','Unjuran Kemudahan Masyarakat','Jadual 3.9–3.14 meliputi sekolah, bomba, polis, kesihatan, tanah perkuburan dan rekreasi; unjuran perlu diperhalus pada peringkat RT.',93],
+['3.5.8','Unjuran Pertanian, Perhutanan dan Perlombongan','Kawasan pertanian diunjur 268,601 ha pada 2035; tanaman padi diunjur kekal 18,610 ha. Rujuk Jadual 3.15–3.16 bagi tanaman dan HSK.',99]]},
+{n:4,title:'Hala Tuju Strategik dan Konsep Pembangunan',short:'Hala Tuju & Konsep',range:[103,116],intro:'Matlamat Selangor Negeri Produktif, Progresif dan Pintar diterjemah melalui tiga teras, 17 hala tuju strategik dan konsep pembangunan spatial.',topics:[
+['4.1','Matlamat Pembangunan','Produktif: ekonomi, tenaga kerja dan pengurusan sumber; progresif: sosioekonomi dan persekitaran; pintar: pembangunan spatial, infrastruktur dan pengurusan pentadbiran.',103],
+['4.2','Teras Pembangunan dan Hala Tuju Strategik','Teras 1 mempunyai 5 hala tuju, Teras 2 mempunyai 6, dan Teras 3 mempunyai 6 seperti perincian halaman 105–107.',105],
+['4.3','Konsep dan Strategi Pembangunan Tertumpu Wilayah Bandar dan Separa Bandar','Mengkhususkan fungsi bandar dan kawasan pengaruhnya untuk menyelaraskan pembangunan fizikal serta ekonomi.',108],
+['4.3.1','Strategi dan Zon Pembangunan Negeri Selangor','Konsep adalah indikatif dan pembangunan lot terperinci tertakluk kepada RT berkuat kuasa. Zon meliputi perbandaran, sumberjaya dan KSAS, tanaman padi, pertanian, tanah gambut dan persisiran pantai.',112],
+['4.3.2','Pusat Pertumbuhan Strategik','Sembilan pusat pertumbuhan dikenal pasti sebagai nodus pertumbuhan ekonomi. Pengkhususan fungsi mendukung penyediaan infrastruktur dan kemudahan.',115]]},
+{n:5,title:'Dasar-dasar RS Negeri Selangor 2035 (Pengubahan)',short:'Dasar & Inisiatif',range:[119,431],intro:'73 dasar dan 534 inisiatif pelaksanaan seperti ringkasan rasmi WARTA, disusun mengikut teras, hala tuju strategik dan agensi pelaksana.',topics:[
+['5.1','Pengenalan','Struktur pembacaan: teras pembangunan → hala tuju strategik → dasar → inisiatif pelaksanaan. Agensi utama dibahagikan kepada perancangan, pelaksanaan serta penguatkuasaan & pemantauan.',119],
+['5.2','Teras 1: Ke Arah Negeri Dinamik, Maju dan Berdaya Saing','11 dasar dan 78 inisiatif, merangkumi ekonomi dan modal insan, perindustrian, pelancongan, ICT, serta pelabuhan dan lapangan terbang.',126],
+['5.2.1','Pembangunan Ekonomi dan Modal Insan','Dasar BM1–BM3: ekonomi digital, pendapatan penduduk dan pembangunan modal insan.',128],
+['5.2.2','Pembangunan Aktiviti Perindustrian','Dasar BM4–BM6: teknologi tinggi, industri kelompok dan industri kecil serta sederhana.',141],
+['5.2.3','Pembangunan Pelancongan','Dasar BM7–BM8: produk pelancongan dan kemudahan sokongan.',154],
+['5.2.4','Pengukuhan Teknologi Maklumat dan Komunikasi (ICT)','Dasar BM9: jaringan jalur lebar dan infrastruktur digital.',164],
+['5.2.5','Pembangunan Pelabuhan (Air dan Darat) dan Lapangan Terbang','Dasar BM10–BM11: pelabuhan dan hab penerbangan.',168],
+['5.3','Teras 2: Ke Arah Negeri Mampan dan Berdaya Tahan','36 dasar dan 281 inisiatif, merangkumi perbandaran/desa, pertanian, KSAS/warisan, kualiti alam sekitar, saliran/sisa, teknologi hijau dan bandar pintar.',178],
+['5.3.1','Pembangunan Perbandaran dan Petempatan Desa','Dasar MP1–MP11: pertumbuhan perbandaran, sempadan bandar, TOD, kawasan industri dan petempatan.',182],
+['5.3.2','Pembangunan Pertanian','Dasar MP12–MP15: kawasan pertanian utama, produktiviti, industri asas tani dan pertanian bandar.',238],
+['5.3.3','Pengurusan Kawasan Sensitif Alam Sekitar, Sumber Semula Jadi dan Warisan','Dasar MP16–MP23: KSAS, hutan, hidupan liar, perlombongan, pesisiran, sumber air dan warisan.',256],
+['5.3.4','Kualiti Alam Sekitar','Dasar MP24–MP25: kualiti alam sekitar dan pengurusan secara holistik.',291],
+['5.3.5','Sistem Saliran Serta Pengurusan Sisa Kumbahan, Pepejal dan Toksik','Dasar MP26–MP31: lembangan sungai, saliran, pembetungan serta pengurangan dan pengurusan sisa.',298],
+['5.3.6','Pengaplikasian Teknologi Hijau, Bandar Rendah Karbon dan Bandar Pintar','Dasar MP32–MP36: teknologi hijau, risiko bencana, SUO, LUO dan bandar pintar.',324],
+['5.4','Teras 3: Ke Arah Negeri Cekap Sumber dan Berdaya Huni','26 dasar dan 175 inisiatif menurut ringkasan WARTA; perumahan, kemudahan masyarakat, pengangkutan, air dan utiliti.',344],
+['5.4.1','Pembangunan Perumahan','Dasar MM1–MM6: perumahan mengikut keperluan, mampu milik, mampu sewa, kejiranan hijau dan setinggan.',347],
+['5.4.2','Kemudahan Masyarakat, Rekreasi dan Sukan','Dasar MM7–MM14: pendidikan, kesihatan, keselamatan, keagamaan, kebajikan, pusat komuniti dan rekreasi.',365],
+['5.4.3','Perhubungan dan Pengangkutan','Dasar MM15–MM19: pengurusan permintaan perjalanan, pengangkutan awam, kemudahan sokongan, kemudahsampaian dan keselamatan jalan.',387],
+['5.4.4','Bekalan Air','Dasar MM20–MM24: kualiti air mentah, simpanan, skim bekalan, air terawat dan NRW.',408],
+['5.4.5','Penyediaan Bekalan Utiliti','Dasar MM25–MM26: bekalan tenaga elektrik dan gas asli.',424]]},
+{n:6,title:'Pelan Strategik Guna Tanah RS Negeri Selangor 2035 (Pengubahan)',short:'Pelan Strategik Guna Tanah',range:[434,445],intro:'Terjemahan spatial dasar dan inisiatif dalam bentuk pelan indikatif, berdasarkan kawasan berhalangan, asas strategik serta komponen guna tanah.',topics:[
+['6.1','Pengenalan','Pelan strategik memandu RT/RKK, hala tuju pelaburan dan kawalan perancangan. Cadangan per lot tetap dirujuk kepada RT berkuat kuasa.',434],
+['6.2','Pelan Kesesuaian dan Halangan Pembangunan','Teknik tapisan menggunakan empat kategori utama: tepu bina (termasuk komited), KSAS, pertanian produktif serta kemudahan infrastruktur dan utiliti.',434],
+['6.3','Asas Pembentukan Pelan Strategik Guna Tanah','Tiga komponen strategik: konsep pembangunan tertumpu wilayah bandar/separa bandar, asas strategik, serta dasar dan inisiatif. Lima asas strategik diterangkan dalam Bab 6.',435],
+['6.4','Pelan Strategik Guna Tanah','Lima komponen utama: guna tanah utama, pusat pertumbuhan ekonomi, KSAS, pengangkutan dan perhubungan, serta infrastruktur dan utiliti.',438]]},
+{n:7,title:'Pengurusan, Pelaksanaan dan Pemantauan RS Negeri Selangor 2035 (Pengubahan)',short:'Pengurusan & Pemantauan',range:[448,471],intro:'Kerangka organisasi perancangan, tadbir urus pintar, cadangan mekanisme pelaksanaan serta pemantauan dasar dan inisiatif.',topics:[
+['7.1','Pengenalan','Pelaksanaan RS melibatkan penyelarasan peringkat negeri dan tempatan serta peranan pelbagai agensi.',448],
+['7.2','Struktur Organisasi Perancangan Bandar dan Desa Negeri Selangor','Tiga peringkat: Persekutuan (MPFN, MNKT, MTN), negeri (MMKN, JPNS, PLANMalaysia Selangor, agensi pelaksana), tempatan (PBT dan PDT).',449],
+['7.3','Urus Tadbir Perancangan Negeri Cekap dan Pintar','Dua pendekatan: amalan mesra pelabur dan memudahkan perniagaan, serta pelaksanaan State Urban Observatory (SUO).',460],
+['7.3.1','Pelaksanaan Amalan Mesra Pelabur dan Memudahkan Perniagaan','SPEED Selangor, penyelarasan proses kelulusan, Pusat Sehenti, insentif dan pengurangan birokrasi dengan KPI masa kelulusan dan kepuasan pelabur.',461],
+['7.3.2','Pelaksanaan State Urban Observatory (SUO)','Hab data bersepadu untuk pengumpulan data, analisis pintar, perancangan berasaskan bukti, pemantauan dan penilaian.',462],
+['7.4','Perancangan Pengurusan dan Pelaksanaan','Pelaksanaan melalui JPNS dan PLANMalaysia Selangor, dengan penyelarasan peranan PBT dan agensi teknikal.',463],
+['7.4.1','Cadangan Penubuhan Jawatankuasa Pelaksanaan dan Pemantauan','Jawatankuasa kecil di bawah JPNS, dicadang dipengerusikan Setiausaha Kerajaan Negeri dengan PLANMalaysia Selangor sebagai setiausaha.',464],
+['7.4.2','Dasar RS dalam Konteks Pentadbiran Kerajaan Negeri','Dasar RS perlu dirujuk dalam pentadbiran kerajaan negeri sebagai panduan penyelarasan dasar dan pembangunan.',466],
+['7.4.3','Pengukuhan Pihak Berkuasa Tempatan dan Agensi-agensi Pemantau','Pengukuhan fungsi PBT dan agensi termasuk bandar pintar, Urban Observatory, pelaburan serta pemudah cara pembangunan dan kitar semula.',467],
+['7.4.4','Menguatkuasakan Pemakaian Seksyen 20A Akta 172','Dokumen menghuraikan keperluan agensi kerajaan berunding dengan JPN mengenai aktiviti pemajuan yang dicadangkan di negeri.',471],
+['7.5','Pemantauan Rancangan Struktur','Tiga pengukuran: pencapaian, pematuhan serta pengawalan dan penguatkuasaan. Pemantauan berkala setiap lima tahun selepas pewartaan.',471]]}
+];
+const maps=[
+{id:'kawasan-kajian',title:'Kawasan Kajian',ref:'Rajah 1.1',page:25,bab:1},
+{id:'guna-tanah-2022',title:'Guna Tanah Negeri Selangor 2022',ref:'Rajah 2.3',page:70,bab:2},
+{id:'konsep-pembangunan',title:'Konsep Pembangunan RS Negeri Selangor 2035 (Pengubahan)',ref:'Rajah 4.1',page:111,bab:4},
+{id:'strategi-zon',title:'Strategi dan Zon Pembangunan Negeri Selangor',ref:'Rajah 4.2',page:113,bab:4},
+{id:'kesesuaian-halangan',title:'Pelan Kesesuaian dan Halangan Pembangunan',ref:'Rajah 6.1',page:436,bab:6},
+{id:'pelan-strategik-guna-tanah',title:'Pelan Strategik Guna Tanah',ref:'Rajah 6.3',page:445,bab:6},
+{id:'struktur-pemantauan',title:'Jawatankuasa Pelaksanaan dan Pemantauan Rancangan Struktur',ref:'Rajah 7.3',page:465,bab:7}
+];
+const pillars=[
+{key:'BM',class:'t1',title:'Ke Arah Negeri Dinamik, Maju dan Berdaya Saing',num:1,count:11,init:78,parts:[30,24,24],directions:[
+[1,3,'Peningkatan daya saing dan pelonjakan ekonomi ke arah negeri berpendapatan tinggi'],[4,6,'Penumpuan industri keberhasilan tinggi dan Industri 4.0'],[7,8,'Peningkatan potensi pelancongan dan kemudahan sokongan'],[9,9,'Pemerkasaan infrastruktur digital'],[10,11,'Pengukuhan peranan hab perdagangan dan pengangkutan utama']]},
+{key:'MP',class:'t2',title:'Ke Arah Negeri Mampan dan Berdaya Tahan',num:2,count:36,init:281,parts:[151,44,86],directions:[
+[1,11,'Pengukuhan pengurusan pertumbuhan perbandaran'],[12,15,'Pembangunan pertanian dan jaminan bekalan makanan'],[16,23,'Pemuliharaan KSAS, sumber semula jadi dan warisan'],[24,25,'Peningkatan kualiti alam sekitar'],[26,31,'Peningkatan sistem saliran dan pengurusan sisa'],[32,36,'Pengaplikasian teknologi hijau dalam tenaga, air, bangunan, sisa dan pengangkutan']]},
+{key:'MM',class:'t3',title:'Ke Arah Negeri Cekap Sumber dan Berdaya Huni',num:3,count:26,init:175,parts:[99,47,29],directions:[
+[1,6,'Perumahan mencukupi, mampu milik, berkualiti dan selamat'],[7,10,'Kemudahan pendidikan, kesihatan dan keselamatan'],[11,14,'Kemudahan keagamaan, awam, rekreasi dan sukan yang inklusif'],[15,19,'Sistem pengangkutan bersepadu, berkualiti, efisien dan mampan'],[20,24,'Bekalan air mencukupi dan bersih'],[25,26,'Bekalan utiliti mencukupi, boleh dipercayai dan efisien']]}
+];
+const projects=[
+['IDRISS','Wilayah Pembangunan Bersepadu di Selangor Selatan','Sepang dan Kuala Langat · 40,000 ekar','Pembangunan pelaburan swasta bersepadu, disokong kemudahan dan insentif negeri serta Persekutuan.',74],
+['ZPE SMG','Zon Pembangunan Ekonomi Selangor Maritime Gateway','56 km Sungai Klang · 27,960 ha','Dua zon utama dari hulu ke hilir sungai, termasuk pulau-pulau di sekitarnya; pelan induk, IWRM dan pembangunan riverfront.',74],
+['SABDA','Kawasan Pembangunan Sabak Bernam','Sabak Bernam · 99,262.63 ha','Lima teras: pertanian, industri, pelancongan, infrastruktur dan kemudahan awam; anggaran 3,600 peluang pekerjaan dan RM248 juta hasil setahun.',75],
+['SARP','Pelan Penjanaan Semula Lapangan Terbang Subang','LTSAAS · 2023–2027 (jangka masa dokumen)','Tujuh komponen termasuk aeroangkasa, MRO, penyelidikan dan pembangunan, GA, BA, UAM dan penerbangan komersial serantau.',75],
+['KLIA Aeropolis','KLIA Aeropolis','100 km² · 2015–2030 (jangka masa dokumen)','Tiga kluster teras: kargo udara dan logistik, aeroangkasa dan penerbangan, MICE dan leisure.',75],
+['ECRL','East Coast Rail Link','Lima stesen di Selangor','ITT Gombak, Bandar Serendah, Puncak Alam, Kapar dan Jalan Kastam.',76],
+['KSSA','Pembangunan Kompleks Sukan Shah Alam','Shah Alam · 2022–2026 (jangka masa dokumen)','Penjanaan ekonomi setempat, mitigasi banjir dan penambahbaikan aliran trafik melalui LRT3.',76]
+];
+const regions=[
+['IDRISS','Kuala Langat dan Sepang',[2.78,101.58],10,'#a7353f'],
+['ZPE SMG','Sungai Klang',[3.044,101.445],11,'#a87c29'],
+['SABDA','Sabak Bernam',[3.675,100.985],10,'#62856d'],
+['SGKV','Selangor Greater Klang Valley',[3.0738,101.5183],10,'#7c739d']
+];
+const pop=[['Sabak Bernam',137.6,167.6,207.8,225.0],['Kuala Selangor',268.3,304.7,340.8,369.0],['Hulu Selangor',275.2,327.5,382.4,414.0],['Gombak',942.6,1127.3,1271.8,1377.1],['Hulu Langat',1431.2,1553.9,1662.5,1800.2],['Petaling',2091.7,2201.3,2335.8,2529.2],['Klang',1073.4,1142.6,1188.7,1287.1],['Kuala Langat',323.4,373.2,423.9,459.0],['Sepang',337.2,418.9,498.7,540.0]];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const source=(page,extra='')=>'<p class="source-note">Sumber: WARTA RS Negeri Selangor 2035 (Pengubahan), PDF hlm. '+esc(page)+'. '+esc(extra)+'</p>';
+const readBtn=(n,p,label='Baca halaman sumber →')=>'<button class="text-btn" data-action="page" data-bab="'+n+'" data-page="'+p+'">'+esc(label)+'</button>';
+const grid=(items,cls='cols-3')=>'<div class="grid '+cls+'">'+items.join('')+'</div>';
+const card=(title,desc)=>'<article class="card"><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p></article>';
+const metric=(v,label,note='')=>'<article class="card metric"><span>'+esc(label)+'</span><strong>'+esc(v)+'</strong>'+(note?'<small>'+esc(note)+'</small>':'')+'</article>';
+const mapsFor=n=>'<div class="map-grid">'+maps.filter(m=>m.bab===n).map(m=>'<button type="button" class="card map-card" data-action="map" data-id="'+m.id+'"><img src="assets/pelan/'+m.id+'.jpg" loading="lazy" alt="'+esc(m.title)+'"><h3>'+esc(m.title)+'</h3><small>'+m.ref+' · PDF hlm. '+m.page+' · Lihat pelan penuh ↗</small></button>').join('')+'</div>';
+const head=t=>'<h3 class="subhead">'+esc(t)+'</h3>';
+const topics=c=>head('Perincian kandungan bab')+'<div class="topic-grid">'+c.topics.map(t=>'<article class="card topic"><h3><span>'+esc(t[0])+'</span>'+esc(t[1])+'</h3><p>'+esc(t[2])+'</p>'+readBtn(c.n,t[3])+'</article>').join('')+'</div>';
+const bar=(label,v,display,max=100)=>'<div class="bar-row"><span>'+esc(label)+'</span><div class="track" aria-hidden="true"><div class="fill" style="width:'+Math.max(0,Math.min(100,v/max*100))+'%"></div></div><strong>'+esc(display)+'</strong></div>';
+function renderPillars(details=true){
+ return grid(pillars.map(t=>'<article class="card pillar '+t.class+'"><span class="eyebrow">Teras '+t.num+'</span><h3>'+esc(t.title)+'</h3>'+(details?'<ul>'+t.directions.map(v=>'<li>'+esc(v[2])+'</li>').join('')+'</ul>':'')+'<div class="pill-stats"><span>'+t.directions.length+' Hala Tuju</span><span>'+t.count+' Dasar</span><span>'+t.init+' Inisiatif</span></div></article>'));
+}
+function renderRegion(){
+ return '<div class="split"><div class="region-list">'+regions.map((r,i)=>'<button class="region '+(i===0?'active':'')+'" data-action="region" data-index="'+i+'"><strong>'+esc(r[0])+'</strong><small>'+esc(r[1])+'</small></button>').join('')+'<p class="source-note">Lokasi titik merupakan indikatif, bukan sempadan wilayah rasmi. Rujuk BM1 P7 (PDF hlm. 132) dan Bab 6 (PDF hlm. 442) untuk perincian.</p></div><div class="interactive-map" id="regional-map" aria-label="Peta empat wilayah pembangunan ekonomi"></div></div>';
+}
+function chapterBody(c){
+ const sub=topics(c);
+ switch(c.n){
+ case 1:return grid([metric('792,116.09 ha','Keluasan negeri'),metric('9','Daerah'),metric('54','Mukim'),metric('12','Pihak Berkuasa Tempatan')],'cols-4')+mapsFor(1)+source('23–25')+head('Sembilan daerah pentadbiran')+'<div class="grid cols-3">'+pop.map(r=>'<div class="card" style="padding:13px 18px"><strong>'+esc(r[0])+'</strong></div>').join('')+'</div>'+head('Proses penyediaan dan pewartaan')+'<div class="process">'+[
+ ['Peringkat 1','Penetapan semula matlamat, hala tuju dan teras','Semakan aspirasi negeri dan agenda perancangan.'],
+ ['Peringkat 2','Penyediaan draf pengubahan','Semakan dasar, inisiatif, agensi, pelan dan indikator.'],
+ ['Peringkat 3','Kelulusan dan pewartaan','JPNS: 10 Jun 2025; persetujuan MMKN: 17 Oktober 2025; Warta: 19 Mac 2026.'],
+ ['Peringkat 4','Pengemaskinian sistem LPFNS','Penyesuaian data GIS, dasar, inisiatif, keberhasilan, indikator dan sasaran.']
+ ].map(t=>'<article class="card step"><span>'+t[0]+'</span><h3>'+t[1]+'</h3><p>'+t[2]+'</p></article>').join('')+'</div>'+source('3, 26–27')+sub;
+ case 2:return head('Penilaian Rancangan Struktur asal')+grid([metric('64 / 70','Dasar dikekalkan','3 ditambah baik · 3 tidak lagi relevan'),metric('447','Inisiatif dinilai (LPPO)','368 kekal, 65 ditambah baik, 14 dikeluarkan'),metric('358','Inisiatif telah dilaksana','34 belum; 2 tidak lagi diguna pakai'),metric('104','Indikator penilaian','51 keberhasilan')],'cols-4')+source('31–32','Angka ini ialah penilaian rancangan asal; bukan jumlah pengubahan 2026.')+head('Profil sosioekonomi 2022')+grid([metric('7,050,300','Penduduk 2022','5,345,454 pada 2010'),metric('RM384.9 bilion','KDNK 2022','Pertumbuhan 11.9%'),metric('25.5%','Sumbangan KDNK Negara','2022'),metric('RM9,983','Pendapatan penengah isi rumah','2022')],'cols-4')+grid(['<article class="card"><h3>Guna tanah semasa 2022</h3><div class="land-fig"><div class="non-built" style="width:71.73%"></div><div class="built" style="width:28.27%"></div></div><div class="land-legend"><span><b>71.73%</b> Bukan tepu bina · 568,229.07 ha</span><span><b>28.27%</b> Tepu bina · 223,887.02 ha</span></div><p style="margin-top:12px">Pertanian: 284,637.29 ha (35.93%); hutan: 263,017.75 ha (33.20%).</p>'+source('68','Rajah 2.1–2.2.')+'</article>','<article class="card"><h3>Sumbangan sektor kepada KDNK 2022</h3><div class="bar-chart">'+[['Perkhidmatan',60.60],['Pembuatan',30.50],['Pembinaan',4.70],['Pertanian',1.30],['Perlombongan & pengkuarian',0.20]].map(v=>bar(v[0],v[1],v[1].toFixed(2)+'%')).join('')+'</div>'+source('67')+'</article>'],'cols-2')+mapsFor(2)+head('Tujuh isu utama')+grid(['Perubahan iklim','Kesesakan lalu lintas','Jaminan bekalan makanan','Pengembangan ekonomi digital','Perancangan bandar pasca-COVID','Penubuhan Selangor Urban Observatory (SUO)','Pertumbuhan Segitiga Indonesia–Malaysia–Thailand (IMT-GT)'].map((s,i)=>'<article class="card"><h3 style="margin:0"><span class="proj-label">0'+(i+1)+' · </span>'+esc(s)+'</h3></article>'))+source('71–73')+head('Tujuh projek utama · 2.5')+grid(projects.map(p=>'<article class="card project-card"><span>'+esc(p[0])+'</span><h3>'+esc(p[1])+'</h3><p class="proj-label">'+esc(p[2])+'</p><p>'+esc(p[3])+'</p>'+readBtn(2,p[4])+'</article>'))+source('74–76','Jangka masa dan status merujuk maklumat dalam WARTA, bukan kemas kini status projek semasa.')+sub;
+ case 3:return '<div class="note-box">Unjuran di bawah merupakan unjuran asal daripada RS Negeri Selangor 2035 yang diwartakan pada tahun 2017 (rujuk seksyen 3.5), bukan data sebenar 2035.</div>'+grid([metric('9.0 juta','Penduduk 2035','Jadual 3.1'),metric('24,291 ha','Tanah perindustrian 2035','Jadual 3.5'),metric('45.8 juta m²','Ruang lantai perniagaan 2035','Jadual 3.6'),metric('598,562','Keperluan tambahan rumah','Jadual 3.8')],'cols-4')+'<article class="card projection-panel"><div class="chart-top"><h3>Unjuran penduduk mengikut daerah</h3><label>Tahun <select id="pop-year"><option>2020</option><option>2025</option><option>2030</option><option selected>2035</option></select></label></div><div class="bar-chart" id="pop-chart"></div>'+source('85','Jadual 3.1; unit ribu orang.')+'</article>'+head('Keperluan sektor menjelang 2035')+grid([metric('23.68 juta','Kedatangan pelancong','Jadual 3.7'),metric('78.5%','Penyertaan tenaga buruh','Jadual 3.2'),metric('268,601 ha','Kawasan pertanian','Jadual 3.15'),metric('18,610 ha','Kawasan tanaman padi','Jadual 3.15')],'cols-4')+sub;
+ case 4:return head('Matlamat pembangunan')+grid([card('Produktif','Ekonomi, tenaga kerja dan pengurusan sumber.'),card('Progresif','Sosioekonomi dan persekitaran.'),card('Pintar','Pembangunan spatial, infrastruktur dan pengurusan pentadbiran.')])+source('103–104')+head('Tiga teras pembangunan · 17 hala tuju strategik')+renderPillars()+source('105–107','Teras 3 mempunyai enam hala tuju seperti senarai terperinci halaman 344–346 walaupun perenggan ringkasan halaman 344 menyatakan lima.')+head('Konsep dan strategi pembangunan spatial')+mapsFor(4)+head('Enam zon pembangunan')+grid([card('Zon Perbandaran','Galakan pembangunan perbandaran dan pusat pertumbuhan.'),card('Zon Pengekalan Sumberjaya dan KSAS','Pemuliharaan kepelbagaian biologi, sumber dan kawasan sensitif.'),card('Zon Pengekalan Padi','Pengekalan kawasan Jelapang Padi IADA Barat Laut.'),card('Zon Pengekalan Pertanian','Pemeliharaan kawasan pertanian subur dan produktif.'),card('Zon Pemuliharaan Tanah Gambut','Pemuliharaan habitat tanah gambut.'),card('Zon Pemuliharaan Persisiran Pantai','Pengurusan dan pemuliharaan pesisiran secara mampan.')])+source('112–113')+sub;
+ case 5:return head('Ringkasan rasmi dasar dan inisiatif')+renderPillars(false)+grid(pillars.map(t=>'<article class="card"><h3>Teras '+t.num+' · Status inisiatif</h3><div class="bar-chart">'+[['Kekal',t.parts[0]],['Pindaan',t.parts[1]],['Baharu',t.parts[2]]].map(v=>bar(v[0],v[1],v[1]+'',t.init)).join('')+'</div></article>'))+source('120–121','Jumlah rasmi: 534 (280 kekal, 115 pindaan, 139 baharu).')+'<div class="note-box">Ringkasan WARTA menyatakan 534 inisiatif. Semakan automatik kod jadual terperinci memperoleh 536 rekod (78, 281, 177); angka Teras 3 memerlukan pengesahan lanjut. Paparan jumlah rasmi 534 dikekalkan. <button class="text-btn" data-action="count">Nota semakan →</button></div>'+head('Hab Dasar Interaktif')+'<div class="policy-top"><div id="policy-tabs" class="policy-tabs"><button class="tab active" data-action="filter" data-teras="all">Semua 73</button><button class="tab" data-action="filter" data-teras="BM">Teras 1</button><button class="tab" data-action="filter" data-teras="MP">Teras 2</button><button class="tab" data-action="filter" data-teras="MM">Teras 3</button></div><input type="search" id="policy-search" class="policy-search" aria-label="Cari dasar" placeholder="Cari kod, tajuk, inisiatif atau agensi…"></div><div class="policy-controls"><label for="direction-filter">Hala tuju:</label><select id="direction-filter"><option value="all">Semua hala tuju</option></select><small id="policy-count" aria-live="polite"></small></div><div id="policy-grid" class="grid cols-3"></div><div class="pagination" id="policy-pagination"><button class="btn outline" data-action="prev">← Sebelum</button><span id="page-label"></span><button class="btn outline" data-action="next">Seterusnya →</button></div>'+sub;
+ case 6:return head('Empat kategori halangan pembangunan')+grid([metric('487,610.42 ha','Kawasan tepu bina','Termasuk kawasan pembangunan komited'),metric('283,367.98 ha','Kawasan Sensitif Alam Sekitar','10 kategori KSAS'),metric('19,606.24 ha','Pertanian produktif','KPU, IADA Barat Laut, TKPM, ZIA dan Agropolitan'),metric('Infrastruktur','Kemudahan infrastruktur & utiliti','Lebuh raya, rel, lapangan terbang, pelabuhan dan utiliti')],'cols-4')+'<div class="note-box">Kategori tapisan boleh bertindih; keluasan ini tidak boleh dijumlahkan atau ditolak daripada keluasan negeri untuk menentukan baki potensi pembangunan. Tepu bina Bab 6 termasuk pembangunan komited dan berbeza daripada guna tanah tahun 2022.</div>'+head('Pelan rasmi')+mapsFor(6)+source('434–445')+head('Empat wilayah pembangunan ekonomi')+renderRegion()+head('Asas pembentukan pelan strategik')+grid(['Kerangka RFN: Strategi Pembangunan Serakan Tertumpu','Keadaan Fizikal','Zon-zon Pembangunan','Hierarki Pusat Pertumbuhan','Rangkaian Perhubungan'].map((t,i)=>'<article class="card"><span class="proj-label">Asas strategik '+(i+1)+'</span><h3>'+esc(t)+'</h3></article>'))+head('Lima komponen utama pelan')+grid(['Guna Tanah Utama','Pusat Pertumbuhan Ekonomi','Kawasan Sensitif Alam Sekitar','Pengangkutan dan Perhubungan','Infrastruktur dan Utiliti'].map(t=>card(t,'Rujuk perincian seksyen 6.4 dalam dokumen.')))+sub;
+ case 7:return head('Tiga peringkat organisasi perancangan')+grid([card('Persekutuan','MPFN, MNKT dan MTN.'),card('Negeri','MMKN, JPNS, PLANMalaysia Selangor serta jabatan dan agensi pelaksana.'),card('Tempatan','Pihak Berkuasa Tempatan (PBT) dan Pejabat Daerah dan Tanah (PDT).')])+head('Urus tadbir perancangan cekap dan pintar')+grid([card('Amalan mesra pelabur & Ease of Doing Business','SPEED Selangor menyelaras prosedur pembangunan dan meningkatkan kecekapan urusan.'),'<article class="card"><h3>State Urban Observatory (SUO)</h3><ul><li>Pengumpulan data bersepadu</li><li>Analisis pintar</li><li>Perancangan berasaskan bukti</li><li>Pemantauan dan penilaian</li></ul>'+readBtn(7,462)+'</article>'],'cols-2')+mapsFor(7)+head('Tiga komponen pemantauan')+grid([card('Pencapaian','Pengukuran indikator, sasaran dan unjuran pembangunan.'),card('Pematuhan','Pematuhan dasar, cadangan dan Pelan Strategik Guna Tanah melalui SISMAPS.'),card('Pengawalan & penguatkuasaan','Kawalan cadangan RS oleh PBT, LUAS, JAS dan agensi berkaitan.')])+source('449, 460–471')+sub;
+ }
+}
+$('#toc-grid').innerHTML=chapters.map(c=>'<a class="toc-item" href="#bab-'+c.n+'"><span class="num">0'+c.n+'</span><strong>'+esc(c.title)+'</strong></a>').join('');
+$('#story-chapters').innerHTML=chapters.map(c=>'<section class="chapter" id="bab-'+c.n+'"><div class="wide"><header class="chapter-head"><span class="chapter-label">BAB '+c.n+'</span><div><h2>'+esc(c.title)+'</h2><p>'+esc(c.intro)+'</p></div></header><div class="chapter-body">'+chapterBody(c)+source(c.range.join('–'))+'<div><button class="btn outline" data-action="page" data-bab="'+c.n+'" data-page="'+c.range[0]+'">Baca dokumen Bab '+c.n+' mengikut halaman →</button></div></div></div></section>').join('');
+const dialog=$('#detail-dialog'), dialogTitle=$('#dialog-title'), dialogBody=$('#dialog-body');
+let version=0, originFocus=null;
+function showDialog(title,html){
+ version++;dialogTitle.textContent=title;dialogBody.innerHTML=html;
+ if(!dialog.open){originFocus=document.activeElement;dialog.showModal();}
+ document.body.style.overflow='hidden';dialog.scrollTop=0;$('#close-dialog').focus();
+}
+dialog.addEventListener('close',()=>{version++;dialogBody.innerHTML='';document.body.style.overflow='';if(originFocus?.isConnected)originFocus.focus({preventScroll:true});});
+$('#close-dialog').addEventListener('click',()=>dialog.close());
+function pdfLink(label='Buka PDF WARTA asal ↗'){return '<a href="'+pdfUrl+'" class="btn outline" target="_blank" rel="noopener">'+esc(label)+'</a>'}
+function viewMap(id){
+ const m=maps.find(x=>x.id===id);if(!m)return;
+ showDialog(m.title,'<a href="assets/pelan/'+m.id+'.jpg" target="_blank" rel="noopener"><img class="map-full" loading="eager" src="assets/pelan/'+m.id+'.jpg" alt="'+esc(m.title)+'"></a><p class="source-note">'+m.ref+' · PDF hlm. '+m.page+' · PLANMalaysia Selangor</p><a class="btn primary" target="_blank" rel="noopener" href="assets/pelan/'+m.id+'.jpg">Buka imej resolusi penuh ↗</a>'+pdfLink());
+}
+function viewMedia(){
+ showDialog('Dokumen WARTA & Video','<div class="card doc-card"><img src="assets/theme/cover-rsns.jpg" alt="Muka depan dokumen RS Negeri Selangor 2035 (Pengubahan)"><div><h3>RS Negeri Selangor 2035 (Pengubahan)</h3><p>WARTA No. 1000, 19 Mac 2026 · 473 halaman.</p>'+pdfLink()+'</div></div><h3>Video RS Negeri Selangor 2035</h3><iframe class="video-frame" title="Video daripada Google Drive" src="'+videoUrl+'/preview" allow="autoplay; fullscreen" allowfullscreen></iframe><p class="source-note">Jika video tidak dimainkan, <a href="'+videoUrl+'/view" target="_blank" rel="noopener">buka melalui Google Drive ↗</a>.</p>');
+}
+const chapterCache={};
+async function readPage(n,page){
+ const c=chapters.find(c=>c.n===n);
+ if(!c)return;
+ const clamped=Math.min(c.range[1],Math.max(c.range[0],page));
+ showDialog('Bab '+n+' · Halaman '+clamped,'<p>Memuatkan kandungan dokumen…</p>');
+ const req=version;
+ try{
+ if(!chapterCache[n]){
+   const r=await fetch('bab-'+n+'.json');if(!r.ok)throw new Error(r.status);chapterCache[n]=await r.json();
+ }
+ if(version!==req)return;
+ const rows=chapterCache[n],p=rows.find(p=>p.page===clamped);if(!p)throw new Error('Halaman tidak tersedia');
+ const sel='<label>Halaman PDF <select id="page-select" data-bab="'+n+'">'+rows.map(r=>'<option value="'+r.page+'" '+(r.page===clamped?'selected':'')+'>'+r.page+'</option>').join('')+'</select></label>';
+ const toolbar='<div class="page-toolbar"><button class="btn outline" data-action="page" data-bab="'+n+'" data-page="'+(clamped-1)+'" '+(clamped===c.range[0]?'disabled':'')+'>← Sebelum</button>'+sel+'<button class="btn outline" data-action="page" data-bab="'+n+'" data-page="'+(clamped+1)+'" '+(clamped===c.range[1]?'disabled':'')+'>Seterusnya →</button></div>';
+ const m=maps.find(m=>m.page===clamped);
+ dialogBody.innerHTML=toolbar+'<p class="source-note">Lapisan teks diekstrak secara automatik; format lajur, jadual dan grafik boleh berbeza daripada dokumen asal. Untuk semakan rasmi, buka PDF.</p>'+(m?'<img class="map-full" src="assets/pelan/'+m.id+'.jpg" alt="'+esc(m.title)+'">':'')+'<pre class="page-text">'+esc(p.text||'Halaman ini mengandungi imej atau grafik tanpa lapisan teks. Rujuk PDF asal.')+'</pre>'+toolbar.replace('id="page-select"','id="page-select-bottom"')+pdfLink();
+ dialog.scrollTop=0;
+ }catch(e){if(version===req)dialogBody.innerHTML='<p>Halaman tidak dapat dimuatkan. Sila buka dokumen asal.</p>'+pdfLink();}
+}
+function getPillar(code){return pillars.find(p=>code.startsWith(p.key))}
+function getDirection(policy){
+ const t=getPillar(policy.code); const no=Number(policy.code.slice(t.key.length));
+ return t.directions.findIndex(r=>no>=r[0]&&no<=r[1])+1;
+}
+let filterTeras='all',filterDirection='all',policyPage=1;
+const perPage=12;
+function renderDirectionOptions(){
+ $('#direction-filter').innerHTML='<option value="all">Semua hala tuju</option>'+pillars.filter(t=>filterTeras==='all'||t.key===filterTeras).flatMap(t=>t.directions.map((d,i)=>'<option value="'+t.key+'-'+(i+1)+'">T'+t.num+' Hala Tuju '+(i+1)+' · '+esc(d[2])+'</option>')).join('');
+ $('#direction-filter').value='all';filterDirection='all';
+}
+function filterPolicies(){
+ const q=$('#policy-search').value.toLowerCase().trim();
+ let rows=RSNS_POLICY_DATA.filter(p=>{
+  const t=getPillar(p.code);
+  const search=[p.code,p.title,...p.initiatives.map(i=>[p.code,i.id,i.text,i.planning,i.execution,i.monitoring].join(' '))].join(' ').toLowerCase();
+  return (filterTeras==='all'||t.key===filterTeras)&&(filterDirection==='all'||filterDirection===t.key+'-'+getDirection(p))&&search.includes(q);
+ });
+ const max=Math.max(1,Math.ceil(rows.length/perPage));policyPage=Math.max(1,Math.min(policyPage,max));
+ $('#policy-count').textContent=rows.length+' dasar sepadan';
+ $('#policy-grid').innerHTML=rows.slice((policyPage-1)*perPage,policyPage*perPage).map(p=>{
+  const t=getPillar(p.code);
+  return '<button class="card policy-card" data-action="policy" data-code="'+esc(p.code)+'"><span class="badge '+t.class+'">'+esc(p.code)+' · Teras '+t.num+'</span><h3>'+esc(p.title)+'</h3><small>Hala Tuju '+getDirection(p)+' · '+p.initiatives.length+' rekod inisiatif</small><span>Lihat butiran →</span></button>'
+ }).join('')||'<div class="card empty">Tiada dasar yang sepadan dengan carian.</div>';
+ $('#page-label').textContent='Halaman '+policyPage+' / '+max;
+ $('[data-action="prev"]').disabled=policyPage<=1;
+ $('[data-action="next"]').disabled=policyPage>=max;
+}
+function viewPolicy(code){
+ const p=RSNS_POLICY_DATA.find(p=>p.code===code);if(!p)return;
+ const t=getPillar(p.code),dir=getDirection(p);
+ showDialog(p.code+' · '+t.title,'<div class="card"><span class="badge '+t.class+'">'+p.code+' · Hala Tuju '+dir+'</span><h3 style="margin-top:10px">'+esc(p.title)+'</h3><p>'+esc(t.directions[dir-1][2])+'</p><p class="source-note">PDF hlm. '+p.page+' · '+p.initiatives.length+' rekod inisiatif daripada jadual. '+readBtn(5,p.page,'Baca dasar dalam dokumen →')+'</p></div>'+p.initiatives.map(i=>'<article class="card initiative"><div class="initiative-head"><strong>'+esc(p.code+' '+i.id)+'</strong><small>PDF hlm. '+i.page+(i.endPage?'–'+i.endPage:'')+'</small></div><p>'+esc(i.text)+'</p><div class="agency-grid">'+[['Perancangan',i.planning],['Pelaksanaan',i.execution],['Penguatkuasaan & Pemantauan',i.monitoring]].map(a=>'<div><b>'+esc(a[0])+'</b>'+esc(a[1]||'Rujuk jadual asal')+'</div>').join('')+'</div><div style="margin-top:10px">'+readBtn(5,i.page)+'</div></article>').join('')+'<p class="source-note">Singkatan agensi dan kandungan diekstrak daripada jadual asal. Untuk semakan pelan subjek, warna status, susunan jadual atau kelengkapan teks, rujuk PDF WARTA.</p>'+pdfLink());
+}
+function countNote(){
+ showDialog('Nota semakan jumlah inisiatif','<p>Ringkasan rasmi di halaman PDF 120–121 menetapkan <strong>534 inisiatif</strong>: Teras 1 (78), Teras 2 (281) dan Teras 3 (175). Pecahan status: 280 kekal, 115 pindaan, 139 baharu.</p><p>Ekstraksi automatik jadual di Hab Dasar menghasilkan 536 rekod kod: 78 BM, 281 MP dan 177 MM selepas menggabungkan sambungan MP8 P7. Dua rekod perbezaan pada Teras 3 tidak dipadam tanpa pengesahan daripada dokumen asal atau penerbit. Jumlah ringkasan WARTA tidak diubah.</p>'+readBtn(5,121,'Lihat halaman ringkasan WARTA →')+pdfLink());
+}
+function drawPop(){
+ const y=$('#pop-year').value,idx=['2020','2025','2030','2035'].indexOf(y)+1,rows=pop.slice().sort((a,b)=>b[idx]-a[idx]),max=rows[0][idx];
+ $('#pop-chart').innerHTML=rows.map(r=>bar(r[0],r[idx],r[idx].toLocaleString('en-MY',{minimumFractionDigits:1,maximumFractionDigits:1}),max)).join('');
+}
+let map,markers=[];
+function setupMap(){
+ if(!window.L){$('#regional-map').innerHTML='<p style="padding:18px">Peta interaktif tidak dapat dimuatkan. Rujuk pelan strategik rasmi di atas.</p>';return;}
+ map=L.map('regional-map',{scrollWheelZoom:false}).setView([3.12,101.42],9);
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(map);
+ markers=regions.map((r,i)=>L.circleMarker(r[2],{radius:9,fillColor:r[4],color:'#fff',weight:2.5,fillOpacity:.95}).addTo(map).bindPopup('<strong>'+esc(r[0])+'</strong><br>'+esc(r[1])+'<br><small>Titik lokasi indikatif</small>').on('click',()=>markRegion(i)));
+ map.on('load',()=>map.invalidateSize());setTimeout(()=>map.invalidateSize(),100);
+}
+function markRegion(i){document.querySelectorAll('[data-action="region"]').forEach((el,j)=>el.classList.toggle('active',i===j))}
+function selectRegion(i){
+ markRegion(i);if(map){map.flyTo(regions[i][2],regions[i][3],{duration:.65});markers[i].openPopup();}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action;
+ if(a==='map')viewMap(b.dataset.id);
+ else if(a==='media')viewMedia();
+ else if(a==='page')readPage(Number(b.dataset.bab),Number(b.dataset.page));
+ else if(a==='policy')viewPolicy(b.dataset.code);
+ else if(a==='count')countNote();
+ else if(a==='region')selectRegion(Number(b.dataset.index));
+ else if(a==='filter'){
+  filterTeras=b.dataset.teras;policyPage=1;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===b));renderDirectionOptions();filterPolicies();
+ }else if(a==='next'||a==='prev'){policyPage+=a==='next'?1:-1;filterPolicies();$('#policy-grid').scrollIntoView({behavior:'smooth',block:'nearest'});}
+});
+document.addEventListener('change',e=>{if(e.target.id==='page-select'||e.target.id==='page-select-bottom')readPage(Number(e.target.dataset.bab),Number(e.target.value))});
+$('#policy-search').addEventListener('input',()=>{policyPage=1;filterPolicies()});
+$('#direction-filter').addEventListener('change',e=>{filterDirection=e.target.value;policyPage=1;filterPolicies()});
+$('#pop-year').addEventListener('change',drawPop);
+$('#menu-toggle').addEventListener('click',()=>{const open=$('#chapter-nav').classList.toggle('open');$('#menu-toggle').setAttribute('aria-expanded',open)});
+$('#chapter-nav').addEventListener('click',e=>{if(e.target.closest('a')){$('#chapter-nav').classList.remove('open');$('#menu-toggle').setAttribute('aria-expanded','false')}});
+window.addEventListener('scroll',()=>{const d=document.documentElement;$('#reading-progress').style.width=(d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight)*100)+'%'},{passive:true});
+if('IntersectionObserver' in window){const navLinks=[...document.querySelectorAll('#chapter-nav a')];const obs=new IntersectionObserver(entries=>{entries.filter(e=>e.isIntersecting).forEach(e=>navLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id)))},{rootMargin:'-15% 0px -65% 0px'});document.querySelectorAll('.chapter').forEach(e=>obs.observe(e));}
+renderDirectionOptions();filterPolicies();drawPop();setupMap();
