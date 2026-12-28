@@ -167,18 +167,60 @@ function homeVisual(c,h){
 }
 $('#toc-grid').innerHTML=chapters.map(c=>{const h=homeCards[c.n-1];return '<a class="toc-item" href="#bab-'+c.n+'">'+homeVisual(c,h)+'<div class="toc-details"><div class="toc-eyebrow"><span class="num">BAB 0'+c.n+'</span><span class="toc-pages">'+[3,5,3,3,5,3,4][c.n-1]+' halaman</span></div><h3>'+esc(c.short)+'</h3><p>'+esc(h.desc)+'</p><div class="toc-open">Terokai bab <span aria-hidden="true">↗</span></div></div></a>'}).join('');
 const dialog=$('#detail-dialog'), dialogTitle=$('#dialog-title'), dialogBody=$('#dialog-body');
-let version=0, originFocus=null;
+let version=0, originFocus=null, districtMap=null;
+function clearDistrictMap(){if(districtMap){districtMap.remove();districtMap=null;}}
 function showDialog(title,html){
- version++;dialogTitle.textContent=title;dialogBody.innerHTML=html;
+ clearDistrictMap();version++;dialogTitle.textContent=title;dialogBody.innerHTML=html;
  if(!dialog.open){originFocus=document.activeElement;dialog.showModal();}
  document.body.style.overflow='hidden';dialog.scrollTop=0;$('#close-dialog').focus();
 }
-dialog.addEventListener('close',()=>{version++;dialogBody.innerHTML='';document.body.style.overflow='';if(originFocus?.isConnected)originFocus.focus({preventScroll:true});});
+dialog.addEventListener('close',()=>{clearDistrictMap();version++;dialogBody.innerHTML='';document.body.style.overflow='';if(originFocus?.isConnected)originFocus.focus({preventScroll:true});});
 $('#close-dialog').addEventListener('click',()=>dialog.close());
 function pdfLink(label='Buka PDF WARTA asal ↗'){return '<a href="'+pdfUrl+'" class="btn outline" target="_blank" rel="noopener">'+esc(label)+'</a>'}
 function viewMap(id){
  const m=maps.find(x=>x.id===id);if(!m)return;
  showDialog(m.title,'<a href="assets/pelan/'+m.id+'.jpg" target="_blank" rel="noopener"><img class="map-full" loading="eager" src="assets/pelan/'+m.id+'.jpg" alt="'+esc(m.title)+'"></a><p class="source-note">'+m.ref+' · PDF hlm. '+m.page+' · PLANMalaysia Selangor</p><a class="btn primary" target="_blank" rel="noopener" href="assets/pelan/'+m.id+'.jpg">Buka imej resolusi penuh ↗</a>'+pdfLink());
+}
+// District map uses the same simplified, user-provided boundary data as the previous planning StoryMap.
+function decodeDistrictRing(str){
+ let at=0,lat=0,lon=0,out=[];
+ function delta(){let shift=0,val=0,b;do{b=str.charCodeAt(at++)-63;val|=(b&31)<<shift;shift+=5}while(b>=32);return val&1?~(val>>1):val>>1}
+ while(at<str.length){lat+=delta();lon+=delta();out.push([lat/1e5,lon/1e5]);}
+ return out;
+}
+async function viewDistrictMap(){
+ showDialog('Peta Interaktif Negeri Selangor','<div class="district-map-intro"><p>Terokai sembilan daerah Selangor. Pilih daerah pada peta atau senarai untuk melihat sempadannya.</p><div class="district-map-controls"><label for="district-select">Daerah</label><select id="district-select"><option value="">Semua daerah</option></select><button id="district-reset" class="btn outline" type="button">Lihat semua daerah</button></div></div><div class="district-map-host" id="district-map" role="region" aria-label="Peta interaktif sembilan daerah Selangor"><p class="district-loading">Memuatkan peta…</p></div><p class="source-note">Sempadan daerah daripada shapefile pengguna yang digunakan dalam StoryMap Rancangan Pemajuan Selangor; dipermudah pada 0.003° untuk paparan web, bukan rujukan ukur atau pewartaan rasmi.</p><div class="district-map-links"><button type="button" class="btn outline" data-action="map" data-id="kawasan-kajian">Lihat pelan kawasan kajian WARTA ↗</button><a class="btn primary" href="#bab-6/6.4">Pelan strategik &amp; wilayah ekonomi →</a></div>');
+ const req=version;
+ try{
+  if(!window.L)throw new Error('Leaflet tidak tersedia');
+  const res=await fetch('assets/theme/selangor-daerah-encoded.json');if(!res.ok)throw new Error('Data sempadan tidak tersedia');
+  const d=await res.json();if(version!==req||!dialog.open)return;
+  const entries=Object.entries(d.encodedRings||{}).sort((a,b)=>a[0].localeCompare(b[0]));
+  if(entries.length!==9)throw new Error('Data tidak lengkap');
+  const host=$('#district-map');host.innerHTML='';
+  districtMap=L.map(host,{scrollWheelZoom:false,preferCanvas:true});
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(districtMap);
+  const districtColors=['#be7d85','#b6a1d1','#c5a66b','#7fb2a3','#c9899c','#81a9ce','#b39a73','#d9ae78','#a0ba8f'];
+  const groups={},select=$('#district-select');
+  const label=n=>n==='Kelang'?'Klang':n;
+  entries.forEach(([name,rings],idx)=>{
+   const group=L.polygon(rings.map(r=>[decodeDistrictRing(r)]),{color:'#8c4154',weight:1.7,fillColor:districtColors[idx],fillOpacity:.35}).addTo(districtMap);
+   const option=document.createElement('option');option.value=name;option.textContent=label(name);select.appendChild(option);
+   group.bindTooltip(label(name),{sticky:true});group.bindPopup('<strong>Daerah '+esc(label(name))+'</strong><br><small>Sempadan daerah dipermudah</small>');
+   groups[name]=group;group.on('click',()=>chooseDistrict(name,false));
+  });
+  const bounds=L.featureGroup(Object.values(groups)).getBounds();
+  function chooseDistrict(name,zoom=true){
+   select.value=name;
+   Object.entries(groups).forEach(([n,g])=>g.setStyle({weight:n===name?3:1.7,fillOpacity:n===name?.64:.35}));
+   if(name&&groups[name]){if(zoom)districtMap.fitBounds(groups[name].getBounds(),{padding:[25,25],maxZoom:11});groups[name].openPopup();}
+   else{districtMap.closePopup();districtMap.fitBounds(bounds,{padding:[24,24]});}
+  }
+  select.addEventListener('change',()=>chooseDistrict(select.value));
+  $('#district-reset').addEventListener('click',()=>chooseDistrict(''));
+  districtMap.fitBounds(bounds,{padding:[24,24]});
+  requestAnimationFrame(()=>{if(districtMap&&req===version){districtMap.invalidateSize();districtMap.fitBounds(bounds,{padding:[24,24]});}});
+ }catch(err){if(req===version&&$('#district-map')){$('#district-map').innerHTML='<div class="district-loading">Peta interaktif tidak dapat dimuatkan. Sila rujuk pelan kawasan kajian WARTA di bawah.</div>';}}
 }
 function viewMedia(){
  showDialog('Dokumen WARTA & Video','<div class="card doc-card"><img src="assets/theme/cover-rsns.jpg" alt="Muka depan dokumen RS Negeri Selangor 2035 (Pengubahan)"><div><h3>RS Negeri Selangor 2035 (Pengubahan)</h3><p>WARTA No. 1000, 19 Mac 2026 · 473 halaman.</p>'+pdfLink()+'</div></div><h3>Video RS Negeri Selangor 2035</h3><iframe class="video-frame" title="Video daripada Google Drive" src="'+videoUrl+'/preview" allow="autoplay; fullscreen" allowfullscreen></iframe><p class="source-note">Jika video tidak dimainkan, <a href="'+videoUrl+'/view" target="_blank" rel="noopener">buka melalui Google Drive ↗</a>.</p>');
@@ -258,6 +300,7 @@ function selectRegion(i){
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action;
  if(a==='map')viewMap(b.dataset.id);
+ else if(a==='district-map')viewDistrictMap();
  else if(a==='media')viewMedia();
  else if(a==='page')readPage(Number(b.dataset.bab),Number(b.dataset.page));
  else if(a==='policy')viewPolicy(b.dataset.code);
@@ -381,7 +424,9 @@ function renderRoute(){
  if(map){map.remove();map=null;markers=[]}
  if(dialog.open)dialog.close();
  openChapterMenu(false);closeSearch();closeMobile();
- $('#home-view').hidden=!!match||raw==='dokumentasi';$('#dokumentasi').hidden=raw!=='dokumentasi';
+ const onHome=!match&&raw!=='dokumentasi';
+ $('#home-hero').hidden=!onHome;document.body.classList.toggle('home-route',onHome);
+ $('#home-view').hidden=!onHome;$('#dokumentasi').hidden=raw!=='dokumentasi';
  $('#story-chapters').hidden=!match;
  if(!match){
   $('#story-chapters').innerHTML='';

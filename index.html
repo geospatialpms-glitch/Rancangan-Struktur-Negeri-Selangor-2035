@@ -6,11 +6,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="theme-rsns.css?v=home-3">
+<link rel="stylesheet" href="theme-rsns.css?v=panorama-4">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="data-rsns.js"></script><script defer src="story-rsns.js?v=home-3"></script>
+<script defer src="data-rsns.js"></script><script defer src="story-rsns.js?v=panorama-4"></script>
 </head>
-<body>
+<body class="home-route">
 <a href="#main-content" class="skip-link">Langkau ke kandungan</a>
 <header class="topbar">
  <div class="nav-wrap">
@@ -29,6 +29,33 @@
  <div class="announcement-bar"><span class="welcome-label">SELAMAT DATANG <span aria-hidden="true">✦</span></span><span class="announcement-text">Rancangan Struktur Negeri Selangor 2035 (Pengubahan) <span aria-hidden="true">·</span> WARTA NO. 1000, 19 MAC 2026</span></div>
  <div class="reading-track"><div id="reading-progress"></div></div>
 </header>
+<section class="panorama-hero" id="home-hero" aria-labelledby="hero-title">
+ <img class="panorama-bg" src="assets/theme/selangor-panorama-2035.webp" width="1680" height="840" alt="" fetchpriority="high">
+ <div class="panorama-shade" aria-hidden="true"></div>
+ <div class="panorama-grid" aria-hidden="true"></div>
+ <div class="panorama-inner">
+  <div class="panorama-copy">
+   <p class="panorama-kicker"><span aria-hidden="true">✦</span> RANCANGAN STRUKTUR NEGERI <span aria-hidden="true">·</span> SELANGOR</p>
+   <h1 id="hero-title">Rancangan Struktur Negeri <span class="panorama-title-accent">Selangor 2035</span><span class="panorama-revision">(Pengubahan)</span></h1>
+   <p class="panorama-motto">Selangor Negeri Produktif, Progresif dan Pintar <span>— Perancangan Melangkaui Kelaziman</span></p>
+   <p class="panorama-desc">Perancangan spatial strategik ke arah pembangunan mampan, berdaya saing dan berdaya huni merangkumi 9 daerah, 12 PBT, 73 dasar dan 534 inisiatif pelaksanaan.</p>
+   <div class="panorama-actions">
+    <a class="btn panorama-primary" href="#bab-1">Mula Teroka <span aria-hidden="true">→</span></a>
+    <button class="btn panorama-secondary" type="button" data-action="district-map">Lihat Peta Interaktif <span aria-hidden="true">↗</span></button>
+   </div>
+   <div class="panorama-facts" aria-label="Ringkasan rasmi"><span><b>✓</b> 7 Bab Utama</span><span><b>✓</b> 73 Dasar</span><span><b>✓</b> 534 Inisiatif Pelaksanaan</span></div>
+  </div>
+  <div class="panorama-map-panel">
+   <button class="panorama-map-button" type="button" data-action="district-map" aria-label="Terokai peta interaktif sembilan daerah Selangor">
+    <span class="panorama-map-label"><span aria-hidden="true">✦</span> NEGERI SELANGOR <span aria-hidden="true">✦</span></span>
+    <img class="panorama-outline" src="assets/theme/selangor-district-outline.svg" alt="Sempadan sembilan daerah Selangor yang dipermudah">
+    <span class="panorama-map-caption"><strong>9 Daerah</strong><span>Sempadan dipermudah · klik untuk teroka</span></span>
+   </button>
+  </div>
+ </div>
+ <p class="panorama-image-note">Ilustrasi konsep pembangunan bandar · bukan foto lokasi sebenar</p>
+ <a class="panorama-down" href="#kandungan" aria-label="Lihat kandungan halaman utama">⌄</a>
+</section>
 <div class="story-layout">
  <button id="sidebar-toggle" type="button" class="sidebar-toggle" aria-controls="story-sidebar" aria-expanded="false"><span aria-hidden="true">☰</span> Senarai Bab</button>
  <aside id="story-sidebar" class="story-sidebar" aria-label="Senarai bab">
@@ -38,22 +65,6 @@
  </aside>
  <main id="main-content" class="main-content">
  <div id="home-view">
- <section class="hero home-hero" aria-labelledby="hero-title">
-  <div class="hero-inner">
-   <p class="gazette"><span></span> WARTA NO. 1000 · 19 MAC 2026</p>
-   <h1 id="hero-title">Rancangan Struktur Negeri <span>Selangor 2035</span></h1>
-   <p class="revision">(Pengubahan)</p>
-   <div class="hero-copy">
-    <p class="hero-motto">Selangor Negeri Produktif, Progresif dan Pintar</p>
-    <p class="hero-sub">Perancangan Melangkaui Kelaziman</p>
-   </div>
-   <div class="hero-actions"><a class="btn primary" href="#bab-1">Mula Teroka <span aria-hidden="true">→</span></a><a class="btn outline" href="#dokumentasi">Dokumen &amp; Video <span aria-hidden="true">↗</span></a></div>
-  </div>
-  <figure class="hero-visual">
-   <img src="assets/theme/selangor-2035-konsep.webp" width="1440" height="960" alt="Ilustrasi konseptual landskap bandar mampan dengan sungai, kawasan hijau dan sistem pengangkutan" fetchpriority="high">
-   <figcaption>Ilustrasi konsep pembangunan · bukan foto lokasi sebenar</figcaption>
-  </figure>
- </section>
  <section class="home-overview" aria-label="RSN Selangor 2035 dalam angka">
   <div class="overview-top"><h2>RSN Selangor dalam angka</h2><a href="#bab-5/5.1" class="overview-link">Ringkasan rasmi <span aria-hidden="true">↗</span></a></div>
   <div class="home-stats">
