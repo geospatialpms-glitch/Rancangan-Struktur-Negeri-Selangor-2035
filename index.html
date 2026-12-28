@@ -6,9 +6,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="theme-rsns.css?v=pages-2">
+<link rel="stylesheet" href="theme-rsns.css?v=home-3">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="data-rsns.js"></script><script defer src="story-rsns.js?v=pages-2"></script>
+<script defer src="data-rsns.js"></script><script defer src="story-rsns.js?v=home-3"></script>
 </head>
 <body>
 <a href="#main-content" class="skip-link">Langkau ke kandungan</a>
@@ -38,20 +38,39 @@
  </aside>
  <main id="main-content" class="main-content">
  <div id="home-view">
- <section class="hero">
+ <section class="hero home-hero" aria-labelledby="hero-title">
   <div class="hero-inner">
    <p class="gazette"><span></span> WARTA NO. 1000 · 19 MAC 2026</p>
-   <h1>Rancangan Struktur Negeri<br><span>Selangor 2035</span></h1>
+   <h1 id="hero-title">Rancangan Struktur Negeri <span>Selangor 2035</span></h1>
    <p class="revision">(Pengubahan)</p>
-   <p class="hero-motto">Selangor Negeri Produktif, Progresif dan Pintar</p>
-   <p class="hero-sub">Perancangan Melangkaui Kelaziman</p>
-   <div class="hero-stats"><div><strong>7</strong><span>Bab</span></div><div><strong>73</strong><span>Dasar</span></div><div><strong>534</strong><span>Inisiatif Pelaksanaan</span></div></div>
-   <div class="hero-actions"><a class="btn primary" href="#bab-1">Mula Teroka <span aria-hidden="true">→</span></a><button class="btn outline" data-action="media">Dokumen &amp; video</button></div>
+   <div class="hero-copy">
+    <p class="hero-motto">Selangor Negeri Produktif, Progresif dan Pintar</p>
+    <p class="hero-sub">Perancangan Melangkaui Kelaziman</p>
+   </div>
+   <div class="hero-actions"><a class="btn primary" href="#bab-1">Mula Teroka <span aria-hidden="true">→</span></a><a class="btn outline" href="#dokumentasi">Dokumen &amp; Video <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <figure class="hero-visual">
+   <img src="assets/theme/selangor-2035-konsep.webp" width="1440" height="960" alt="Ilustrasi konseptual landskap bandar mampan dengan sungai, kawasan hijau dan sistem pengangkutan" fetchpriority="high">
+   <figcaption>Ilustrasi konsep pembangunan · bukan foto lokasi sebenar</figcaption>
+  </figure>
+ </section>
+ <section class="home-overview" aria-label="RSN Selangor 2035 dalam angka">
+  <div class="overview-top"><h2>RSN Selangor dalam angka</h2><a href="#bab-5/5.1" class="overview-link">Ringkasan rasmi <span aria-hidden="true">↗</span></a></div>
+  <div class="home-stats">
+   <a href="#kandungan"><span class="stat-value">7</span><span class="stat-label">Bab</span><span class="stat-rule"></span></a>
+   <a href="#bab-4/4.2"><span class="stat-value">3</span><span class="stat-label">Teras pembangunan</span><span class="stat-rule"></span></a>
+   <a href="#bab-4/4.2"><span class="stat-value">17</span><span class="stat-label">Hala tuju strategik</span><span class="stat-rule"></span></a>
+   <a href="#bab-5/hab-dasar"><span class="stat-value">73</span><span class="stat-label">Dasar</span><span class="stat-rule"></span></a>
+   <a href="#bab-5/5.1"><span class="stat-value">534</span><span class="stat-label">Inisiatif pelaksanaan</span><span class="stat-rule"></span></a>
   </div>
  </section>
  <section id="kandungan" class="wide toc-section" aria-labelledby="toc-title">
-  <div class="section-intro"><h2 id="toc-title">Isi Kandungan</h2><p>Telusuri tujuh bab mengikut susunan dokumen WARTA.</p></div>
+  <div class="section-intro home-section-intro"><div><h2 id="toc-title">Terokai setiap bab</h2><p>Ikuti perjalanan perancangan negeri melalui tujuh bab dokumen WARTA.</p></div><span class="page-counter">7 bab · 26 halaman</span></div>
   <div class="toc-grid" id="toc-grid"></div>
+ </section>
+ <section class="wide home-source" aria-labelledby="source-title">
+  <div class="source-cover"><img src="assets/theme/cover-rsns.jpg" alt="Muka hadapan RS Negeri Selangor 2035 (Pengubahan)" loading="lazy"></div>
+  <div class="source-info"><p class="source-kicker">DOKUMEN RASMI</p><h2 id="source-title">RS Negeri Selangor 2035 (Pengubahan)</h2><p>Rujuk dokumen WARTA asal untuk perincian dasar, jadual, rajah dan pelan strategik. Video rujukan turut disediakan.</p><div class="source-meta"><span>Warta No. 1000</span><span>19 Mac 2026</span><span>473 halaman</span></div><a class="btn primary" href="#dokumentasi">Dokumen &amp; Video <span aria-hidden="true">→</span></a></div>
  </section>
  </div>
  <div id="story-chapters" hidden></div>

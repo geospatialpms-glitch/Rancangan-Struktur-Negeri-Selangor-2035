@@ -150,7 +150,22 @@ function chapterBody(c){
  case 7:return head('Tiga peringkat organisasi perancangan')+grid([card('Persekutuan','MPFN, MNKT dan MTN.'),card('Negeri','MMKN, JPNS, PLANMalaysia Selangor serta jabatan dan agensi pelaksana.'),card('Tempatan','Pihak Berkuasa Tempatan (PBT) dan Pejabat Daerah dan Tanah (PDT).')])+head('Urus tadbir perancangan cekap dan pintar')+grid([card('Amalan mesra pelabur & Ease of Doing Business','SPEED Selangor menyelaras prosedur pembangunan dan meningkatkan kecekapan urusan.'),'<article class="card"><h3>State Urban Observatory (SUO)</h3><ul><li>Pengumpulan data bersepadu</li><li>Analisis pintar</li><li>Perancangan berasaskan bukti</li><li>Pemantauan dan penilaian</li></ul>'+readBtn(7,462)+'</article>'],'cols-2')+mapsFor(7)+head('Tiga komponen pemantauan')+grid([card('Pencapaian','Pengukuran indikator, sasaran dan unjuran pembangunan.'),card('Pematuhan','Pematuhan dasar, cadangan dan Pelan Strategik Guna Tanah melalui SISMAPS.'),card('Pengawalan & penguatkuasaan','Kawalan cadangan RS oleh PBT, LUAS, JAS dan agensi berkaitan.')])+source('449, 460–471')+sub;
  }
 }
-$('#toc-grid').innerHTML=chapters.map(c=>'<a class="toc-item" href="#bab-'+c.n+'"><span class="num">0'+c.n+'</span><strong>'+esc(c.title)+'</strong></a>').join('');
+// Homepage chapter previews: official WARTA graphics and data-driven visual summaries.
+const homeCards=[
+ {image:'kawasan-kajian',visual:'Peta kawasan kajian',desc:'Definisi, fungsi dan proses penyediaan rancangan struktur.'},
+ {image:'guna-tanah-2022',visual:'Guna tanah semasa 2022',desc:'Trend pembangunan, agenda perancangan dan isu strategik.'},
+ {kind:'projection',visual:'Unjuran asal hingga 2035',desc:'Potensi negeri, parameter dan unjuran keperluan sektor.'},
+ {image:'konsep-pembangunan',visual:'Konsep pembangunan',desc:'Matlamat pembangunan, tiga teras dan konsep spatial.'},
+ {kind:'policy',visual:'Ringkasan dasar WARTA',desc:'Terokai semua dasar, inisiatif dan agensi melalui Hab Dasar.'},
+ {image:'pelan-strategik-guna-tanah',visual:'Pelan strategik guna tanah',desc:'Kesesuaian pembangunan, kawasan berhalangan dan strategi guna tanah.'},
+ {image:'struktur-pemantauan',visual:'Struktur pelaksanaan & pemantauan',desc:'Tadbir urus, mekanisme pelaksanaan dan pemantauan rancangan.'}
+];
+function homeVisual(c,h){
+ if(h.image)return '<div class="toc-visual map-preview preview-'+c.n+'"><img src="assets/pelan/'+h.image+'.jpg" loading="lazy" alt="'+esc(h.visual)+' daripada dokumen WARTA"><span class="preview-label">Pelan / rajah WARTA</span></div>';
+ if(h.kind==='projection'){const years=[2020,2025,2030,2035],totals=years.map((y,i)=>pop.reduce((sum,row)=>sum+row[i+1],0)),max=Math.max(...totals);return '<div class="toc-visual projection-preview"><div><span class="preview-mini">UNJURAN PENDUDUK 2035</span><strong>9.0<span> juta</span></strong><small>Unjuran asal RSN 2017</small></div><div class="mini-bars" aria-label="'+years.map((y,i)=>y+': '+(totals[i]/1000).toFixed(2)+' juta').join(', ')+'">'+years.map((y,i)=>'<span><i style="height:'+Math.round(totals[i]/max*100)+'%"></i><small>'+y+'</small></span>').join('')+'</div></div>';}
+ return '<div class="toc-visual policy-preview"><div class="policy-big"><span class="preview-mini">DASAR WARTA</span><strong>73</strong></div><div class="policy-breakdown" aria-label="11 dasar Teras 1, 36 dasar Teras 2, 26 dasar Teras 3"><span><i style="--bar-color:#b995c3;--bar-width:31%"></i><b>11</b> Teras 1</span><span><i style="--bar-color:#8bb79a;--bar-width:100%"></i><b>36</b> Teras 2</span><span><i style="--bar-color:#91b1d2;--bar-width:72%"></i><b>26</b> Teras 3</span></div></div>';
+}
+$('#toc-grid').innerHTML=chapters.map(c=>{const h=homeCards[c.n-1];return '<a class="toc-item" href="#bab-'+c.n+'">'+homeVisual(c,h)+'<div class="toc-details"><div class="toc-eyebrow"><span class="num">BAB 0'+c.n+'</span><span class="toc-pages">'+[3,5,3,3,5,3,4][c.n-1]+' halaman</span></div><h3>'+esc(c.short)+'</h3><p>'+esc(h.desc)+'</p><div class="toc-open">Terokai bab <span aria-hidden="true">↗</span></div></div></a>'}).join('');
 const dialog=$('#detail-dialog'), dialogTitle=$('#dialog-title'), dialogBody=$('#dialog-body');
 let version=0, originFocus=null;
 function showDialog(title,html){
