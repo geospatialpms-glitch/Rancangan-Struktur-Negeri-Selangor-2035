@@ -123,7 +123,7 @@ const readBtn=(n,p,label='Baca halaman sumber →')=>'<button class="text-btn" d
 const grid=(items,cls='cols-3')=>'<div class="grid '+cls+'">'+items.join('')+'</div>';
 const card=(title,desc)=>'<article class="card"><h3>'+esc(title)+'</h3><p>'+esc(desc)+'</p></article>';
 const metric=(v,label,note='')=>'<article class="card metric"><span>'+esc(label)+'</span><strong>'+esc(v)+'</strong>'+(note?'<small>'+esc(note)+'</small>':'')+'</article>';
-const mapsFor=n=>'<div class="map-grid">'+maps.filter(m=>m.bab===n).map(m=>'<button type="button" class="card map-card" data-action="map" data-id="'+m.id+'"><img src="assets/pelan/'+m.id+'.jpg" loading="lazy" alt="'+esc(m.title)+'"><h3>'+esc(m.title)+'</h3><small>'+m.ref+' · PDF hlm. '+m.page+' · Lihat pelan penuh ↗</small></button>').join('')+'</div>';
+const mapsFor=(n,id)=>'<div class="map-grid">'+maps.filter(m=>m.bab===n&&(!id||m.id===id)).map(m=>'<button type="button" class="card map-card" data-action="map" data-id="'+m.id+'"><img src="assets/pelan/'+m.id+'.jpg" loading="lazy" alt="'+esc(m.title)+'"><h3>'+esc(m.title)+'</h3><small>'+m.ref+' · PDF hlm. '+m.page+' · Lihat pelan penuh ↗</small></button>').join('')+'</div>';
 const head=t=>'<h3 class="subhead">'+esc(t)+'</h3>';
 const topics=c=>head('Perincian kandungan bab')+'<div class="topic-grid">'+c.topics.map(t=>'<article class="card topic"><h3><span>'+esc(t[0])+'</span>'+esc(t[1])+'</h3><p>'+esc(t[2])+'</p>'+readBtn(c.n,t[3])+'</article>').join('')+'</div>';
 const bar=(label,v,display,max=100)=>'<div class="bar-row"><span>'+esc(label)+'</span><div class="track" aria-hidden="true"><div class="fill" style="width:'+Math.max(0,Math.min(100,v/max*100))+'%"></div></div><strong>'+esc(display)+'</strong></div>';
@@ -151,7 +151,6 @@ function chapterBody(c){
  }
 }
 $('#toc-grid').innerHTML=chapters.map(c=>'<a class="toc-item" href="#bab-'+c.n+'"><span class="num">0'+c.n+'</span><strong>'+esc(c.title)+'</strong></a>').join('');
-$('#story-chapters').innerHTML=chapters.map(c=>'<section class="chapter" id="bab-'+c.n+'"><div class="wide"><header class="chapter-head"><span class="chapter-label">BAB '+c.n+'</span><div><h2>'+esc(c.title)+'</h2><p>'+esc(c.intro)+'</p></div></header><div class="chapter-body">'+chapterBody(c)+source(c.range.join('–'))+'<div><button class="btn outline" data-action="page" data-bab="'+c.n+'" data-page="'+c.range[0]+'">Baca dokumen Bab '+c.n+' mengikut halaman →</button></div></div></div></section>').join('');
 const dialog=$('#detail-dialog'), dialogTitle=$('#dialog-title'), dialogBody=$('#dialog-body');
 let version=0, originFocus=null;
 function showDialog(title,html){
@@ -254,11 +253,187 @@ document.addEventListener('click',e=>{
  }else if(a==='next'||a==='prev'){policyPage+=a==='next'?1:-1;filterPolicies();$('#policy-grid').scrollIntoView({behavior:'smooth',block:'nearest'});}
 });
 document.addEventListener('change',e=>{if(e.target.id==='page-select'||e.target.id==='page-select-bottom')readPage(Number(e.target.dataset.bab),Number(e.target.value))});
-$('#policy-search').addEventListener('input',()=>{policyPage=1;filterPolicies()});
-$('#direction-filter').addEventListener('change',e=>{filterDirection=e.target.value;policyPage=1;filterPolicies()});
-$('#pop-year').addEventListener('change',drawPop);
-$('#menu-toggle').addEventListener('click',()=>{const open=$('#chapter-nav').classList.toggle('open');$('#menu-toggle').setAttribute('aria-expanded',open)});
-$('#chapter-nav').addEventListener('click',e=>{if(e.target.closest('a')){$('#chapter-nav').classList.remove('open');$('#menu-toggle').setAttribute('aria-expanded','false')}});
+// Chapter/page router. Only the current page is mounted; the source data stays intact.
+const pagesByChapter={
+ 1:[
+  ['1.1','Pengenalan & kerangka perundangan',['1.1'],[]],
+  ['1.2','Kawasan kajian',['1.2'],[0,1]],
+  ['1.3','Proses penyediaan',['1.3'],[2]]
+ ],
+ 2:[
+  ['2.1','Laporan pemantauan (LPPO)',['2.1'],[1]],
+  ['2.2','Penerapan agenda perancangan',['2.2'],[]],
+  ['2.3','Trend pembangunan',['2.3'],[2]],
+  ['2.4','Isu, cabaran & potensi',['2.4'],[3]],
+  ['2.5','Projek utama',['2.5'],[4]]
+ ],
+ 3:[
+  ['3.1','Dasar, kepentingan & hala tuju',['3.1','3.2','3.3','3.4'],[]],
+  ['3.5','Unjuran penduduk & ekonomi',['3.5!','3.5.1','3.5.2'],[0]],
+  ['3.5.3','Unjuran keperluan sektor',['3.5.3','3.5.4','3.5.5','3.5.6','3.5.7','3.5.8'],[1]]
+ ],
+ 4:[
+  ['4.1','Matlamat pembangunan',['4.1'],[1]],
+  ['4.2','Teras & hala tuju strategik',['4.2'],[2]],
+  ['4.3','Konsep & strategi pembangunan',['4.3'],[3,4]]
+ ],
+ 5:[
+  ['5.1','Ringkasan dasar & inisiatif',['5.1'],[1]],
+  ['5.2','Teras 1 · Dinamik, maju & berdaya saing',['5.2'],[]],
+  ['5.3','Teras 2 · Mampan & berdaya tahan',['5.3'],[]],
+  ['5.4','Teras 3 · Cekap sumber & berdaya huni',['5.4'],[]],
+  ['hab-dasar','Hab Dasar Interaktif',[],[2]]
+ ],
+ 6:[
+  ['6.1','Pengenalan & halangan pembangunan',['6.1','6.2'],[1]],
+  ['6.3','Asas pembentukan pelan strategik',['6.3'],[4]],
+  ['6.4','Pelan strategik guna tanah',['6.4'],[2,3,5]]
+ ],
+ 7:[
+  ['7.1','Pengenalan & struktur organisasi',['7.1','7.2'],[1]],
+  ['7.3','Urus tadbir cekap & pintar',['7.3'],[2]],
+  ['7.4','Pengurusan & pelaksanaan',['7.4'],[]],
+  ['7.5','Pemantauan rancangan struktur',['7.5'],[3]]
+ ]
+};
+const allPages=chapters.flatMap(c=>pagesByChapter[c.n].map((p,i)=>({c,p,i,href:'#bab-'+c.n+'/'+p[0]})));
+const icons=[
+ '<path d="M3 10 12 3l9 7v11h-7v-7h-4v7H3z"/>',
+ '<path d="M4 3h12l4 4v14H4zM15 3v5h5M8 12h8M8 16h8"/>',
+ '<path d="M3 18h18M5 15l4-5 4 3 6-8M5 18v3M19 18v3"/><circle cx="9" cy="10" r="1"/>',
+ '<path d="M3 20V4M3 20h18M7 16v-5M12 16V7M17 16V4"/><path d="M6 9l5-4 5-2"/>',
+ '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l7-7M19 5v4M19 5h-4"/>',
+ '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m7 8 2 2 3-3M14 9h3m-10 7 2 2 3-3M14 17h3"/>',
+ '<path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/>',
+ '<path d="M3 4h18v13H3zM8 21h8M12 17v4M6 12l4-4 4 3 4-4"/>'
+];
+const icon=(n)=>'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[n]+'</svg>';
+function pageHref(n,id){return '#bab-'+n+(id?'/'+id:'')}
+function topicMatch(code,patterns){return patterns.some(p=>p.endsWith('!')?code===p.slice(0,-1):code===p||code.startsWith(p+'.'))}
+function splitBlocks(c){
+ const raw=chapterBody(c).split(head('Perincian kandungan bab'))[0];
+ const parts=raw.split(/<h3 class="subhead">([^<]+)<\/h3>/g);
+ return [parts[0],...parts.slice(1).filter((_,i)=>i%2===0).map((h,i)=>'<h3 class="subhead">'+h+'</h3>'+parts[2+i*2])];
+}
+function pageContent(c,p){
+ const blocks=splitBlocks(c);
+ let visual=p[3].map(i=>blocks[i]||'').join('');
+ if(p[0]==='hab-dasar')visual=visual.replace(head('Hab Dasar Interaktif'),'');
+ if(c.n===6&&p[0]==='6.1')visual+=head('Pelan kesesuaian dan halangan pembangunan')+mapsFor(6,'kesesuaian-halangan')+source('436');
+ if(c.n===6&&p[0]==='6.4')visual=visual.replace(mapsFor(6),mapsFor(6,'pelan-strategik-guna-tanah'));
+ if(c.n===7&&p[0]==='7.3')visual=visual.replace(mapsFor(7),'');
+ if(c.n===7&&p[0]==='7.4')visual=head('Jawatankuasa pelaksanaan dan pemantauan')+mapsFor(7)+source('465');
+ const rows=c.topics.filter(t=>topicMatch(t[0],p[2]));
+ const detail=rows.length?head('Perincian kandungan')+'<div class="topic-grid">'+rows.map(t=>'<article class="card topic"><h3><span>'+esc(t[0])+'</span>'+esc(t[1])+'</h3><p>'+esc(t[2])+'</p>'+readBtn(c.n,t[3])+'</article>').join('')+'</div>':'';
+ const teras=c.n===5&&['5.2','5.3','5.4'].includes(p[0])?pillars[Number(p[0].slice(-1))-2]:null;
+ if(teras)visual=grid([metric(teras.count,'Dasar'),metric(teras.init,'Inisiatif (ringkasan WARTA)'),metric(teras.directions.length,'Hala tuju strategik')],'cols-3')+'<div class="card pillar '+teras.class+'"><span class="eyebrow">Teras '+teras.num+'</span><h3>'+esc(teras.title)+'</h3><ul>'+teras.directions.map(d=>'<li>'+esc(d[2])+'</li>').join('')+'</ul><a class="btn primary teras-hub" href="#bab-5/hab-dasar" data-hub-teras="'+teras.key+'">Terokai dasar Teras '+teras.num+' →</a></div>'+visual;
+ return visual+detail;
+}
+function renderSidebar(){
+ $('#sidebar-links').innerHTML='<a class="sidebar-link home" href="#utama" data-side="home"><span class="side-icon icon-0">'+icon(0)+'</span><span class="side-title">Halaman Utama</span><span class="side-chevron" aria-hidden="true">↗</span></a>'+chapters.map(c=>'<a class="sidebar-link" data-side="'+c.n+'" href="'+pageHref(c.n)+'"><span class="side-icon icon-'+c.n+'">'+icon(c.n)+'</span><span class="side-title"><small>BAB 0'+c.n+'</small><strong>'+esc(c.short)+'</strong></span><span class="side-chevron" aria-hidden="true">›</span></a>').join('');
+}
+function renderDropdown(){
+ $('#dropdown-chapters').innerHTML=chapters.map(c=>'<div class="menu-row" data-menu-chapter="'+c.n+'"><a href="'+pageHref(c.n)+'"><span>0'+c.n+' · </span>'+esc(c.short)+'</a><button type="button" class="submenu-trigger" data-menu-n="'+c.n+'" aria-label="Subtopik Bab '+c.n+'">›</button></div>').join('');
+}
+let current={n:0,id:''},menuN=1,requestedTeras='all',pendingPolicy=null;
+function chooseMenu(n){
+ menuN=n;const c=chapters[n-1];
+ document.querySelectorAll('.menu-row').forEach(r=>r.classList.toggle('selected',Number(r.dataset.menuChapter)===n));
+ $('#dropdown-submenu').innerHTML='<div class="menu-caption">Bab 0'+n+' · '+esc(c.short)+'</div>'+pagesByChapter[n].map(p=>'<a href="'+pageHref(n,p[0])+'"><span>'+esc(p[0]==='hab-dasar'?'◆':p[0])+'</span>'+esc(p[1])+'</a>').join('');
+}
+function openChapterMenu(open){
+ $('#chapter-menu').hidden=!open;$('#chapter-trigger').setAttribute('aria-expanded',String(open));
+ if(open)chooseMenu(current.n||menuN||1);
+}
+function closeSearch(){$('#global-search-results').hidden=true;$('#global-search').setAttribute('aria-expanded','false')}
+function closeMobile(){
+ $('#chapter-nav').classList.remove('open');$('#menu-toggle').setAttribute('aria-expanded','false');
+ $('#story-sidebar').classList.remove('open');$('#sidebar-toggle').setAttribute('aria-expanded','false');
+}
+function updateActive(){
+ document.querySelectorAll('[data-side]').forEach(a=>{
+  const active=current.n?Number(a.dataset.side)===current.n:current.id==='home'&&a.dataset.side==='home';
+  a.classList.toggle('active',active);active?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ });
+ $('.sidebar-bottom a').classList.toggle('active',current.id==='docs');
+ $('.home-link').classList.toggle('active',current.id==='home');
+ $('.document-link').classList.toggle('active',current.id==='docs');
+ $('#chapter-trigger').classList.toggle('active',!!current.n);
+}
+function renderRoute(){
+ const raw=location.hash.slice(1);
+ const match=raw.match(/^bab-([1-7])(?:\/([\w.-]+))?$/);
+ if(map){map.remove();map=null;markers=[]}
+ if(dialog.open)dialog.close();
+ openChapterMenu(false);closeSearch();closeMobile();
+ $('#home-view').hidden=!!match||raw==='dokumentasi';$('#dokumentasi').hidden=raw!=='dokumentasi';
+ $('#story-chapters').hidden=!match;
+ if(!match){
+  $('#story-chapters').innerHTML='';
+  current={n:0,id:raw==='dokumentasi'?'docs':'home'};
+  document.title=(raw==='dokumentasi'?'Dokumen & Video | ':'')+'RS Negeri Selangor 2035 (Pengubahan) | StoryMap';
+  if(raw==='kandungan')requestAnimationFrame(()=>$('#kandungan').scrollIntoView({behavior:'auto'}));
+  else if(raw!=='main-content')window.scrollTo({top:0,behavior:'instant'});
+  updateActive();return;
+ }
+ const c=chapters[Number(match[1])-1],pages=pagesByChapter[c.n];
+ const p=pages.find(v=>v[0]===match[2])||pages[0],i=pages.indexOf(p);
+ current={n:c.n,id:p[0]};const absolute=allPages.findIndex(v=>v.c.n===c.n&&v.p===p),prev=allPages[absolute-1],next=allPages[absolute+1];
+ const pathTitle=p[0]==='hab-dasar'?'Hab Dasar Interaktif':p[0]+' · '+p[1];
+ $('#story-chapters').innerHTML='<section class="chapter" id="bab-'+c.n+'"><div class="wide"><div class="breadcrumbs"><a href="#utama">Halaman Utama</a><span>›</span><a href="'+pageHref(c.n)+'">Bab 0'+c.n+'</a><span>›</span><span>'+esc(p[1])+'</span></div><header class="chapter-head"><div class="chapter-emblem icon-'+c.n+'">'+icon(c.n)+'</div><div><span class="chapter-kicker">BAB 0'+c.n+'</span><h1>'+esc(c.title)+'</h1><p>'+esc(c.intro)+'</p></div></header><div class="page-selector"><label for="chapter-page-select">Halaman bab</label><select id="chapter-page-select">'+pages.map(v=>'<option value="'+pageHref(c.n,v[0])+'" '+(v===p?'selected':'')+'>'+esc(v[0]==='hab-dasar'?v[1]:v[0]+' · '+v[1])+'</option>').join('')+'</select><span class="page-total">'+(i+1)+' / '+pages.length+'</span></div><div class="subpage-head"><h2>'+esc(pathTitle)+'</h2><span>Halaman '+(i+1)+' daripada '+pages.length+'</span></div><div class="chapter-body">'+pageContent(c,p)+source(c.range.join('–'),'Rujukan bab.')+'<div><button class="btn outline" data-action="page" data-bab="'+c.n+'" data-page="'+(c.topics.find(t=>topicMatch(t[0],p[2]))?.[3]||c.range[0])+'">Baca dokumen asal mengikut halaman →</button></div></div><nav class="page-turn" aria-label="Halaman sebelumnya dan seterusnya">'+(prev?'<a class="turn prev" href="'+prev.href+'"><span class="turn-arrow">←</span><span><small>Sebelum · Bab 0'+prev.c.n+'</small><strong>'+esc(prev.p[1])+'</strong></span></a>':'<a class="turn prev" href="#utama"><span class="turn-arrow">←</span><span><small>Sebelum</small><strong>Halaman Utama</strong></span></a>')+(next?'<a class="turn next" href="'+next.href+'"><span><small>Seterusnya · Bab 0'+next.c.n+'</small><strong>'+esc(next.p[1])+'</strong></span><span class="turn-arrow">→</span></a>':'<a class="turn next" href="#dokumentasi"><span><small>Seterusnya</small><strong>Dokumen &amp; Video</strong></span><span class="turn-arrow">→</span></a>')+'</nav></div></section>';
+ document.title='Bab '+c.n+' · '+p[1]+' | RS Negeri Selangor 2035';
+ updateActive();window.scrollTo({top:0,behavior:'instant'});
+ $('#chapter-page-select').addEventListener('change',e=>{location.hash=e.target.value});
+ if($('#pop-year')){$('#pop-year').addEventListener('change',drawPop);drawPop()}
+ if($('#policy-search')){
+  filterTeras=requestedTeras;requestedTeras='all';policyPage=1;filterDirection='all';
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.teras===filterTeras));
+  $('#policy-search').addEventListener('input',()=>{policyPage=1;filterPolicies()});
+  $('#direction-filter').addEventListener('change',e=>{filterDirection=e.target.value;policyPage=1;filterPolicies()});
+  renderDirectionOptions();filterPolicies();
+ }
+ if($('#regional-map'))setupMap();
+ if(pendingPolicy&&c.n===5&&p[0]==='hab-dasar'){const code=pendingPolicy;pendingPolicy=null;viewPolicy(code);}
+}
+function searchStory(){
+ const q=$('#global-search').value.trim().toLowerCase();
+ if(!q){closeSearch();return}
+ const matches=[];
+ chapters.forEach(c=>{
+  if((c.title+' '+c.short+' bab '+c.n).toLowerCase().includes(q))matches.push({label:'Bab 0'+c.n+' · '+c.short,sub:c.title,href:pageHref(c.n)});
+  pagesByChapter[c.n].forEach(p=>{
+   if((p[0]+' '+p[1]).toLowerCase().includes(q))matches.push({label:p[1],sub:'Bab 0'+c.n+' · '+p[0],href:pageHref(c.n,p[0])});
+  });
+  c.topics.forEach(t=>{
+   if((t[0]+' '+t[1]+' '+t[2]).toLowerCase().includes(q)){
+    const p=pagesByChapter[c.n].find(p=>topicMatch(t[0],p[2]));
+    if(p)matches.push({label:t[0]+' · '+t[1],sub:'Bab 0'+c.n,href:pageHref(c.n,p[0])});
+   }
+  });
+ });
+ if(typeof RSNS_POLICY_DATA!=='undefined')RSNS_POLICY_DATA.filter(p=>(p.code+' '+p.title).toLowerCase().includes(q)).forEach(p=>matches.push({label:p.code+' · '+p.title,sub:'Bab 05 · Dasar',href:pageHref(5,'hab-dasar'),code:p.code}));
+ $('#global-search-results').innerHTML=matches.slice(0,10).map(m=>'<a href="'+m.href+'" '+(m.code?'data-open-policy="'+esc(m.code)+'"':'')+'><strong>'+esc(m.label)+'</strong><small>'+esc(m.sub)+'</small></a>').join('')||'<p>Tiada hasil sepadan.</p>';
+ $('#global-search-results').hidden=false;$('#global-search').setAttribute('aria-expanded','true');
+}
+renderSidebar();renderDropdown();chooseMenu(1);
+$('#chapter-trigger').addEventListener('click',()=>openChapterMenu($('#chapter-menu').hidden));
+document.querySelectorAll('.menu-row').forEach(r=>r.addEventListener('pointerenter',()=>chooseMenu(Number(r.dataset.menuChapter))));
+document.querySelectorAll('.submenu-trigger').forEach(b=>b.addEventListener('click',()=>chooseMenu(Number(b.dataset.menuN))));
+$('#global-search').addEventListener('input',searchStory);$('#global-search').addEventListener('focus',()=>{if($('#global-search').value)searchStory()});
+$('#global-search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#global-search-results a')?.click()}});
+$('#menu-toggle').addEventListener('click',()=>{const open=$('#chapter-nav').classList.toggle('open');$('#menu-toggle').setAttribute('aria-expanded',String(open))});
+$('#sidebar-toggle').addEventListener('click',()=>{const open=$('#story-sidebar').classList.toggle('open');$('#sidebar-toggle').setAttribute('aria-expanded',String(open))});
+document.addEventListener('click',e=>{
+ if(!e.target.closest('#chapter-dropdown'))openChapterMenu(false);
+ if(!e.target.closest('#global-search-box'))closeSearch();
+ const a=e.target.closest('a[href^="#"]');if(!a)return;
+ if(a.dataset.hubTeras)requestedTeras=a.dataset.hubTeras;
+ const code=a.dataset.openPolicy;
+ if(code){e.preventDefault();if(a.hash===location.hash&&current.n===5&&current.id==='hab-dasar')viewPolicy(code);else{pendingPolicy=code;location.hash=a.hash}}
+ else if(a.hash===location.hash&&a.hash!=='#kandungan'&&a.hash!=='#main-content'){e.preventDefault();renderRoute()}
+ openChapterMenu(false);closeSearch();closeMobile();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){openChapterMenu(false);closeSearch();closeMobile()}});
+window.addEventListener('hashchange',renderRoute);
 window.addEventListener('scroll',()=>{const d=document.documentElement;$('#reading-progress').style.width=(d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight)*100)+'%'},{passive:true});
-if('IntersectionObserver' in window){const navLinks=[...document.querySelectorAll('#chapter-nav a')];const obs=new IntersectionObserver(entries=>{entries.filter(e=>e.isIntersecting).forEach(e=>navLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id)))},{rootMargin:'-15% 0px -65% 0px'});document.querySelectorAll('.chapter').forEach(e=>obs.observe(e));}
-renderDirectionOptions();filterPolicies();drawPop();setupMap();
+renderRoute();

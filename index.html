@@ -6,21 +6,38 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="theme-rsns.css">
+<link rel="stylesheet" href="theme-rsns.css?v=pages-2">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="data-rsns.js"></script><script defer src="story-rsns.js"></script>
+<script defer src="data-rsns.js"></script><script defer src="story-rsns.js?v=pages-2"></script>
 </head>
 <body>
-<a href="#bab-1" class="skip-link">Langkau ke kandungan</a>
+<a href="#main-content" class="skip-link">Langkau ke kandungan</a>
 <header class="topbar">
  <div class="nav-wrap">
-  <a class="brand" href="#utama"><img src="assets/theme/jata-selangor.png" alt="Jata Negeri Selangor"><span><strong>RS Negeri Selangor 2035</strong><small>Pengubahan · PLANMalaysia Selangor</small></span></a>
-  <nav id="chapter-nav" aria-label="Navigasi bab"><a href="#bab-1">Pengenalan</a><a href="#bab-2">Keperluan</a><a href="#bab-3">Parameter</a><a href="#bab-4">Hala Tuju</a><a href="#bab-5">Dasar</a><a href="#bab-6">Guna Tanah</a><a href="#bab-7">Pemantauan</a></nav>
+  <a class="brand" href="#utama"><span class="brand-mark"><img src="assets/theme/jata-selangor.png" alt="Jata Negeri Selangor"></span><span><strong>RS Negeri Selangor 2035</strong><small>PENGUBAHAN · PLANMALAYSIA SELANGOR</small></span></a>
+  <nav id="chapter-nav" aria-label="Navigasi utama">
+   <a class="nav-link home-link" href="#utama">Menu Utama</a>
+   <div class="nav-dropdown" id="chapter-dropdown">
+    <button type="button" class="nav-link chapter-trigger" id="chapter-trigger" aria-expanded="false" aria-controls="chapter-menu">Dokumentasi &amp; Bab <span aria-hidden="true">⌄</span></button>
+    <div class="chapter-menu" id="chapter-menu" hidden><div class="menu-main"><div class="menu-caption">Dokumentasi &amp; Bab</div><div id="dropdown-chapters"></div><a class="doc-menu-link" href="#dokumentasi">Dokumen &amp; Video <span>↗</span></a></div><div class="menu-sub" id="dropdown-submenu"></div></div>
+   </div>
+   <a class="nav-link document-link" href="#dokumentasi">Dokumen &amp; Video</a>
+   <div class="global-search" id="global-search-box"><label class="sr-only" for="global-search">Cari dalam StoryMap</label><span class="search-symbol" aria-hidden="true">⌕</span><input id="global-search" type="search" placeholder="Cari..." autocomplete="off" aria-expanded="false" aria-controls="global-search-results"><div id="global-search-results" class="search-results" hidden></div></div>
+  </nav>
   <button class="mobile-menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="chapter-nav" aria-label="Buka menu">☰</button>
  </div>
+ <div class="announcement-bar"><span class="welcome-label">SELAMAT DATANG <span aria-hidden="true">✦</span></span><span class="announcement-text">Rancangan Struktur Negeri Selangor 2035 (Pengubahan) <span aria-hidden="true">·</span> WARTA NO. 1000, 19 MAC 2026</span></div>
  <div class="reading-track"><div id="reading-progress"></div></div>
 </header>
-<main id="utama">
+<div class="story-layout">
+ <button id="sidebar-toggle" type="button" class="sidebar-toggle" aria-controls="story-sidebar" aria-expanded="false"><span aria-hidden="true">☰</span> Senarai Bab</button>
+ <aside id="story-sidebar" class="story-sidebar" aria-label="Senarai bab">
+  <div class="sidebar-head"><h2>Jelajah RSN Selangor</h2><p>Terokai perancangan negeri melalui tujuh bab dalam dokumen WARTA.</p></div>
+  <div id="sidebar-links" class="sidebar-links"></div>
+  <div class="sidebar-bottom"><a href="#dokumentasi"><span class="sidebar-doc-icon" aria-hidden="true">▤</span><span>Dokumen &amp; Video</span><span aria-hidden="true">↗</span></a></div>
+ </aside>
+ <main id="main-content" class="main-content">
+ <div id="home-view">
  <section class="hero">
   <div class="hero-inner">
    <p class="gazette"><span></span> WARTA NO. 1000 · 19 MAC 2026</p>
@@ -29,15 +46,16 @@
    <p class="hero-motto">Selangor Negeri Produktif, Progresif dan Pintar</p>
    <p class="hero-sub">Perancangan Melangkaui Kelaziman</p>
    <div class="hero-stats"><div><strong>7</strong><span>Bab</span></div><div><strong>73</strong><span>Dasar</span></div><div><strong>534</strong><span>Inisiatif Pelaksanaan</span></div></div>
-   <div class="hero-actions"><a class="btn primary" href="#kandungan">Mula Teroka <span aria-hidden="true">↓</span></a><button class="btn outline" data-action="media">Dokumen &amp; video</button></div>
+   <div class="hero-actions"><a class="btn primary" href="#bab-1">Mula Teroka <span aria-hidden="true">→</span></a><button class="btn outline" data-action="media">Dokumen &amp; video</button></div>
   </div>
  </section>
  <section id="kandungan" class="wide toc-section" aria-labelledby="toc-title">
   <div class="section-intro"><h2 id="toc-title">Isi Kandungan</h2><p>Telusuri tujuh bab mengikut susunan dokumen WARTA.</p></div>
   <div class="toc-grid" id="toc-grid"></div>
  </section>
- <div id="story-chapters"></div>
- <section class="wide library-section" id="dokumentasi">
+ </div>
+ <div id="story-chapters" hidden></div>
+ <section class="wide library-section" id="dokumentasi" hidden>
   <div class="section-intro"><h2>Dokumen &amp; video</h2><p>Rujuk dokumen asal bagi jadual, rajah, pelan subjek dan perincian yang lengkap.</p></div>
   <div class="resource-grid">
    <article class="card doc-card"><img src="assets/theme/cover-rsns.jpg" alt="Muka hadapan rasmi RS Negeri Selangor 2035 (Pengubahan)"><div><h3>RS Negeri Selangor 2035 (Pengubahan)</h3><p>Dokumen WARTA No. 1000 · 19 Mac 2026 · 473 halaman</p><a class="btn primary" href="https://drive.google.com/file/d/19VA8PXdJJ-dIYwDzwRsj-fDcd4sYFdG7/view" target="_blank" rel="noopener">Buka PDF asal ↗</a></div></article>
@@ -45,7 +63,8 @@
   </div>
  </section>
 </main>
-<footer><div class="wide footer-inner"><div><strong>PLANMalaysia Selangor</strong><p>Jabatan Perancangan Bandar dan Desa Negeri Selangor</p></div><p>StoryMap RS Negeri Selangor 2035 (Pengubahan)<br><small>Sumber utama: dokumen WARTA No. 1000, 19 Mac 2026</small></p><a href="#utama" class="back-top">Kembali ke atas ↑</a></div></footer>
+</div>
+<footer><div class="wide footer-inner"><div><strong>PLANMalaysia Selangor</strong><p>Jabatan Perancangan Bandar dan Desa Negeri Selangor</p></div><p>StoryMap RS Negeri Selangor 2035 (Pengubahan)<br><small>Sumber utama: dokumen WARTA No. 1000, 19 Mac 2026</small></p><a href="#utama" class="back-top">Halaman utama ↑</a></div></footer>
 <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-header"><h2 id="dialog-title"></h2><button type="button" id="close-dialog" aria-label="Tutup">×</button></div><div id="dialog-body"></div></dialog>
 </body>
 </html>
