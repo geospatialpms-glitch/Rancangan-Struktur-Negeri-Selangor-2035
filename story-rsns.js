@@ -198,15 +198,14 @@ async function viewDistrictMap(){
   const entries=Object.entries(d.encodedRings||{}).sort((a,b)=>a[0].localeCompare(b[0]));
   if(entries.length!==9)throw new Error('Data tidak lengkap');
   const host=$('#district-map');host.innerHTML='';
-  districtMap=L.map(host,{scrollWheelZoom:false,preferCanvas:true});
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(districtMap);
+  districtMap=L.map(host,{scrollWheelZoom:false,preferCanvas:true,minZoom:6,maxZoom:13});
   const districtColors=['#be7d85','#b6a1d1','#c5a66b','#7fb2a3','#c9899c','#81a9ce','#b39a73','#d9ae78','#a0ba8f'];
   const groups={},select=$('#district-select');
   const label=n=>n==='Kelang'?'Klang':n;
   entries.forEach(([name,rings],idx)=>{
    const group=L.polygon(rings.map(r=>[decodeDistrictRing(r)]),{color:'#8c4154',weight:1.7,fillColor:districtColors[idx],fillOpacity:.35}).addTo(districtMap);
    const option=document.createElement('option');option.value=name;option.textContent=label(name);select.appendChild(option);
-   group.bindTooltip(label(name),{sticky:true});group.bindPopup('<strong>Daerah '+esc(label(name))+'</strong><br><small>Sempadan daerah dipermudah</small>');
+   group.bindTooltip(label(name),{permanent:true,direction:'center',className:'district-name',opacity:1});group.bindPopup('<strong>Daerah '+esc(label(name))+'</strong><br><small>Sempadan daerah dipermudah</small>');
    groups[name]=group;group.on('click',()=>chooseDistrict(name,false));
   });
   const bounds=L.featureGroup(Object.values(groups)).getBounds();
