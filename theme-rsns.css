@@ -301,11 +301,9 @@ html{scroll-padding-top:calc(var(--header-height) + 18px)}
 #district-map .district-name{background:transparent;border:0;box-shadow:none;color:#66373e;font:700 11px/1.2 inherit;font-family:inherit;font-size:11px;font-weight:700;padding:0;text-shadow:0 1px 2px #fff,1px 0 2px #fff,-1px 0 2px #fff;pointer-events:none}
 #district-map .district-name:before{display:none}
 
-/* Silent, curated RSN source-video background. The existing map and hero text stay above it. */
-.panorama-video{object-position:50% 50%;filter:saturate(.82) contrast(.96)}
-.panorama-video-meta{position:absolute;z-index:4;bottom:12px;right:clamp(16px,4.5vw,85px);display:flex;align-items:center;gap:8px;max-width:calc(100% - 32px)}
-.panorama-video-meta .panorama-image-note{position:static;max-width:none;font-size:9px;line-height:1.4}
-.panorama-video-toggle{flex:0 0 auto;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid #f0d8ae91;color:#ffe6b9;background:#49313f9c;border-radius:50%;backdrop-filter:blur(8px);font-size:14px;line-height:1;cursor:pointer}
-.panorama-video-toggle[hidden]{display:none}
-.panorama-video-toggle:hover,.panorama-video-toggle:focus-visible{background:#765361d9;outline:2px solid #f4d499;outline-offset:3px}
-@media(max-width:620px){.panorama-video{object-position:66% center}.panorama-video-meta{left:19px;right:19px;justify-content:space-between;bottom:10px;gap:8px}.panorama-video-meta .panorama-image-note{font-size:8px}.panorama-video-toggle{width:30px;height:30px;font-size:12px}}
+/* High-resolution original panorama: vivid city lights, natural sky and sharp transport detail. */
+.panorama-still{filter:saturate(1.17) contrast(1.035) brightness(1.07);object-position:59% 58%}
+@media(min-width:851px){
+ .panorama-shade{background:linear-gradient(90deg,rgba(66,32,49,.97) 0%,rgba(100,43,63,.94) 23%,rgba(112,43,62,.79) 42%,rgba(97,48,66,.38) 56%,rgba(80,52,67,.06) 73%,rgba(67,38,56,.07) 100%),linear-gradient(0deg,rgba(54,37,43,.17),transparent 38%)}
+}
+@media(max-width:620px){.panorama-still{object-position:66% center}}
