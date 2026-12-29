@@ -232,8 +232,9 @@ function initHomeCarousel(){
   if(!scrollReady||!section.offsetWidth)return;
   const target=Math.max(0,scrollStart()+step*index);
   jumpTarget=target;jumpUntil=performance.now()+1600;
-  window.scrollTo({top:target,behavior:motion.matches?'instant':'smooth'});
-  if(motion.matches)queueScroll();
+  // Synchronize the pinned scroll position immediately; image and text transitions remain animated.
+  window.scrollTo({top:target,behavior:'instant'});
+  queueScroll();
  }
  function configure(){
   if(!section.offsetWidth)return;
