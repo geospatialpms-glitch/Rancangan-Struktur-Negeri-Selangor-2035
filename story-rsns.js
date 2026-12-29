@@ -150,22 +150,50 @@ function chapterBody(c){
  case 7:return head('Tiga peringkat organisasi perancangan')+grid([card('Persekutuan','MPFN, MNKT dan MTN.'),card('Negeri','MMKN, JPNS, PLANMalaysia Selangor serta jabatan dan agensi pelaksana.'),card('Tempatan','Pihak Berkuasa Tempatan (PBT) dan Pejabat Daerah dan Tanah (PDT).')])+head('Urus tadbir perancangan cekap dan pintar')+grid([card('Amalan mesra pelabur & Ease of Doing Business','SPEED Selangor menyelaras prosedur pembangunan dan meningkatkan kecekapan urusan.'),'<article class="card"><h3>State Urban Observatory (SUO)</h3><ul><li>Pengumpulan data bersepadu</li><li>Analisis pintar</li><li>Perancangan berasaskan bukti</li><li>Pemantauan dan penilaian</li></ul>'+readBtn(7,462)+'</article>'],'cols-2')+mapsFor(7)+head('Tiga komponen pemantauan')+grid([card('Pencapaian','Pengukuran indikator, sasaran dan unjuran pembangunan.'),card('Pematuhan','Pematuhan dasar, cadangan dan Pelan Strategik Guna Tanah melalui SISMAPS.'),card('Pengawalan & penguatkuasaan','Kawalan cadangan RS oleh PBT, LUAS, JAS dan agensi berkaitan.')])+source('449, 460–471')+sub;
  }
 }
-// Homepage chapter previews: official WARTA graphics and data-driven visual summaries.
-const homeCards=[
- {image:'kawasan-kajian',visual:'Peta kawasan kajian',desc:'Definisi, fungsi dan proses penyediaan rancangan struktur.'},
- {image:'guna-tanah-2022',visual:'Guna tanah semasa 2022',desc:'Trend pembangunan, agenda perancangan dan isu strategik.'},
- {kind:'projection',visual:'Unjuran asal hingga 2035',desc:'Potensi negeri, parameter dan unjuran keperluan sektor.'},
- {image:'konsep-pembangunan',visual:'Konsep pembangunan',desc:'Matlamat pembangunan, tiga teras dan konsep spatial.'},
- {kind:'policy',visual:'Ringkasan dasar WARTA',desc:'Terokai semua dasar, inisiatif dan agensi melalui Hab Dasar.'},
- {image:'pelan-strategik-guna-tanah',visual:'Pelan strategik guna tanah',desc:'Kesesuaian pembangunan, kawasan berhalangan dan strategi guna tanah.'},
- {image:'struktur-pemantauan',visual:'Struktur pelaksanaan & pemantauan',desc:'Tadbir urus, mekanisme pelaksanaan dan pemantauan rancangan.'}
-];
-function homeVisual(c,h){
- if(h.image)return '<div class="toc-visual map-preview preview-'+c.n+'"><img src="assets/pelan/'+h.image+'.jpg" loading="lazy" alt="'+esc(h.visual)+' daripada dokumen WARTA"><span class="preview-label">Pelan / rajah WARTA</span></div>';
- if(h.kind==='projection'){const years=[2020,2025,2030,2035],totals=years.map((y,i)=>pop.reduce((sum,row)=>sum+row[i+1],0)),max=Math.max(...totals);return '<div class="toc-visual projection-preview"><div><span class="preview-mini">UNJURAN PENDUDUK 2035</span><strong>9.0<span> juta</span></strong><small>Unjuran asal RSN 2017</small></div><div class="mini-bars" aria-label="'+years.map((y,i)=>y+': '+(totals[i]/1000).toFixed(2)+' juta').join(', ')+'">'+years.map((y,i)=>'<span><i style="height:'+Math.round(totals[i]/max*100)+'%"></i><small>'+y+'</small></span>').join('')+'</div></div>';}
- return '<div class="toc-visual policy-preview"><div class="policy-big"><span class="preview-mini">DASAR WARTA</span><strong>73</strong></div><div class="policy-breakdown" aria-label="11 dasar Teras 1, 36 dasar Teras 2, 26 dasar Teras 3"><span><i style="--bar-color:#b995c3;--bar-width:31%"></i><b>11</b> Teras 1</span><span><i style="--bar-color:#8bb79a;--bar-width:100%"></i><b>36</b> Teras 2</span><span><i style="--bar-color:#91b1d2;--bar-width:72%"></i><b>26</b> Teras 3</span></div></div>';
+// Homepage chapter carousel. Chapter descriptions and links use the same source as the chapter pages.
+function initHomeCarousel(){
+ const stage=$('#chapter-carousel'),rail=$('#chapter-rail'),backdrops=$('#chapter-backdrops');
+ if(!stage||!rail||!backdrops)return;
+ const num=n=>String(n).padStart(2,'0');
+ const imagePath=n=>'assets/theme/chapters/bab-'+num(n)+'.webp';
+ let active=0;
+ backdrops.innerHTML=chapters.map((c,i)=>'<img class="chapter-backdrop'+(i===0?' is-current':'')+'" src="'+imagePath(c.n)+'" alt="" width="1600" height="900" decoding="async" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'>').join('');
+ rail.innerHTML=chapters.map((c,i)=>'<button type="button" class="chapter-slider-card'+(i===0?' is-active':'')+'" data-carousel-index="'+i+'" aria-pressed="'+(i===0)+'" aria-label="Bab '+num(c.n)+': '+esc(c.short)+'"><img src="'+imagePath(c.n)+'" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chapter-card-shade" aria-hidden="true"></span><span class="chapter-card-number">BAB '+num(c.n)+'</span><span class="chapter-card-title">'+esc(c.short)+'</span></button>').join('');
+ const cards=Array.from(rail.querySelectorAll('.chapter-slider-card'));
+ const images=Array.from(backdrops.querySelectorAll('.chapter-backdrop'));
+ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function revealCard(card){
+  if(!rail.offsetWidth)return;
+  requestAnimationFrame(()=>{
+   const a=rail.getBoundingClientRect(),b=card.getBoundingClientRect();
+   const delta=b.left-a.left-(a.width-b.width)/2;
+   rail.scrollTo({left:rail.scrollLeft+delta,behavior:reduceMotion?'auto':'smooth'});
+  });
+ }
+ function selectChapter(index,opts={}){
+  active=(index+chapters.length)%chapters.length;
+  const c=chapters[active],n=num(c.n),pages=pagesByChapter[c.n].length;
+  cards.forEach((card,i)=>{const selected=i===active;card.classList.toggle('is-active',selected);card.setAttribute('aria-pressed',String(selected))});
+  images.forEach((img,i)=>img.classList.toggle('is-current',i===active));
+  $('#carousel-kicker').textContent='BAB '+n+' · '+pages+' HALAMAN';
+  $('#carousel-title').textContent=c.short;
+  $('#carousel-summary').textContent=c.intro;
+  const link=$('#carousel-explore');link.href=pageHref(c.n);link.innerHTML='Teroka Bab '+n+' <span aria-hidden="true">↗</span>';
+  const position=$('#carousel-position');position.innerHTML='<strong>'+n+'</strong><span>/</span>'+num(chapters.length);
+  position.setAttribute('aria-label','Bab '+c.n+' daripada '+chapters.length);
+  stage.dataset.active=String(c.n);
+  if(opts.reveal!==false)revealCard(cards[active]);
+  if(opts.focus)cards[active].focus({preventScroll:true});
+ }
+ rail.addEventListener('click',e=>{const button=e.target.closest('[data-carousel-index]');if(button)selectChapter(Number(button.dataset.carouselIndex))});
+ rail.addEventListener('keydown',e=>{if(!e.target.closest('[data-carousel-index]'))return;let target;
+  if(e.key==='ArrowRight')target=active+1;else if(e.key==='ArrowLeft')target=active-1;else if(e.key==='Home')target=0;else if(e.key==='End')target=chapters.length-1;else return;
+  e.preventDefault();selectChapter(target,{focus:true});
+ });
+ $('#carousel-prev').addEventListener('click',()=>selectChapter(active-1));
+ $('#carousel-next').addEventListener('click',()=>selectChapter(active+1));
+ selectChapter(0,{reveal:false});
 }
-$('#toc-grid').innerHTML=chapters.map(c=>{const h=homeCards[c.n-1];return '<a class="toc-item" href="#bab-'+c.n+'">'+homeVisual(c,h)+'<div class="toc-details"><div class="toc-eyebrow"><span class="num">BAB 0'+c.n+'</span><span class="toc-pages">'+[3,5,3,3,5,3,4][c.n-1]+' halaman</span></div><h3>'+esc(c.short)+'</h3><p>'+esc(h.desc)+'</p><div class="toc-open">Terokai bab <span aria-hidden="true">↗</span></div></div></a>'}).join('');
 const dialog=$('#detail-dialog'), dialogTitle=$('#dialog-title'), dialogBody=$('#dialog-body');
 let version=0, originFocus=null, districtMap=null;
 function clearDistrictMap(){if(districtMap){districtMap.remove();districtMap=null;}}
@@ -496,3 +524,4 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){openChapterMenu(fal
 window.addEventListener('hashchange',renderRoute);
 window.addEventListener('scroll',()=>{const d=document.documentElement;$('#reading-progress').style.width=(d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight)*100)+'%'},{passive:true});
 renderRoute();
+initHomeCarousel();

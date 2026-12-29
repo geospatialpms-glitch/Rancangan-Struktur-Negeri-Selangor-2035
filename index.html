@@ -6,9 +6,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="theme-rsns.css?v=rsn-panorama-hd-1">
+<link rel="stylesheet" href="theme-rsns.css?v=home-carousel-1">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="data-rsns.js"></script><script defer src="story-rsns.js?v=panorama-5"></script>
+<script defer src="data-rsns.js"></script><script defer src="story-rsns.js?v=home-carousel-1"></script>
 </head>
 <body class="home-route">
 <a href="#main-content" class="skip-link">Langkau ke kandungan</a>
@@ -40,10 +40,9 @@
    <p class="panorama-motto">Selangor Negeri Produktif, Progresif dan Pintar <span>— Perancangan Melangkaui Kelaziman</span></p>
    <p class="panorama-desc">Perancangan spatial strategik ke arah pembangunan mampan, berdaya saing dan berdaya huni merangkumi 9 daerah, 12 PBT, 73 dasar dan 534 inisiatif pelaksanaan.</p>
    <div class="panorama-actions">
-    <a class="btn panorama-primary" href="#bab-1">Mula Teroka <span aria-hidden="true">→</span></a>
+    <a class="btn panorama-primary" href="#kandungan">Mula Teroka <span aria-hidden="true">→</span></a>
     <button class="btn panorama-secondary" type="button" data-action="district-map">Lihat Peta Interaktif <span aria-hidden="true">↗</span></button>
    </div>
-   <div class="panorama-facts" aria-label="Ringkasan rasmi"><span><b>✓</b> 7 Bab Utama</span><span><b>✓</b> 73 Dasar</span><span><b>✓</b> 534 Inisiatif Pelaksanaan</span></div>
   </div>
   <div class="panorama-map-panel">
    <button class="panorama-map-button" type="button" data-action="district-map" aria-label="Terokai peta interaktif sembilan daerah Selangor">
@@ -54,7 +53,6 @@
   </div>
  </div>
  <p class="panorama-image-note">Ilustrasi konsep pembangunan bandar · bukan foto lokasi sebenar</p>
- <a class="panorama-down" href="#kandungan" aria-label="Lihat kandungan halaman utama">⌄</a>
 </section>
 <div class="story-layout">
  <button id="sidebar-toggle" type="button" class="sidebar-toggle" aria-controls="story-sidebar" aria-expanded="false"><span aria-hidden="true">☰</span> Senarai Bab</button>
@@ -66,22 +64,42 @@
  <main id="main-content" class="main-content">
  <div id="home-view">
  <section class="home-overview" aria-label="RSN Selangor 2035 dalam angka">
-  <div class="overview-top"><h2>RSN Selangor dalam angka</h2><a href="#bab-5/5.1" class="overview-link">Ringkasan rasmi <span aria-hidden="true">↗</span></a></div>
+  <div class="overview-top"><h2>RSN Selangor dalam Angka</h2><a href="#bab-5/5.1" class="overview-link">Ringkasan rasmi <span aria-hidden="true">↗</span></a></div>
   <div class="home-stats">
    <a href="#kandungan"><span class="stat-value">7</span><span class="stat-label">Bab</span><span class="stat-rule"></span></a>
-   <a href="#bab-4/4.2"><span class="stat-value">3</span><span class="stat-label">Teras pembangunan</span><span class="stat-rule"></span></a>
-   <a href="#bab-4/4.2"><span class="stat-value">17</span><span class="stat-label">Hala tuju strategik</span><span class="stat-rule"></span></a>
+   <a href="#bab-4/4.2"><span class="stat-value">3</span><span class="stat-label">Teras Pembangunan</span><span class="stat-rule"></span></a>
+   <a href="#bab-4/4.2"><span class="stat-value">17</span><span class="stat-label">Hala Tuju Strategik</span><span class="stat-rule"></span></a>
    <a href="#bab-5/hab-dasar"><span class="stat-value">73</span><span class="stat-label">Dasar</span><span class="stat-rule"></span></a>
-   <a href="#bab-5/5.1"><span class="stat-value">534</span><span class="stat-label">Inisiatif pelaksanaan</span><span class="stat-rule"></span></a>
+   <a href="#bab-5/5.1"><span class="stat-value">534</span><span class="stat-label">Inisiatif Pelaksanaan</span><span class="stat-rule"></span></a>
   </div>
  </section>
- <section id="kandungan" class="wide toc-section" aria-labelledby="toc-title">
-  <div class="section-intro home-section-intro"><div><h2 id="toc-title">Terokai setiap bab</h2><p>Ikuti perjalanan perancangan negeri melalui tujuh bab dokumen WARTA.</p></div><span class="page-counter">7 bab · 26 halaman</span></div>
-  <div class="toc-grid" id="toc-grid"></div>
- </section>
- <section class="wide home-source" aria-labelledby="source-title">
-  <div class="source-cover"><img src="assets/theme/cover-rsns.jpg" alt="Muka hadapan RS Negeri Selangor 2035 (Pengubahan)" loading="lazy"></div>
-  <div class="source-info"><p class="source-kicker">DOKUMEN RASMI</p><h2 id="source-title">RS Negeri Selangor 2035 (Pengubahan)</h2><p>Rujuk dokumen WARTA asal untuk perincian dasar, jadual, rajah dan pelan strategik. Video rujukan turut disediakan.</p><div class="source-meta"><span>Warta No. 1000</span><span>19 Mac 2026</span><span>473 halaman</span></div><a class="btn primary" href="#dokumentasi">Dokumen &amp; Video <span aria-hidden="true">→</span></a></div>
+ <section id="kandungan" class="wide chapter-carousel-section" aria-labelledby="toc-title">
+  <div class="chapter-section-heading">
+   <div><h2 id="toc-title">Terokai setiap bab</h2><p>Pilih bab untuk meneroka hala tuju pembangunan Negeri Selangor.</p></div>
+   <span class="chapter-section-count">7 Bab <span aria-hidden="true">·</span> 26 Halaman</span>
+  </div>
+  <div class="chapter-carousel" id="chapter-carousel" role="region" aria-roledescription="karusel" aria-label="Tujuh bab RSN Selangor">
+   <div class="chapter-backdrops" id="chapter-backdrops" aria-hidden="true"></div>
+   <div class="chapter-carousel-shade" aria-hidden="true"></div>
+   <div class="chapter-carousel-copy">
+    <div class="chapter-active-details" aria-live="polite" aria-atomic="true">
+     <p class="chapter-carousel-kicker" id="carousel-kicker">BAB 01 <span aria-hidden="true">·</span> 3 HALAMAN</p>
+     <h3 id="carousel-title">Pengenalan</h3>
+     <p class="chapter-carousel-summary" id="carousel-summary">Definisi, fungsi, kerangka perundangan, kawasan kajian dan proses penyediaan RS Negeri Selangor 2035 (Pengubahan).</p>
+    </div>
+    <a class="carousel-explore btn" id="carousel-explore" href="#bab-1">Teroka Bab 01 <span aria-hidden="true">↗</span></a>
+    <div class="carousel-controls" aria-label="Navigasi karusel">
+     <button type="button" id="carousel-prev" class="carousel-arrow" aria-label="Bab sebelumnya"><span aria-hidden="true">‹</span></button>
+     <span class="carousel-position" id="carousel-position" aria-label="Bab 1 daripada 7"><strong>01</strong><span>/</span>07</span>
+     <button type="button" id="carousel-next" class="carousel-arrow" aria-label="Bab seterusnya"><span aria-hidden="true">›</span></button>
+    </div>
+   </div>
+   <div class="chapter-carousel-selector">
+    <div class="chapter-selector-head"><span>Pilih bab</span><span class="chapter-selector-hint">Leret untuk melihat semua bab <span aria-hidden="true">→</span></span></div>
+    <div class="chapter-rail" id="chapter-rail" role="group" aria-label="Pilih bab 01 hingga 07"></div>
+    <p class="chapter-carousel-credit">Visual daripada video RS Negeri Selangor 2035 (Pengubahan)</p>
+   </div>
+  </div>
  </section>
  </div>
  <div id="story-chapters" hidden></div>
