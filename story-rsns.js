@@ -156,15 +156,16 @@ function initHomeCarousel(){
  const section=$('#kandungan'),sticky=section&&section.querySelector('.chapter-scroll-sticky');
  const stage=$('#chapter-carousel'),rail=$('#chapter-rail'),backdrops=$('#chapter-backdrops');
  if(!section||!sticky||!stage||!rail||!backdrops)return;
- const num=n=>String(n).padStart(2,'0'),imagePath=n=>'assets/theme/chapters/bab-'+num(n)+'.webp';
+ const num=n=>String(n).padStart(2,'0'),naturalShots=new Set([2,4,5,6,7]),imagePath=n=>'assets/theme/chapters/'+(naturalShots.has(n)?'natural/':'')+'bab-'+num(n)+'.webp';
+ const imageSize=n=>naturalShots.has(n)?' width="1280" height="720"':' width="1600" height="900"';
  const count=chapters.length,clampIndex=index=>Math.max(0,Math.min(count-1,index));
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
  const details=stage.querySelector('.chapter-active-details'),progress=$('#chapter-step-progress');
  const prev=$('#carousel-prev'),next=$('#carousel-next'),hint=$('#chapter-scroll-hint'),selectorHint=$('#chapter-selector-hint');
  let active=-1,scrollReady=null,step=250,scrollFrame=0,jumpTarget=null,jumpUntil=0,textAnim=null;
- backdrops.innerHTML=chapters.map((c,i)=>'<img class="chapter-backdrop'+(i===0?' is-current':'')+'" src="'+imagePath(c.n)+'" alt="" width="1600" height="900" decoding="async" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'>').join('');
- rail.innerHTML=chapters.map((c,i)=>'<button type="button" class="chapter-slider-card'+(i===0?' is-active':'')+'" data-carousel-index="'+i+'" aria-pressed="'+(i===0)+'" aria-label="Bab '+num(c.n)+': '+esc(c.short)+'"><span class="chapter-card-photo"><img src="'+imagePath(c.n)+'" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chapter-card-number">BAB '+num(c.n)+'</span></span><span class="chapter-card-title">'+esc(c.short)+'</span></button>').join('');
- if(progress)progress.innerHTML=chapters.map(()=>'<i></i>').join('');
+ backdrops.innerHTML=chapters.map((c,i)=>'<img class="chapter-backdrop'+(i===0?' is-current':'')+'" src="'+imagePath(c.n)+'" alt=""'+imageSize(c.n)+' decoding="async" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'>').join('');
+ rail.innerHTML=chapters.map((c,i)=>'<button type="button" class="chapter-slider-card'+(i===0?' is-active':'')+'" data-carousel-index="'+i+'" aria-pressed="'+(i===0)+'" aria-label="Bab '+num(c.n)+': '+esc(c.short)+'"><span class="chapter-card-photo"><img src="'+imagePath(c.n)+'"'+imageSize(c.n)+' alt="" loading="lazy" decoding="async"><span class="chapter-card-number">BAB '+num(c.n)+'</span></span><span class="chapter-card-title">'+esc(c.short)+'</span></button>').join('');
+ if(progress)progress.innerHTML=chapters.map((c,i)=>'<button type="button" data-progress-index="'+i+'" title="Bab '+num(c.n)+': '+esc(c.short)+'" aria-label="Lompat ke Bab '+num(c.n)+': '+esc(c.short)+'"></button>').join('');
  const cards=Array.from(rail.querySelectorAll('.chapter-slider-card'));
  const images=Array.from(backdrops.querySelectorAll('.chapter-backdrop'));
  if('IntersectionObserver' in window){
@@ -193,7 +194,7 @@ function initHomeCarousel(){
   const c=chapters[active],n=num(c.n),pages=pagesByChapter[c.n].length;
   cards.forEach((card,i)=>{const selected=i===active;card.classList.toggle('is-active',selected);card.setAttribute('aria-pressed',String(selected));});
   images.forEach((img,i)=>{img.classList.toggle('is-current',i===active);if(Math.abs(i-active)<=1)img.loading='eager';});
-  steps.forEach((s,i)=>{s.classList.toggle('is-passed',i<active);s.classList.toggle('is-current',i===active);});
+  steps.forEach((s,i)=>{s.classList.toggle('is-passed',i<active);s.classList.toggle('is-current',i===active);if(i===active)s.setAttribute('aria-current','step');else s.removeAttribute('aria-current');});
   $('#carousel-kicker').textContent='BAB '+n+' · '+pages+' HALAMAN';
   $('#carousel-title').textContent=c.short;
   $('#carousel-summary').textContent=c.intro;
@@ -250,7 +251,7 @@ function initHomeCarousel(){
    section.classList.toggle('is-scroll-ready',scrollReady);
 
    if(hint)hint.textContent=scrollReady?'Skrol ke bawah atau ke atas untuk bertukar bab, atau pilih kad bab.':'Pilih kad atau gunakan anak panah untuk meneroka tujuh bab.';
-   if(selectorHint)selectorHint.textContent=scrollReady?'Skrol ↑ / ↓ untuk bertukar bab':'Leret untuk melihat semua bab';
+   if(selectorHint)selectorHint.textContent=scrollReady?'Skrol ↑ / ↓ atau leret kad →':'Leret untuk melihat semua bab →';
    if(scrollReady)queueScroll();
   }
   // Leave the last chapter fully visible even on unusually tall displays.
@@ -258,6 +259,7 @@ function initHomeCarousel(){
   section.style.setProperty('--chapter-scroll-space',scrollReady?((count-1)*step+finalHold)+'px':'0px');
  }
  rail.addEventListener('click',e=>{const button=e.target.closest('[data-carousel-index]');if(button)choose(Number(button.dataset.carouselIndex));});
+ progress?.addEventListener('click',e=>{const button=e.target.closest('[data-progress-index]');if(button)choose(Number(button.dataset.progressIndex));});
  rail.addEventListener('keydown',e=>{if(!e.target.closest('[data-carousel-index]'))return;let target;
   if(e.key==='ArrowRight'||e.key==='ArrowDown')target=active+1;
   else if(e.key==='ArrowLeft'||e.key==='ArrowUp')target=active-1;
@@ -266,7 +268,7 @@ function initHomeCarousel(){
  });
  $('#chapter-visual-expand')?.addEventListener('click',()=>{
   const c=chapters[active];if(!c)return;
-  showDialog('Bab '+num(c.n)+' · '+c.short,'<figure class="chapter-photo-view"><img class="chapter-photo-full" src="'+imagePath(c.n)+'" width="1600" height="900" alt="Visual Bab '+num(c.n)+': '+esc(c.short)+'" loading="eager"><figcaption>Visual daripada video RS Negeri Selangor 2035 (Pengubahan). Paparan dipertingkat dengan pelarasan warna.</figcaption></figure>');
+  showDialog('Bab '+num(c.n)+' · '+c.short,'<figure class="chapter-photo-view"><img class="chapter-photo-full" src="'+imagePath(c.n)+'"'+imageSize(c.n)+' alt="Visual Bab '+num(c.n)+': '+esc(c.short)+'" loading="eager"><figcaption>Petikan visual daripada video RS Negeri Selangor 2035 (Pengubahan).</figcaption></figure>');
  });
  prev.addEventListener('click',()=>choose(active-1));
  next.addEventListener('click',()=>choose(active+1));

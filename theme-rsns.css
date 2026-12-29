@@ -1213,3 +1213,191 @@ html{scroll-padding-top:calc(var(--header-height) + 18px)}
 @media(prefers-reduced-motion:reduce){
  .chapter-showcase .chapter-backdrop,.chapter-showcase .chapter-slider-card,.chapter-showcase .chapter-card-photo img,.chapter-showcase .chapter-visual-expand{transition:none!important}
 }
+
+
+/* Immersive editorial chapter slider – source-video landscapes behind a
+   concentrated maroon reading gradient, with a draggable portrait card rail. */
+.home-route .chapter-carousel.chapter-showcase.chapter-immersive{
+ display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);
+ align-items:center;gap:clamp(24px,3vw,46px);
+ min-height:clamp(405px,calc(100svh - var(--header-height) - 142px),580px);
+ padding:clamp(27px,3vw,48px);padding-bottom:clamp(38px,4vw,62px);
+ border-radius:23px;border:1px solid #c9af8580;background:#432b33;box-shadow:0 13px 33px #593b3025;
+ overflow:hidden;isolation:isolate;color:#fff8ed;
+}
+.chapter-immersive .chapter-backdrops{position:absolute;inset:0;z-index:-3;background:#422d34 url('assets/theme/chapters/bab-01.webp') center/cover no-repeat}
+.chapter-immersive .chapter-backdrop{
+ object-fit:cover;object-position:center 56%;filter:saturate(1.04) contrast(1.035) brightness(1.01);
+ transform:scale(1.012);transition:opacity .55s ease,transform .85s cubic-bezier(.22,.61,.36,1);
+}
+.chapter-immersive .chapter-backdrop.is-current{transform:none}
+.chapter-immersive[data-active="1"] .chapter-backdrop{object-position:center 59%}
+.chapter-immersive[data-active="2"] .chapter-backdrop{object-position:center 52%}
+.chapter-immersive[data-active="4"] .chapter-backdrop{object-position:center 54%}
+.chapter-immersive[data-active="5"] .chapter-backdrop{object-position:center 60%}
+.chapter-immersive[data-active="6"] .chapter-backdrop{object-position:center 62%}
+.chapter-immersive[data-active="7"] .chapter-backdrop{object-position:center 52%}
+.chapter-immersive .chapter-carousel-shade{
+ position:absolute;inset:0;z-index:-2;pointer-events:none;
+ background:linear-gradient(90deg,rgba(47,23,32,.94) 0%,rgba(70,32,44,.80) 24%,rgba(64,36,43,.49) 40%,rgba(43,31,33,.12) 65%,transparent 100%),
+ linear-gradient(0deg,rgba(35,23,30,.77) 0%,rgba(41,27,31,.28) 34%,transparent 64%);
+}
+.chapter-immersive .chapter-carousel-copy{
+ align-self:center;justify-content:center;padding:3px 0 0 5px;max-width:none;color:#fffbf3;z-index:1;
+}
+.chapter-immersive .chapter-carousel-copy::before{display:none}
+.chapter-immersive .chapter-carousel-kicker{
+ background:#43292f7b;border:1px solid #f2d6ac58;color:#ffe2a8;
+ font:700 11px/1.4 Inter,Arial,sans-serif;letter-spacing:.11em;margin:0 0 16px;padding:7px 11px;
+ border-radius:7px;
+}
+.chapter-immersive .chapter-carousel-kicker::before{background:#ffd58a;box-shadow:0 0 8px #e8be7770}
+.chapter-immersive .chapter-carousel-copy h3{
+ font:700 clamp(2.65rem,4.35vw,4.35rem)/.98 "Cormorant Garamond",Georgia,serif;
+ letter-spacing:-.025em;color:#fffaf2;text-shadow:0 3px 18px #27152286;margin:0 0 17px;overflow-wrap:break-word;
+}
+.chapter-immersive .chapter-carousel-summary{
+ font:500 clamp(.9rem,1.12vw,1.02rem)/1.66 Inter,Arial,sans-serif;color:#fff6eb;
+ margin:0 0 23px;max-width:465px;text-shadow:0 1px 5px #24151f8f;
+}
+.chapter-immersive .carousel-explore.btn{
+ background:linear-gradient(120deg,#f9e0a8,#e4b96b);color:#513025;border-color:#f6d28c;
+ border-radius:10px;min-height:46px;box-shadow:0 6px 16px #24141b44;font:750 13px/1.2 Inter,Arial,sans-serif;
+}
+.chapter-immersive .carousel-explore.btn span{color:#513025}
+.chapter-immersive .carousel-explore.btn:hover{background:#ffe5ab;color:#502e26;box-shadow:0 6px 18px #e2b36550}
+.chapter-immersive .carousel-controls{margin-top:clamp(18px,2.5vh,25px);gap:12px}
+.chapter-immersive .carousel-arrow{width:43px;height:43px;background:#fff7de19;color:#fff5dc;border-color:#f2d7a984;box-shadow:0 3px 8px #22131925}
+.chapter-immersive .carousel-arrow:not(:disabled):hover{background:#f5d391;color:#5d3441;border-color:#f5d391}
+.chapter-immersive .carousel-arrow:disabled{opacity:.37;background:#fff6e10a;color:#f3ddbb;border-color:#e6cea948}
+.chapter-immersive .carousel-position{color:#f9e1bc}
+.chapter-immersive .carousel-position strong{color:#ffdf9b;font-weight:750}
+.chapter-immersive .chapter-visual-expand{
+ background:#33272b9c;color:#fff7e4;box-shadow:0 4px 12px #211a2050;border-color:#ffe4b875;
+ top:17px;right:18px;padding:10px 13px;z-index:3;backdrop-filter:none;
+}
+.chapter-immersive .chapter-visual-expand:hover{background:#f8e2b6;color:#5c3341}
+.chapter-immersive .chapter-visual-credit{
+ position:absolute;right:19px;bottom:15px;z-index:2;max-width:calc(100% - 38px);
+ color:#fff4e3c9;background:#32242a99;border:1px solid #f7dfb51a;
+ border-radius:6px;font-size:10px;padding:5px 8px;text-align:right;
+}
+.chapter-immersive .chapter-carousel-selector{
+ align-self:end;width:100%;min-width:0;z-index:2;padding:0 0 10px;margin:0;
+}
+.chapter-immersive .chapter-selector-head{
+ color:#fffaf2;font:750 13px/1.4 Inter,Arial,sans-serif;margin:0 0 8px;padding:0 2px;
+ text-shadow:0 2px 8px #20121caa;letter-spacing:.015em;
+}
+.chapter-immersive .chapter-selector-hint{color:#ffe4b5;font-weight:600;text-shadow:0 1px 6px #311b26c0;font-size:11px}
+.chapter-immersive .chapter-rail{
+ display:flex;align-items:flex-end;gap:11px;width:100%;min-width:0;
+ padding:15px 3px 11px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;
+ scrollbar-color:#e5c58dbb #fff6dd16;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;
+}
+.chapter-immersive .chapter-slider-card{
+ flex:0 0 clamp(128px,23%,166px);height:clamp(189px,22vw,249px);
+ min-width:0;padding:0;position:relative;display:flex;align-items:stretch;isolation:isolate;
+ justify-content:flex-end;overflow:hidden;border-radius:14px;border:1px solid #fff6df85;
+ color:#fffaf3;background:#554139;box-shadow:0 5px 19px #1e132477;scroll-snap-align:start;
+ transition:flex-basis .36s cubic-bezier(.22,.61,.36,1),height .36s cubic-bezier(.22,.61,.36,1),transform .24s ease,border-color .2s,box-shadow .22s;
+}
+.chapter-immersive .chapter-slider-card.is-active{
+ flex:0 0 clamp(152px,28%,195px);height:clamp(215px,24vw,281px);
+ border:2px solid #f5d59a;background:#554139;box-shadow:0 4px 18px #efca7a45;
+}
+.chapter-immersive .chapter-card-photo{
+ position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block;border:0;min-height:0;overflow:visible;
+ background:transparent;
+}
+.chapter-immersive .chapter-card-photo img{
+ object-fit:cover;object-position:center;filter:saturate(1.04) contrast(1.035) brightness(1.02);
+ transform:none;transition:transform .5s ease,filter .3s;
+}
+.chapter-immersive .chapter-card-photo::after{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(180deg,#2818224d 0%,transparent 28%,#271f2440 54%,#22171de8 100%);
+}
+.chapter-immersive .chapter-slider-card:hover img{transform:scale(1.055);filter:saturate(1.09) contrast(1.04) brightness(1.04)}
+.chapter-immersive .chapter-slider-card.is-active img{transform:none}
+.chapter-immersive .chapter-slider-card:hover{border-color:#f6d395;transform:translateY(-4px);box-shadow:0 7px 19px #1e142390}
+.chapter-immersive .chapter-card-number{
+ left:9px;top:9px;z-index:2;border-radius:6px;border:1px solid #f5e4c77d;
+ background:#30242d9e;color:#fff8e8;padding:5px 7px;font:750 10px/1.1 Inter,Arial,sans-serif;letter-spacing:.065em;
+}
+.chapter-immersive .chapter-slider-card.is-active .chapter-card-number{background:#f2cf88;border-color:#ffe3b0;color:#52312c}
+.chapter-immersive .chapter-card-title{
+ display:block;position:relative;z-index:1;padding:12px 10px 13px;min-height:0;
+ color:#fffaf1;font:750 clamp(.81rem,1.06vw,.96rem)/1.19 Inter,Arial,sans-serif;
+ text-shadow:0 2px 6px #20131ecc;letter-spacing:-.012em;overflow-wrap:anywhere;background:transparent;
+}
+.chapter-immersive .chapter-slider-card.is-active .chapter-card-title{color:#fff4df;background:transparent;padding-inline:11px}
+.chapter-immersive .chapter-slider-card.is-active .chapter-card-title::after{
+ content:"";display:block;margin-top:8px;width:24px;height:2px;border-radius:99px;background:#f4cd7a;
+}
+.chapter-immersive .chapter-step-progress{
+ height:16px;display:flex;align-items:center;gap:5px;margin:0 2px;width:calc(100% - 4px);
+}
+.chapter-immersive .chapter-step-progress button{
+ display:block;position:relative;flex:1;min-width:0;height:16px;border:0;padding:0;cursor:pointer;background:transparent;border-radius:99px;
+}
+.chapter-immersive .chapter-step-progress button::before{
+ content:"";position:absolute;left:0;right:0;top:6px;height:3px;border-radius:99px;
+ background:#fff0d45c;transition:background .25s,box-shadow .25s,transform .2s;
+}
+.chapter-immersive .chapter-step-progress button.is-passed::before{background:#d0a978a0}
+.chapter-immersive .chapter-step-progress button.is-current::before{background:#f4d797;box-shadow:0 0 8px #e2c2835e;height:4px;top:5px}
+.chapter-immersive .chapter-step-progress button:hover::before{background:#ffe5ad;transform:scaleY(1.45)}
+.chapter-immersive .chapter-step-progress button:focus-visible{outline:2px solid #ffe4ad;outline-offset:1px}
+.chapter-photo-view .chapter-photo-full{filter:none}
+@media(min-width:1510px){
+ .home-route .chapter-carousel.chapter-showcase.chapter-immersive{grid-template-columns:minmax(0,.77fr) minmax(0,1.23fr)}
+ .chapter-immersive .chapter-slider-card{flex-basis:166px}
+ .chapter-immersive .chapter-slider-card.is-active{flex-basis:195px}
+}
+@media(min-width:851px) and (max-height:730px){
+ .home-route .chapter-carousel.chapter-showcase.chapter-immersive{min-height:clamp(365px,calc(100svh - var(--header-height) - 125px),510px);padding:20px 26px 40px;gap:23px}
+ .chapter-immersive .chapter-carousel-copy h3{font-size:clamp(2.1rem,3.7vw,3.35rem);margin-bottom:12px}
+ .chapter-immersive .chapter-carousel-summary{font-size:13px;line-height:1.52;margin-bottom:16px}
+ .chapter-immersive .chapter-carousel-kicker{margin-bottom:10px;padding:5px 8px}
+ .chapter-immersive .carousel-controls{margin-top:15px}
+ .chapter-immersive .chapter-slider-card{height:172px}
+ .chapter-immersive .chapter-slider-card.is-active{height:198px}
+}
+@media(max-width:850px){
+ .home-route .chapter-carousel.chapter-showcase.chapter-immersive{grid-template-columns:1fr;min-height:0;gap:18px;padding:58px 20px 41px}
+ .chapter-immersive .chapter-carousel-copy{padding:0 0 0 3px;max-width:550px}
+ .chapter-immersive .chapter-carousel-copy h3{font-size:clamp(2.4rem,7.6vw,3.7rem);margin-bottom:11px}
+ .chapter-immersive .chapter-carousel-summary{font-size:13px;margin-bottom:17px;max-width:420px}
+ .chapter-immersive .chapter-carousel-kicker{margin-bottom:9px}
+ .chapter-immersive .carousel-controls{margin-top:15px}
+ .chapter-immersive .chapter-carousel-shade{background:linear-gradient(90deg,#311b28e3 0%,#3a2430a8 60%,#432d3361 100%),linear-gradient(0deg,#251b24d8,transparent 70%)}
+ .chapter-immersive .chapter-slider-card{flex-basis:136px;height:173px}
+ .chapter-immersive .chapter-slider-card.is-active{flex-basis:158px;height:197px}
+ .chapter-immersive .chapter-carousel-selector{padding:0}
+ .chapter-immersive .chapter-visual-expand{top:13px;right:13px;padding:7px 9px}
+ .chapter-immersive .chapter-visual-credit{right:13px;bottom:11px;font-size:9px;max-width:calc(100% - 26px)}
+}
+@media(max-width:620px){
+ .home-route .chapter-carousel.chapter-showcase.chapter-immersive{padding:54px 16px 36px;gap:14px;border-radius:18px}
+ .chapter-immersive .chapter-carousel-copy h3{font-size:clamp(2.1rem,8vw,2.8rem)}
+ .chapter-immersive .chapter-carousel-kicker{font-size:10px;padding:5px 8px}
+ .chapter-immersive .chapter-carousel-summary{font-size:12.5px;line-height:1.52;margin-bottom:14px}
+ .chapter-immersive .carousel-explore.btn{min-height:39px;padding:9px 12px;font-size:12px}
+ .chapter-immersive .carousel-controls{margin-top:12px}
+ .chapter-immersive .carousel-arrow{width:34px;height:34px}
+ .chapter-immersive .chapter-rail{padding-top:9px;gap:9px}
+ .chapter-immersive .chapter-slider-card{flex-basis:112px;height:139px}
+ .chapter-immersive .chapter-slider-card.is-active{flex-basis:132px;height:159px}
+ .chapter-immersive .chapter-card-title{font-size:11.5px;padding:8px}
+ .chapter-immersive .chapter-slider-card.is-active .chapter-card-title{padding:8px}
+ .chapter-immersive .chapter-slider-card.is-active .chapter-card-title::after{margin-top:5px}
+ .chapter-immersive .chapter-card-number{top:6px;left:6px;font-size:9px;padding:4px 5px}
+ .chapter-immersive .chapter-visual-expand{font-size:10px;min-height:31px}
+ .chapter-immersive .chapter-visual-credit{font-size:8px}
+ .chapter-immersive .chapter-selector-head{font-size:12px}
+ .chapter-immersive .chapter-selector-hint{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .chapter-immersive .chapter-backdrop,.chapter-immersive .chapter-slider-card,.chapter-immersive .chapter-card-photo img,.chapter-immersive .chapter-step-progress button::before{transition:none!important}
+}
