@@ -538,3 +538,31 @@ if(announcementToggle){
   announcementToggle.querySelector('span').textContent=paused?'▶':'Ⅱ';
  });
 }
+
+
+/* Count the five homepage KPIs once when they first enter the viewport. */
+(function initBentoCounters(){
+ const overview=document.querySelector('.bento-overview');
+ if(!overview)return;
+ const values=Array.from(overview.querySelectorAll('[data-count]'));
+ if(!values.length||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let started=false,observer;
+ const animate=()=>{
+  if(started)return;started=true;observer?.disconnect();
+  const totals=values.map(el=>Number(el.dataset.count));
+  const duration=1150;
+  let begin=null;
+  function frame(now){
+   if(begin===null)begin=now;
+   const progress=Math.min(1,(now-begin)/duration);
+   const eased=1-Math.pow(1-progress,3);
+   values.forEach((el,i)=>{el.textContent=String(progress===1?totals[i]:Math.floor(totals[i]*eased));});
+   if(progress<1)requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+ };
+ if('IntersectionObserver' in window){
+  observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting))animate();},{threshold:0.12});
+  observer.observe(overview);
+ }else{animate();}
+})();
