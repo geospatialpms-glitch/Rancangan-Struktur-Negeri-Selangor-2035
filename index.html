@@ -6,9 +6,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="theme-rsns.css?v=rsn-chapter-immersive-13">
+<link rel="stylesheet" href="theme-rsns.css?v=rsn-harmony-15">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="data-rsns.js"></script><script defer src="story-rsns.js?v=rsn-chapter-immersive-14"></script>
+<script defer src="data-rsns.js"></script><script defer src="story-rsns.js?v=rsn-harmony-15"></script>
 </head>
 <body class="home-route">
 <a href="#main-content" class="skip-link">Langkau ke kandungan</a>
@@ -86,28 +86,32 @@
    <div><h2 id="toc-title">Terokai setiap bab</h2><p id="chapter-scroll-hint">Skrol ke bawah atau ke atas untuk bertukar bab, atau pilih kad bab.</p></div>
    <span class="chapter-section-count">7 Bab <span aria-hidden="true">·</span> 26 Halaman</span>
   </div>
-  <div class="chapter-carousel chapter-showcase chapter-immersive" id="chapter-carousel" role="region" aria-roledescription="karusel" aria-label="Tujuh bab RSN Selangor">
-   <div class="chapter-backdrops" id="chapter-backdrops" aria-hidden="true"></div>
-   <div class="chapter-carousel-shade" aria-hidden="true"></div>
-   <div class="chapter-carousel-copy">
-    <div class="chapter-active-details" aria-live="polite" aria-atomic="true">
-     <p class="chapter-carousel-kicker" id="carousel-kicker">BAB 01 <span aria-hidden="true">·</span> 3 HALAMAN</p>
-     <h3 id="carousel-title">Pengenalan</h3>
-     <p class="chapter-carousel-summary" id="carousel-summary">Definisi, fungsi, kerangka perundangan, kawasan kajian dan proses penyediaan RS Negeri Selangor 2035 (Pengubahan).</p>
+  <div class="chapter-carousel chapter-showcase chapter-harmony" id="chapter-carousel" role="region" aria-roledescription="karusel" aria-label="Tujuh bab RSN Selangor">
+   <div class="chapter-feature">
+    <div class="chapter-carousel-copy">
+     <div class="chapter-active-details" aria-live="polite" aria-atomic="true">
+      <p class="chapter-carousel-kicker" id="carousel-kicker">BAB 01 <span aria-hidden="true">·</span> 3 HALAMAN</p>
+      <h3 id="carousel-title">Pengenalan</h3>
+      <p class="chapter-carousel-summary" id="carousel-summary">Definisi, fungsi, kerangka perundangan, kawasan kajian dan proses penyediaan RS Negeri Selangor 2035 (Pengubahan).</p>
+     </div>
+     <a class="carousel-explore btn" id="carousel-explore" href="#bab-1">Teroka Bab 01 <span aria-hidden="true">↗</span></a>
     </div>
-    <a class="carousel-explore btn" id="carousel-explore" href="#bab-1">Teroka Bab 01 <span aria-hidden="true">↗</span></a>
-    <div class="carousel-controls" aria-label="Navigasi karusel">
-     <button type="button" id="carousel-prev" class="carousel-arrow" aria-label="Bab sebelumnya"><span aria-hidden="true">‹</span></button>
-     <span class="carousel-position" id="carousel-position" aria-label="Bab 1 daripada 7"><strong>01</strong><span>/</span>07</span>
-     <button type="button" id="carousel-next" class="carousel-arrow" aria-label="Bab seterusnya"><span aria-hidden="true">›</span></button>
-    </div>
+    <figure class="chapter-visual">
+     <div class="chapter-backdrops" id="chapter-backdrops" aria-hidden="true"></div>
+     <button type="button" class="chapter-visual-expand" id="chapter-visual-expand" aria-label="Lihat gambar bab dalam paparan penuh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5h5v-5"/></svg><span>Paparan penuh</span></button>
+     <figcaption class="chapter-visual-credit">Visual daripada video RS Negeri Selangor 2035 (Pengubahan)</figcaption>
+    </figure>
    </div>
-    <button type="button" class="chapter-visual-expand" id="chapter-visual-expand" aria-label="Lihat gambar bab dalam paparan penuh"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg><span>Paparan penuh</span></button>
-    <p class="chapter-visual-credit">Visual daripada video RS Negeri Selangor 2035 (Pengubahan)</p>
    <div class="chapter-carousel-selector">
-    <div class="chapter-selector-head"><span>Pilih bab</span><span class="chapter-selector-hint" id="chapter-selector-hint">Skrol ↑ / ↓ untuk bertukar bab</span></div>
+    <div class="chapter-selector-head">
+     <span>Pilih bab</span>
+     <div class="carousel-controls" aria-label="Navigasi karusel">
+      <button type="button" id="carousel-prev" class="carousel-arrow" aria-label="Bab sebelumnya"><span aria-hidden="true">‹</span></button>
+      <span class="carousel-position" id="carousel-position" aria-label="Bab 1 daripada 7"><strong>01</strong><span>/</span>07</span>
+      <button type="button" id="carousel-next" class="carousel-arrow" aria-label="Bab seterusnya"><span aria-hidden="true">›</span></button>
+     </div>
+    </div>
     <div class="chapter-rail" id="chapter-rail" role="group" aria-label="Pilih bab 01 hingga 07"></div>
-    <div class="chapter-step-progress" id="chapter-step-progress" role="group" aria-label="Lompat terus ke bab"></div>
    </div>
   </div>
   </div>
@@ -123,7 +127,35 @@
  </section>
 </main>
 </div>
-<footer><div class="wide footer-inner"><div><strong>PLANMalaysia Selangor</strong><p>Jabatan Perancangan Bandar dan Desa Negeri Selangor</p></div><p>StoryMap RS Negeri Selangor 2035 (Pengubahan)<br><small>Sumber utama: dokumen WARTA No. 1000, 19 Mac 2026</small></p><a href="#utama" class="back-top">Halaman utama ↑</a></div></footer>
+<footer class="site-footer">
+ <div class="footer-shell">
+  <div class="footer-grid">
+   <div class="footer-brand">
+    <p class="footer-brand-title">Rancangan Struktur<br>Negeri Selangor <span>2035</span></p>
+    <p class="footer-edition">(Pengubahan)</p>
+    <p class="footer-agency"><strong>PLANMalaysia Selangor</strong><span>Jabatan Perancangan Bandar dan Desa Negeri Selangor</span></p>
+   </div>
+   <nav class="footer-nav" aria-label="Navigasi footer">
+    <h2>Pautan pantas</h2>
+    <a href="#utama">Halaman utama</a>
+    <a href="#kandungan">Terokai setiap bab</a>
+    <a href="#dokumentasi">Dokumen &amp; video</a>
+   </nav>
+   <section class="footer-resources" aria-labelledby="footer-resource-title">
+    <h2 id="footer-resource-title">Rujukan</h2>
+    <a class="footer-resource" href="https://drive.google.com/file/d/19VA8PXdJJ-dIYwDzwRsj-fDcd4sYFdG7/view" target="_blank" rel="noopener">
+     <span class="footer-resource-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>
+     <span><strong>Dokumen WARTA</strong><small>No. 1000 · 19 Mac 2026</small></span><span class="footer-resource-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="footer-resource" href="https://drive.google.com/file/d/1-cQJPc0D0U0UAfq5MdXUqH3vNg7Ly9K8" target="_blank" rel="noopener">
+     <span class="footer-resource-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span>
+     <span><strong>Video RS Negeri Selangor 2035</strong><small>Tonton video rujukan</small></span><span class="footer-resource-arrow" aria-hidden="true">↗</span>
+    </a>
+   </section>
+  </div>
+  <div class="footer-bottom"><p>StoryMap RS Negeri Selangor 2035 (Pengubahan)</p><button type="button" id="footer-top" class="footer-top">Kembali ke atas <span aria-hidden="true">↑</span></button></div>
+ </div>
+</footer>
 <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-header"><h2 id="dialog-title"></h2><button type="button" id="close-dialog" aria-label="Tutup">×</button></div><div id="dialog-body"></div></dialog>
 <script>
 /* A lightweight waving flag, drawn only when the statistics are in view. */
