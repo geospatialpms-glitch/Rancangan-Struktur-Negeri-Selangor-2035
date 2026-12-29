@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="theme-rsns.css?v=rsn-warta-hologram-wave-6">
+<link rel="stylesheet" href="theme-rsns.css?v=rsn-warta-hologram-wave-7">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script defer src="data-rsns.js"></script><script defer src="story-rsns.js?v=rsn-bento-1"></script>
 </head>
@@ -141,11 +141,11 @@
   const m=moon.getContext("2d");
   m.fillStyle="#fffdf5";m.beginPath();m.arc(48,50,43,0,Math.PI*2);m.fill();
   m.globalCompositeOperation="destination-out";m.beginPath();m.arc(65,41,37,0,Math.PI*2);m.fill();
-  t.drawImage(moon,205,33,79,79);
+  t.drawImage(moon,265,32,66,66);
   t.fillStyle="#fffdf5";t.beginPath();
-  const cx=308,cy=72;
+  const cx=352,cy=65;
   for(let i=0;i<10;i++){
-    const a=-Math.PI/2+i*Math.PI/5,r=i%2?13.4:34;
+    const a=-Math.PI/2+i*Math.PI/5,r=i%2?11.4:29;
     const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
     if(i===0)t.moveTo(x,y);else t.lineTo(x,y);
   }
@@ -180,11 +180,17 @@
       const height=fh*(.92+.044*Math.cos(f-.3)*amp+.013*Math.sin(f*2+.5));
       return {x,top,height,f};
     }
-    let a=shape(0);
+    const points=Array.from({length:count+1},(_,j)=>shape(j/count));
+    ctx.save();ctx.beginPath();
+    ctx.moveTo(points[0].x,points[0].top);
+    for(let j=1;j<=count;j++)ctx.lineTo(points[j].x,points[j].top);
+    for(let j=count;j>=0;j--)ctx.lineTo(points[j].x,points[j].top+points[j].height);
+    ctx.closePath();ctx.clip();
+    let a=points[0];
     for(let j=0;j<count;j++){
-      const b=shape((j+1)/count),f=(a.f+b.f)*.5;
+      const b=points[j+1],f=(a.f+b.f)*.5;
       const dx=Math.floor(a.x),dw=Math.max(1,Math.ceil(b.x)-dx+.25);
-      const dy=(a.top+b.top)*.5,dh=(a.height+b.height)*.5;
+      const dy=Math.min(a.top,b.top)-.6,dh=Math.max(a.top+a.height,b.top+b.height)-dy+.6;
       ctx.drawImage(tex,W*j/count,0,W/count,H,dx,dy,dw,dh);
       // Coherent moving shadows and satin highlights follow each cloth fold.
       const shadow=Math.max(0,-Math.cos(f-.25))*.36+Math.max(0,-Math.sin(f*2+.9))*.07;
@@ -193,6 +199,7 @@
       if(sheen>.005){ctx.fillStyle="rgba(255,249,225,"+sheen.toFixed(3)+")";ctx.fillRect(dx,dy,dw,dh);}
       a=b;
     }
+    ctx.restore();
   }
   function tick(now){
     raf=0;

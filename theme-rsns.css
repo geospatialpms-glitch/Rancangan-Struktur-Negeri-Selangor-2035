@@ -667,8 +667,8 @@ html{scroll-padding-top:calc(var(--header-height) + 18px)}
 
 /* Live cloth wave: a continuous, satin-like Selangor hologram; CSS flag is the fallback. */
 .home-route .bento-overview .bento-flag-hologram {
- -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 48%,#000a 72%,transparent 100%);
- mask-image:linear-gradient(180deg,#000 0%,#000 48%,#000a 72%,transparent 100%);
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 43%,#000a 67%,transparent 94%);
+ mask-image:linear-gradient(180deg,#000 0%,#000 43%,#000a 67%,transparent 94%);
 }
 .bento-flag-canvas {
  position:absolute;display:block;top:0;right:-1%;width:min(88%,1350px);height:100%;
