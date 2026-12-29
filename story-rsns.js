@@ -150,49 +150,127 @@ function chapterBody(c){
  case 7:return head('Tiga peringkat organisasi perancangan')+grid([card('Persekutuan','MPFN, MNKT dan MTN.'),card('Negeri','MMKN, JPNS, PLANMalaysia Selangor serta jabatan dan agensi pelaksana.'),card('Tempatan','Pihak Berkuasa Tempatan (PBT) dan Pejabat Daerah dan Tanah (PDT).')])+head('Urus tadbir perancangan cekap dan pintar')+grid([card('Amalan mesra pelabur & Ease of Doing Business','SPEED Selangor menyelaras prosedur pembangunan dan meningkatkan kecekapan urusan.'),'<article class="card"><h3>State Urban Observatory (SUO)</h3><ul><li>Pengumpulan data bersepadu</li><li>Analisis pintar</li><li>Perancangan berasaskan bukti</li><li>Pemantauan dan penilaian</li></ul>'+readBtn(7,462)+'</article>'],'cols-2')+mapsFor(7)+head('Tiga komponen pemantauan')+grid([card('Pencapaian','Pengukuran indikator, sasaran dan unjuran pembangunan.'),card('Pematuhan','Pematuhan dasar, cadangan dan Pelan Strategik Guna Tanah melalui SISMAPS.'),card('Pengawalan & penguatkuasaan','Kawalan cadangan RS oleh PBT, LUAS, JAS dan agensi berkaitan.')])+source('449, 460–471')+sub;
  }
 }
-// Homepage chapter carousel. Chapter descriptions and links use the same source as the chapter pages.
+// Homepage scroll-driven chapter carousel. Native vertical scroll advances each chapter;
+// manual cards, arrows and keyboard navigation remain available.
 function initHomeCarousel(){
+ const section=$('#kandungan'),sticky=section&&section.querySelector('.chapter-scroll-sticky');
  const stage=$('#chapter-carousel'),rail=$('#chapter-rail'),backdrops=$('#chapter-backdrops');
- if(!stage||!rail||!backdrops)return;
- const num=n=>String(n).padStart(2,'0');
- const imagePath=n=>'assets/theme/chapters/bab-'+num(n)+'.webp';
- let active=0;
+ if(!section||!sticky||!stage||!rail||!backdrops)return;
+ const num=n=>String(n).padStart(2,'0'),imagePath=n=>'assets/theme/chapters/bab-'+num(n)+'.webp';
+ const count=chapters.length,clampIndex=index=>Math.max(0,Math.min(count-1,index));
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const details=stage.querySelector('.chapter-active-details'),progress=$('#chapter-step-progress');
+ const prev=$('#carousel-prev'),next=$('#carousel-next'),hint=$('#chapter-scroll-hint'),selectorHint=$('#chapter-selector-hint');
+ let active=-1,scrollReady=null,step=250,scrollFrame=0,jumpTarget=null,jumpUntil=0,textAnim=null;
  backdrops.innerHTML=chapters.map((c,i)=>'<img class="chapter-backdrop'+(i===0?' is-current':'')+'" src="'+imagePath(c.n)+'" alt="" width="1600" height="900" decoding="async" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'>').join('');
  rail.innerHTML=chapters.map((c,i)=>'<button type="button" class="chapter-slider-card'+(i===0?' is-active':'')+'" data-carousel-index="'+i+'" aria-pressed="'+(i===0)+'" aria-label="Bab '+num(c.n)+': '+esc(c.short)+'"><img src="'+imagePath(c.n)+'" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chapter-card-shade" aria-hidden="true"></span><span class="chapter-card-number">BAB '+num(c.n)+'</span><span class="chapter-card-title">'+esc(c.short)+'</span></button>').join('');
+ if(progress)progress.innerHTML=chapters.map(()=>'<i></i>').join('');
  const cards=Array.from(rail.querySelectorAll('.chapter-slider-card'));
  const images=Array.from(backdrops.querySelectorAll('.chapter-backdrop'));
- const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if('IntersectionObserver' in window){
+  const preload=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){images.forEach(img=>{img.loading='eager';});preload.disconnect();}
+  },{rootMargin:'450px 0px'});
+  preload.observe(section);
+ }
+ const steps=progress?Array.from(progress.children):[];
  function revealCard(card){
-  if(!rail.offsetWidth)return;
+  if(!rail.offsetWidth||rail.scrollWidth<=rail.clientWidth+2)return;
   requestAnimationFrame(()=>{
    const a=rail.getBoundingClientRect(),b=card.getBoundingClientRect();
    const delta=b.left-a.left-(a.width-b.width)/2;
-   rail.scrollTo({left:rail.scrollLeft+delta,behavior:reduceMotion?'auto':'smooth'});
+   rail.scrollTo({left:Math.max(0,rail.scrollLeft+delta),behavior:motion.matches?'auto':'smooth'});
   });
  }
  function selectChapter(index,opts={}){
-  active=(index+chapters.length)%chapters.length;
+  index=clampIndex(index);
+  if(index===active){
+   if(opts.reveal)revealCard(cards[active]);
+   if(opts.focus)cards[active].focus({preventScroll:true});
+   return;
+  }
+  const old=active;active=index;
   const c=chapters[active],n=num(c.n),pages=pagesByChapter[c.n].length;
-  cards.forEach((card,i)=>{const selected=i===active;card.classList.toggle('is-active',selected);card.setAttribute('aria-pressed',String(selected))});
-  images.forEach((img,i)=>img.classList.toggle('is-current',i===active));
+  cards.forEach((card,i)=>{const selected=i===active;card.classList.toggle('is-active',selected);card.setAttribute('aria-pressed',String(selected));});
+  images.forEach((img,i)=>{img.classList.toggle('is-current',i===active);if(Math.abs(i-active)<=1)img.loading='eager';});
+  steps.forEach((s,i)=>{s.classList.toggle('is-passed',i<active);s.classList.toggle('is-current',i===active);});
   $('#carousel-kicker').textContent='BAB '+n+' · '+pages+' HALAMAN';
   $('#carousel-title').textContent=c.short;
   $('#carousel-summary').textContent=c.intro;
   const link=$('#carousel-explore');link.href=pageHref(c.n);link.innerHTML='Teroka Bab '+n+' <span aria-hidden="true">↗</span>';
-  const position=$('#carousel-position');position.innerHTML='<strong>'+n+'</strong><span>/</span>'+num(chapters.length);
-  position.setAttribute('aria-label','Bab '+c.n+' daripada '+chapters.length);
+  const position=$('#carousel-position');position.innerHTML='<strong>'+n+'</strong><span>/</span>'+num(count);
+  position.setAttribute('aria-label','Bab '+c.n+' daripada '+count);
   stage.dataset.active=String(c.n);
+  prev.disabled=active===0;next.disabled=active===count-1;
+  if(old>=0&&!motion.matches&&details&&typeof details.animate==='function'){
+   if(textAnim)textAnim.cancel();
+   textAnim=details.animate([{opacity:.35,transform:'translateY('+(index>old?10:-10)+'px)'},{opacity:1,transform:'translateY(0)'}],{duration:380,easing:'cubic-bezier(.22,.61,.36,1)'});
+  }
   if(opts.reveal!==false)revealCard(cards[active]);
   if(opts.focus)cards[active].focus({preventScroll:true});
  }
- rail.addEventListener('click',e=>{const button=e.target.closest('[data-carousel-index]');if(button)selectChapter(Number(button.dataset.carouselIndex))});
+ function scrollStart(){
+  const top=parseFloat(getComputedStyle(sticky).top)||0;
+  return window.scrollY+section.getBoundingClientRect().top-top;
+ }
+ function onScroll(){
+  scrollFrame=0;
+  if(!scrollReady||!section.offsetWidth)return;
+  const y=window.scrollY;
+  if(jumpTarget!==null){
+   if(Math.abs(y-jumpTarget)<4||performance.now()>jumpUntil)jumpTarget=null;
+   else return;
+  }
+  const index=clampIndex(Math.round((y-scrollStart())/step));
+  selectChapter(index);
+ }
+ function queueScroll(){if(!scrollFrame)scrollFrame=requestAnimationFrame(onScroll);}
+ function choose(index,opts={}){
+  index=clampIndex(index);selectChapter(index,opts);
+  if(!scrollReady||!section.offsetWidth)return;
+  const target=Math.max(0,scrollStart()+step*index);
+  jumpTarget=target;jumpUntil=performance.now()+1600;
+  window.scrollTo({top:target,behavior:motion.matches?'instant':'smooth'});
+  if(motion.matches)queueScroll();
+ }
+ function configure(){
+  if(!section.offsetWidth)return;
+  const header=$('.topbar'),headerHeight=header?header.getBoundingClientRect().height:86;
+  const pinTop=Math.ceil(headerHeight+14);
+  section.style.setProperty('--chapter-pin-top',pinTop+'px');
+  // Sticky mode is used only when the whole interactive panel fits the viewport.
+  // Shorter screens keep regular scrolling and full manual navigation.
+  const stickyHeight=sticky.getBoundingClientRect().height;
+  const reserve=scrollReady?10:(window.innerWidth<=850?65:18);
+  const fits=stickyHeight+pinTop+reserve<=window.innerHeight;
+  const newStep=Math.round(Math.min(340,Math.max(180,window.innerHeight*.32)));
+  if(fits!==scrollReady||newStep!==step){
+   scrollReady=fits;step=newStep;jumpTarget=null;
+   section.classList.toggle('is-scroll-ready',scrollReady);
+
+   if(hint)hint.textContent=scrollReady?'Skrol ke bawah atau ke atas untuk bertukar bab, atau pilih kad bab.':'Pilih kad atau gunakan anak panah untuk meneroka tujuh bab.';
+   if(selectorHint)selectorHint.textContent=scrollReady?'Skrol ↑ / ↓ untuk bertukar bab':'Leret untuk melihat semua bab';
+   if(scrollReady)queueScroll();
+  }
+  // Leave the last chapter fully visible even on unusually tall displays.
+  const finalHold=Math.max(0,window.innerHeight-pinTop-stickyHeight);
+  section.style.setProperty('--chapter-scroll-space',scrollReady?((count-1)*step+finalHold)+'px':'0px');
+ }
+ rail.addEventListener('click',e=>{const button=e.target.closest('[data-carousel-index]');if(button)choose(Number(button.dataset.carouselIndex));});
  rail.addEventListener('keydown',e=>{if(!e.target.closest('[data-carousel-index]'))return;let target;
-  if(e.key==='ArrowRight')target=active+1;else if(e.key==='ArrowLeft')target=active-1;else if(e.key==='Home')target=0;else if(e.key==='End')target=chapters.length-1;else return;
-  e.preventDefault();selectChapter(target,{focus:true});
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')target=active+1;
+  else if(e.key==='ArrowLeft'||e.key==='ArrowUp')target=active-1;
+  else if(e.key==='Home')target=0;else if(e.key==='End')target=count-1;else return;
+  e.preventDefault();choose(target,{focus:true});
  });
- $('#carousel-prev').addEventListener('click',()=>selectChapter(active-1));
- $('#carousel-next').addEventListener('click',()=>selectChapter(active+1));
- selectChapter(0,{reveal:false});
+ prev.addEventListener('click',()=>choose(active-1));
+ next.addEventListener('click',()=>choose(active+1));
+ window.addEventListener('scroll',queueScroll,{passive:true});
+ window.addEventListener('wheel',()=>{jumpTarget=null;},{passive:true});
+ window.addEventListener('touchstart',()=>{jumpTarget=null;},{passive:true});
+ window.addEventListener('resize',configure,{passive:true});
+ if('ResizeObserver' in window){const observer=new ResizeObserver(configure);observer.observe(sticky);}
+ selectChapter(0,{reveal:false});configure();
 }
 const dialog=$('#detail-dialog'), dialogTitle=$('#dialog-title'), dialogBody=$('#dialog-body');
 let version=0, originFocus=null, districtMap=null;

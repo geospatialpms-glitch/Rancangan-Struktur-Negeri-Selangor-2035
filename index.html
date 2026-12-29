@@ -6,9 +6,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="theme-rsns.css?v=rsn-warta-readable-9">
+<link rel="stylesheet" href="theme-rsns.css?v=rsn-chapter-scroll-10">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="data-rsns.js"></script><script defer src="story-rsns.js?v=rsn-bento-1"></script>
+<script defer src="data-rsns.js"></script><script defer src="story-rsns.js?v=rsn-chapter-scroll-10"></script>
 </head>
 <body class="home-route">
 <a href="#main-content" class="skip-link">Langkau ke kandungan</a>
@@ -81,8 +81,9 @@
   <div class="bento-footer"><p><span aria-hidden="true">✦</span> Klik kad untuk terokai perincian <span aria-hidden="true">✦</span></p><div class="bento-legend" aria-label="Petunjuk warna teras"><span><i></i>Teras 1: Ekonomi &amp; Digital</span><span><i></i>Teras 2: Mampan &amp; KSAS</span><span><i></i>Teras 3: Berdaya Huni</span></div></div>
  </section>
  <section id="kandungan" class="wide chapter-carousel-section" aria-labelledby="toc-title">
+  <div class="chapter-scroll-sticky">
   <div class="chapter-section-heading">
-   <div><h2 id="toc-title">Terokai setiap bab</h2><p>Pilih bab untuk meneroka hala tuju pembangunan Negeri Selangor.</p></div>
+   <div><h2 id="toc-title">Terokai setiap bab</h2><p id="chapter-scroll-hint">Skrol ke bawah atau ke atas untuk bertukar bab, atau pilih kad bab.</p></div>
    <span class="chapter-section-count">7 Bab <span aria-hidden="true">·</span> 26 Halaman</span>
   </div>
   <div class="chapter-carousel" id="chapter-carousel" role="region" aria-roledescription="karusel" aria-label="Tujuh bab RSN Selangor">
@@ -102,10 +103,12 @@
     </div>
    </div>
    <div class="chapter-carousel-selector">
-    <div class="chapter-selector-head"><span>Pilih bab</span><span class="chapter-selector-hint">Leret untuk melihat semua bab <span aria-hidden="true">→</span></span></div>
+    <div class="chapter-selector-head"><span>Pilih bab</span><span class="chapter-selector-hint" id="chapter-selector-hint">Skrol ↑ / ↓ untuk bertukar bab</span></div>
     <div class="chapter-rail" id="chapter-rail" role="group" aria-label="Pilih bab 01 hingga 07"></div>
+    <div class="chapter-step-progress" id="chapter-step-progress" aria-hidden="true"></div>
     <p class="chapter-carousel-credit">Visual daripada video RS Negeri Selangor 2035 (Pengubahan)</p>
    </div>
+  </div>
   </div>
  </section>
  </div>
