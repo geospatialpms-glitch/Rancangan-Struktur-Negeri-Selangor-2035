@@ -163,7 +163,7 @@ function initHomeCarousel(){
  const prev=$('#carousel-prev'),next=$('#carousel-next'),hint=$('#chapter-scroll-hint'),selectorHint=$('#chapter-selector-hint');
  let active=-1,scrollReady=null,step=250,scrollFrame=0,jumpTarget=null,jumpUntil=0,textAnim=null;
  backdrops.innerHTML=chapters.map((c,i)=>'<img class="chapter-backdrop'+(i===0?' is-current':'')+'" src="'+imagePath(c.n)+'" alt="" width="1600" height="900" decoding="async" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'>').join('');
- rail.innerHTML=chapters.map((c,i)=>'<button type="button" class="chapter-slider-card'+(i===0?' is-active':'')+'" data-carousel-index="'+i+'" aria-pressed="'+(i===0)+'" aria-label="Bab '+num(c.n)+': '+esc(c.short)+'"><img src="'+imagePath(c.n)+'" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chapter-card-shade" aria-hidden="true"></span><span class="chapter-card-number">BAB '+num(c.n)+'</span><span class="chapter-card-title">'+esc(c.short)+'</span></button>').join('');
+ rail.innerHTML=chapters.map((c,i)=>'<button type="button" class="chapter-slider-card'+(i===0?' is-active':'')+'" data-carousel-index="'+i+'" aria-pressed="'+(i===0)+'" aria-label="Bab '+num(c.n)+': '+esc(c.short)+'"><span class="chapter-card-photo"><img src="'+imagePath(c.n)+'" width="1600" height="900" alt="" loading="lazy" decoding="async"><span class="chapter-card-number">BAB '+num(c.n)+'</span></span><span class="chapter-card-title">'+esc(c.short)+'</span></button>').join('');
  if(progress)progress.innerHTML=chapters.map(()=>'<i></i>').join('');
  const cards=Array.from(rail.querySelectorAll('.chapter-slider-card'));
  const images=Array.from(backdrops.querySelectorAll('.chapter-backdrop'));
@@ -201,6 +201,7 @@ function initHomeCarousel(){
   const position=$('#carousel-position');position.innerHTML='<strong>'+n+'</strong><span>/</span>'+num(count);
   position.setAttribute('aria-label','Bab '+c.n+' daripada '+count);
   stage.dataset.active=String(c.n);
+  $('#chapter-visual-expand')?.setAttribute('aria-label','Lihat visual Bab '+n+': '+c.short+' dalam paparan penuh');
   prev.disabled=active===0;next.disabled=active===count-1;
   if(old>=0&&!motion.matches&&details&&typeof details.animate==='function'){
    if(textAnim)textAnim.cancel();
@@ -262,6 +263,10 @@ function initHomeCarousel(){
   else if(e.key==='ArrowLeft'||e.key==='ArrowUp')target=active-1;
   else if(e.key==='Home')target=0;else if(e.key==='End')target=count-1;else return;
   e.preventDefault();choose(target,{focus:true});
+ });
+ $('#chapter-visual-expand')?.addEventListener('click',()=>{
+  const c=chapters[active];if(!c)return;
+  showDialog('Bab '+num(c.n)+' · '+c.short,'<figure class="chapter-photo-view"><img class="chapter-photo-full" src="'+imagePath(c.n)+'" width="1600" height="900" alt="Visual Bab '+num(c.n)+': '+esc(c.short)+'" loading="eager"><figcaption>Visual daripada video RS Negeri Selangor 2035 (Pengubahan). Paparan dipertingkat dengan pelarasan warna.</figcaption></figure>');
  });
  prev.addEventListener('click',()=>choose(active-1));
  next.addEventListener('click',()=>choose(active+1));
