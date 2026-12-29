@@ -246,7 +246,7 @@ function initHomeCarousel(){
   const stickyHeight=sticky.getBoundingClientRect().height;
   const reserve=scrollReady?10:(window.innerWidth<=850?65:18);
   const fits=stickyHeight+pinTop+reserve<=window.innerHeight;
-  const newStep=Math.round(Math.min(340,Math.max(180,window.innerHeight*.32)));
+  const newStep=Math.round(Math.min(300,Math.max(160,window.innerHeight*.28)));
   if(fits!==scrollReady||newStep!==step){
    scrollReady=fits;step=newStep;jumpTarget=null;
    section.classList.toggle('is-scroll-ready',scrollReady);
@@ -256,7 +256,8 @@ function initHomeCarousel(){
    if(scrollReady)queueScroll();
   }
   // Leave the last chapter fully visible even on unusually tall displays.
-  const finalHold=Math.max(0,window.innerHeight-pinTop-stickyHeight);
+  const footerHeight=document.querySelector('.site-footer')?.offsetHeight||0;
+  const finalHold=Math.max(28,window.innerHeight-pinTop-stickyHeight-footerHeight+32);
   section.style.setProperty('--chapter-scroll-space',scrollReady?((count-1)*step+finalHold)+'px':'0px');
  }
  rail.addEventListener('click',e=>{const button=e.target.closest('[data-carousel-index]');if(button)choose(Number(button.dataset.carouselIndex));});
@@ -611,6 +612,7 @@ window.addEventListener('hashchange',renderRoute);
 window.addEventListener('scroll',()=>{const d=document.documentElement;$('#reading-progress').style.width=(d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight)*100)+'%'},{passive:true});
 renderRoute();
 initHomeCarousel();
+$('#footer-top')?.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
 
 /* Accessible pause/resume for the announcement ticker. */
 const announcementToggle=document.getElementById('announcement-toggle');
