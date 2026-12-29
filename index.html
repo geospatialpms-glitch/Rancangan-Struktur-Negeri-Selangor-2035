@@ -4,17 +4,17 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf8f4"><title>RS Negeri Selangor 2035 (Pengubahan) | StoryMap</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="theme-rsns.css?v=home-carousel-1">
+<link rel="stylesheet" href="theme-rsns.css?v=rsn-header-2">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="data-rsns.js"></script><script defer src="story-rsns.js?v=home-carousel-1"></script>
+<script defer src="data-rsns.js"></script><script defer src="story-rsns.js?v=rsn-header-2"></script>
 </head>
 <body class="home-route">
 <a href="#main-content" class="skip-link">Langkau ke kandungan</a>
 <header class="topbar">
  <div class="nav-wrap">
-  <a class="brand" href="#utama"><span class="brand-mark"><img src="assets/theme/jata-selangor.png" alt="Jata Negeri Selangor"></span><span><strong>RS Negeri Selangor 2035</strong><small>PENGUBAHAN · PLANMALAYSIA SELANGOR</small></span></a>
+  <a class="brand" href="#utama" aria-label="Rancangan Struktur Negeri Selangor 2035 (Pengubahan) — Halaman utama"><span class="brand-wordmark"><span class="brand-prefix">Rancangan Struktur</span><strong>Negeri Selangor 2035</strong><small>(Pengubahan)</small></span></a>
   <nav id="chapter-nav" aria-label="Navigasi utama">
    <a class="nav-link home-link" href="#utama">Menu Utama</a>
    <div class="nav-dropdown" id="chapter-dropdown">
@@ -26,7 +26,12 @@
   </nav>
   <button class="mobile-menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="chapter-nav" aria-label="Buka menu">☰</button>
  </div>
- <div class="announcement-bar"><span class="welcome-label">SELAMAT DATANG <span aria-hidden="true">✦</span></span><span class="announcement-text">Rancangan Struktur Negeri Selangor 2035 (Pengubahan) <span aria-hidden="true">·</span> WARTA NO. 1000, 19 MAC 2026</span></div>
+ <div class="announcement-bar" id="announcement-bar">
+  <span class="welcome-label">SELAMAT DATANG <span aria-hidden="true">✦</span></span>
+  <span class="sr-only">Rancangan Struktur Negeri Selangor 2035 (Pengubahan). Warta No. 1000, 19 Mac 2026.</span>
+  <div class="announcement-viewport"><div class="announcement-track"><div class="announcement-group" aria-hidden="true"><span class="ticker-copy"><span>Rancangan Struktur Negeri Selangor 2035 (Pengubahan)</span><span class="ticker-star">✦</span><span>WARTA NO. 1000, 19 MAC 2026</span><span class="ticker-star">✦</span></span><span class="ticker-copy"><span>Rancangan Struktur Negeri Selangor 2035 (Pengubahan)</span><span class="ticker-star">✦</span><span>WARTA NO. 1000, 19 MAC 2026</span><span class="ticker-star">✦</span></span></div><div class="announcement-group" aria-hidden="true"><span class="ticker-copy"><span>Rancangan Struktur Negeri Selangor 2035 (Pengubahan)</span><span class="ticker-star">✦</span><span>WARTA NO. 1000, 19 MAC 2026</span><span class="ticker-star">✦</span></span><span class="ticker-copy"><span>Rancangan Struktur Negeri Selangor 2035 (Pengubahan)</span><span class="ticker-star">✦</span><span>WARTA NO. 1000, 19 MAC 2026</span><span class="ticker-star">✦</span></span></div></div></div>
+  <button class="announcement-toggle" id="announcement-toggle" type="button" aria-label="Jeda pengumuman" aria-pressed="false" title="Jeda pengumuman"><span aria-hidden="true">Ⅱ</span></button>
+ </div>
  <div class="reading-track"><div id="reading-progress"></div></div>
 </header>
 <section class="panorama-hero" id="home-hero" aria-labelledby="hero-title">

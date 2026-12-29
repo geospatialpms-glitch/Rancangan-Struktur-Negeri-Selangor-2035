@@ -525,3 +525,16 @@ window.addEventListener('hashchange',renderRoute);
 window.addEventListener('scroll',()=>{const d=document.documentElement;$('#reading-progress').style.width=(d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight)*100)+'%'},{passive:true});
 renderRoute();
 initHomeCarousel();
+
+/* Accessible pause/resume for the announcement ticker. */
+const announcementToggle=document.getElementById('announcement-toggle');
+if(announcementToggle){
+ const announcementBar=document.getElementById('announcement-bar');
+ announcementToggle.addEventListener('click',()=>{
+  const paused=announcementToggle.getAttribute('aria-pressed')!=='true';
+  announcementBar.dataset.paused=String(paused);
+  announcementToggle.setAttribute('aria-pressed',String(paused));
+  announcementToggle.title=paused?'Sambung pengumuman':'Jeda pengumuman';
+  announcementToggle.querySelector('span').textContent=paused?'▶':'Ⅱ';
+ });
+}

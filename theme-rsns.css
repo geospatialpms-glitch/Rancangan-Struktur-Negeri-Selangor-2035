@@ -431,3 +431,58 @@ html{scroll-padding-top:calc(var(--header-height) + 18px)}
  .chapter-carousel-credit{text-align:left;font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){.chapter-backdrop,.chapter-slider-card,.chapter-slider-card img,.carousel-arrow,.carousel-explore.btn{transition:none!important}.chapter-rail{scroll-behavior:auto}}
+
+
+/* RSN book-cover wordmark and continuous announcement ticker (all routes). */
+.topbar,.home-route .topbar{
+ background:linear-gradient(110deg,#fffaf2 0%,#f8eee2 60%,#f4e6db 100%);
+ box-shadow:0 4px 18px rgba(91,40,52,.13);
+}
+.topbar:before,.home-route .topbar:before{opacity:.055;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent 30%,#000 100%)}
+.nav-wrap{padding-top:8px;padding-bottom:8px}
+.topbar .brand{display:inline-flex;flex-shrink:0;gap:0;color:#832f43}
+.brand-wordmark{display:flex;flex-direction:column;align-items:flex-end;gap:1px;text-transform:uppercase;white-space:nowrap}
+.brand-prefix{font:700 11px/1.2 var(--heading);letter-spacing:.09em;color:#8d3c4a}
+.topbar .brand strong{font:700 28px/1 'Barlow Condensed', 'Arial Narrow',var(--heading);letter-spacing:.018em;color:#9a3748}
+.topbar .brand small{font:700 10px/1.2 var(--heading);letter-spacing:.075em;color:#9a7126;margin:2px 0 0;max-width:none}
+.topbar .brand:focus-visible{outline:2px solid #a96649;outline-offset:5px;border-radius:4px}
+.topbar .nav-link{color:#713344}
+.topbar .nav-link:hover,.topbar .nav-link.active{color:#713344;background:#ebd6d4;border-color:#e1c7c7}
+.topbar .chapter-trigger,.topbar .chapter-trigger.active,.topbar .chapter-trigger[aria-expanded=true]{color:#6c303b;background:linear-gradient(135deg,#f6dfaa,#edca80);border-color:#e8c881;box-shadow:0 3px 12px #8e57341a}
+.topbar .chapter-trigger:hover{color:#6c303b;background:#f7e2ad;border-color:#daaf60}
+.topbar .global-search input{background:#fffdf8;border-color:#d9c0bb;color:#563540;box-shadow:0 2px 6px #8e573409}
+.topbar .global-search input::placeholder{color:#916f72}
+.topbar .mobile-menu{background:#f2dfd8;border-color:#dbc0bc;color:#783849}
+.announcement-bar,.home-route .announcement-bar{height:27px;align-items:stretch;background:linear-gradient(90deg,#923d4c,#714052);border-top:1px solid #cfac67;color:#fff6e7;font-size:10px;letter-spacing:.04em;line-height:1}
+.welcome-label,.home-route .welcome-label{background:linear-gradient(110deg,#f5db9c,#e6bf70);color:#61372f;gap:8px;padding:0 20px;position:relative;z-index:1}
+.announcement-viewport{flex:1 1 0;min-width:0;overflow:hidden;display:flex;align-items:center;mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
+.announcement-track{width:100%;display:flex;align-items:center;height:100%}
+.announcement-group{flex:none;min-width:100%;width:max-content;display:flex;align-items:center;justify-content:space-around;gap:42px;padding-right:42px;white-space:nowrap;animation:rsn-announcement-scroll 34s linear infinite;will-change:transform}
+.ticker-copy{display:flex;align-items:center;gap:18px;text-transform:uppercase;white-space:nowrap;flex-shrink:0;font-weight:700}
+.ticker-star{color:#efcb83;font-size:11px}
+@keyframes rsn-announcement-scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.announcement-viewport:hover .announcement-group,.announcement-bar[data-paused="true"] .announcement-group{animation-play-state:paused}
+.announcement-toggle{flex:0 0 35px;display:grid;place-items:center;border:0;border-left:1px solid #ffffff36;background:#ffffff0b;color:#ffe6ac;font:700 12px/1 var(--heading);cursor:pointer;padding:0}
+.announcement-toggle:hover,.announcement-toggle:focus-visible{background:#ffffff28;color:#fff;outline:1px solid #f2ce86;outline-offset:-2px}
+.reading-track{background:#d5b16a}
+@media(max-width:1000px){.topbar .brand strong{font-size:25px}.brand-prefix{font-size:10px}}
+@media(max-width:850px){
+ .nav-wrap{padding:7px 14px}
+ .topbar .brand strong{font-size:24px}
+ .brand-prefix{font-size:9px}
+ .topbar .brand small{font-size:9px}
+ .topbar .nav-link{background:#f9ece7}
+ .topbar .nav-link.active,.topbar .nav-link:hover{background:#edd7d4}
+ .topbar .chapter-trigger,.topbar .chapter-trigger.active,.topbar .chapter-trigger:hover{background:#f2d89a}
+ .announcement-bar,.home-route .announcement-bar{height:26px;font-size:9px}
+ .welcome-label,.home-route .welcome-label{gap:4px;padding:0 10px}
+ .announcement-toggle{flex-basis:29px}
+ .ticker-copy{gap:13px}
+ .announcement-group{gap:30px;padding-right:30px;animation-duration:30s}
+}
+@media(max-width:420px){.topbar .brand strong{font-size:22px}.brand-prefix{font-size:8.5px}.topbar .brand small{font-size:8px}}
+@media(prefers-reduced-motion:reduce){
+ .announcement-viewport{overflow-x:auto;mask-image:none}
+ .announcement-group{animation:none!important;will-change:auto;padding:0 10px;justify-content:flex-start}
+ .announcement-group:nth-child(2),.ticker-copy:nth-child(2),.announcement-toggle{display:none}
+}
