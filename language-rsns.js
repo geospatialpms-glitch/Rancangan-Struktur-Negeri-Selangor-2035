@@ -576,6 +576,19 @@ Peta interaktif tidak dapat dimuatkan. Rujuk pelan strategik rasmi di atas.|The 
 17 Hala Tuju Strategik: Teras 1, 5; Teras 2, 6; Teras 3, 6. Graf kumulatif 0, 5, 11, 17.|17 strategic directions: Pillar 1, 5; Pillar 2, 6; Pillar 3, 6. Cumulative chart 0, 5, 11, 17.
 73 Dasar. Teras 1: 11, 15%; Teras 2: 36, 49%; Teras 3: 26, 36%.|73 policies. Pillar 1: 11, 15%; Pillar 2: 36, 49%; Pillar 3: 26, 36%.
 534 Inisiatif Pelaksanaan. Teras 1: 78; Teras 2: 281; Teras 3: 175, mengikut ringkasan WARTA.|534 implementation initiatives. Pillar 1: 78; Pillar 2: 281; Pillar 3: 175, according to the Gazette summary.
+Jata Negara, Jata Selangor dan logo PLANMalaysia Selangor|Malaysia and Selangor coats of arms and PLANMalaysia Selangor logo
+Cari dalam StoryMap...|Search the StoryMap...
+Hasil carian|Search results
+Tutup carian|Close search
+Mula Teroka RSN 2035|Explore the 2035 Structure Plan
+Lihat Peta Interaktif GIS|View interactive GIS map
+Peta interaktif Selangor|Selangor interactive map
+Buka peta interaktif|Open interactive map
+Sembilan daerah Selangor|Nine districts of Selangor
+DAERAH NEGERI SELANGOR|DISTRICTS OF SELANGOR
+Pilih daerah untuk meneroka peta|Choose a district to explore the map
+Klik untuk lihat daerah ini|Click to view this district
+Skrol untuk terokai 7 bab|Scroll to explore all 7 chapters
 `.trim();
 const dict=new Map(pairs.split('\n').filter(Boolean).map(row=>row.split('|')));
 function tr(value){
