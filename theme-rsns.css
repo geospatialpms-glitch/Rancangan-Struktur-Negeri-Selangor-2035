@@ -1924,3 +1924,53 @@ html{scroll-padding-top:calc(var(--header-height) + 18px)}
  .chapter-harmony .chapter-slider-card,.chapter-harmony .chapter-slider-card.is-active{height:clamp(100px,11.3svh,114px)}
  .chapter-harmony .chapter-card-title{flex-basis:39px;min-height:39px;padding:5px 8px}
 }
+
+/* RSN official masthead — cream, maroon and gold. */
+:root{--header-height:132px}
+html{scroll-padding-top:calc(var(--header-height) + 12px)}
+.topbar,.home-route .topbar{background:linear-gradient(105deg,#fffdf8 0%,#faf7ef 52%,#f5eee4 100%);border-bottom:0;box-shadow:0 4px 18px #57332112;backdrop-filter:blur(16px)}
+.topbar:before,.home-route .topbar:before{opacity:0}
+.nav-wrap{max-width:1660px;min-height:96px;padding:15px clamp(20px,2.4vw,40px);gap:clamp(10px,1.45vw,24px)}
+.topbar .brand{flex:1;min-width:0;gap:clamp(13px,1.3vw,22px);align-items:center}
+.department-lockup{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.department-crests{display:block;width:82px;height:42px;overflow:hidden;flex-shrink:0;position:relative}
+.topbar .department-crests img{display:block;max-width:none;width:290px;height:42px;object-fit:fill;position:absolute;left:0;top:0}
+.department-name{display:flex;flex-direction:column;text-align:center;font:650 9.5px/1.38 Inter,Arial,sans-serif;color:#262422;text-transform:uppercase;letter-spacing:.002em}
+.department-name b{font-size:10.5px;color:#416b44;text-transform:none;font-weight:750}
+.department-name em{font-size:8px;font-weight:450;color:#60584b;text-transform:none}
+.brand-divider{height:53px;width:1px;background:linear-gradient(transparent,#c8a25f 18%,#c8a25f 82%,transparent);flex-shrink:0}
+.brand-wordmark{align-items:flex-start;gap:0;letter-spacing:.015em}
+.topbar .brand .brand-prefix{font:700 clamp(13px,1.1vw,18px)/1.1 'Cormorant Garamond',Georgia,serif;color:#9a702b;letter-spacing:.025em}
+.topbar .brand strong{font:700 clamp(18px,1.5vw,26px)/1.08 'Cormorant Garamond',Georgia,serif;color:#732c3d;letter-spacing:.006em}
+.topbar .brand small{font:650 12px/1.3 'Cormorant Garamond',Georgia,serif;color:#9d702c;margin-top:2px;letter-spacing:.055em}
+#chapter-nav{gap:clamp(8px,1.1vw,20px);flex-shrink:0}
+.topbar .nav-link,.topbar .chapter-trigger{background:transparent;color:#523439;border:1px solid transparent;border-radius:9px;box-shadow:none;font:650 13px/1.2 Inter,sans-serif;padding:13px 13px;white-space:nowrap;position:relative;transition:background .2s,color .2s,border-color .2s}
+.topbar .nav-link:hover,.topbar .chapter-trigger:hover{background:transparent;border-color:#cfba97;color:#763447}
+.topbar .nav-link.active,.topbar .chapter-trigger.active,.topbar .chapter-trigger[aria-expanded=true]{background:#782e40;border-color:#782e40;color:#fff9ea;box-shadow:0 3px 9px #742c401a}
+.topbar .nav-link.active:after,.topbar .chapter-trigger[aria-expanded=true]:after{content:"";position:absolute;left:18%;right:18%;bottom:-5px;height:2px;border-radius:9px;background:#c09345}
+.topbar .global-search{width:clamp(150px,13.5vw,232px)}
+.topbar .global-search input{height:40px;background:#fffdf9;border:1px solid #d9cec0;box-shadow:none;font-size:13px;color:#503339}
+.topbar .global-search input:focus{border-color:#b58b49}
+.lang-switch{display:flex;align-items:center;gap:3px;flex-shrink:0;border:1px solid #d8c9b7;border-radius:9px;padding:3px;background:transparent}
+.lang-switch>span{height:15px;width:1px;background:#d8c9b7}
+.lang-switch button{border:1px solid transparent;border-radius:6px;background:transparent;color:#74594c;font:700 11px/1 Inter,sans-serif;padding:9px 10px;transition:color .18s,background .18s}
+.lang-switch button[aria-pressed=true]{background:#e8c687;border-color:#d5ad65;color:#592d38}
+.lang-switch button:not([aria-pressed=true]):hover{color:#782e40;border-color:#d6be94}
+.announcement-bar,.home-route .announcement-bar{height:35px;align-items:center;background:linear-gradient(90deg,#6d2335,#87374a 50%,#672436);border-top:2px solid #d2ac66;border-bottom:1px solid #c49a56;font-size:11px;letter-spacing:.024em;overflow:hidden;gap:0}
+.announcement-bar .welcome-label{margin:0;padding:0 clamp(12px,2vw,30px);height:100%;border-radius:0;background:linear-gradient(110deg,#f1d69c,#ddad5d);color:#582b36;font:750 10.5px/1 Inter,sans-serif;letter-spacing:.035em;white-space:nowrap;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.announcement-bar .announcement-viewport{min-width:0;flex:1;height:100%;display:flex;align-items:center}
+.announcement-bar .announcement-group{animation-play-state:running;animation-duration:42s}
+.announcement-viewport:hover .announcement-group{animation-play-state:running}
+@media(min-width:1001px) and (max-width:1360px){.nav-wrap{gap:12px;padding:12px 22px}.department-name{font-size:8.4px}.department-name b{font-size:9.5px}.department-name em{font-size:7.4px}.department-crests{width:70px;height:36px}.topbar .department-crests img{width:248px;height:36px}.topbar .brand{gap:12px}.topbar .nav-link,.topbar .chapter-trigger{font-size:12px;padding:12px 9px}#chapter-nav{gap:7px}.topbar .global-search{width:155px}}
+@media(max-width:1000px){.nav-wrap{min-height:84px;padding:12px 20px;gap:10px}.department-lockup{gap:6px}.department-name{display:none}.brand-divider{height:42px}.department-crests{width:66px;height:34px}.topbar .department-crests img{width:235px;height:34px}.topbar .brand{gap:12px}.topbar .nav-link,.topbar .chapter-trigger{font-size:12px;padding:10px 9px}.topbar .global-search{width:130px}.announcement-bar,.home-route .announcement-bar{height:31px}}
+@media(max-width:850px){.nav-wrap{min-height:78px;padding:10px 15px;gap:10px;flex-wrap:nowrap}.nav-wrap #chapter-nav{top:100%;padding:15px;gap:8px;background:#fffdf7;max-height:calc(100dvh - var(--header-height))}.nav-wrap #chapter-nav.open{display:flex}.topbar .global-search{width:100%}.topbar .nav-link,.topbar .chapter-trigger{font-size:14px;padding:13px 15px;text-align:left}.topbar .nav-link.active:after,.topbar .chapter-trigger[aria-expanded=true]:after{display:none}.topbar .brand strong{font-size:22px}.topbar .brand .brand-prefix{font-size:14px}.topbar .brand small{font-size:11px}.announcement-bar .welcome-label{padding:0 12px;font-size:9px}.announcement-bar,.home-route .announcement-bar{height:30px;font-size:10px}}
+@media(max-width:540px){.nav-wrap{min-height:72px;gap:7px;padding:9px 11px}.topbar .brand{gap:6px}.department-crests{width:44px;height:25px}.topbar .department-crests img{width:172px;height:25px}.brand-divider{height:32px}.topbar .brand strong{font-size:clamp(14px,3.8vw,19px)}.topbar .brand .brand-prefix{font-size:clamp(10px,2.7vw,13px)}.topbar .brand small{font-size:9px}.lang-switch{padding:2px;gap:2px}.lang-switch button{padding:8px 6px;font-size:10px}.topbar .mobile-menu{width:32px;height:34px;padding:0}.announcement-bar .welcome-label{font-size:8px;padding:0 8px;max-width:55%;overflow:hidden;white-space:normal;line-height:1.25}.announcement-bar,.home-route .announcement-bar{height:29px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.announcement-bar .announcement-group{animation:none!important}}
+/* Keep both original coats of arms visible and the long English title within the masthead. */
+@media(min-width:1361px){.department-crests{width:101px}}
+@media(min-width:1001px) and (max-width:1360px){.department-crests{width:87px}}
+@media(max-width:1120px){.department-name{display:none}.department-crests{width:83px}}
+@media(max-width:1000px){.department-crests{width:82px}}
+@media(max-width:540px){.department-crests{width:60px}}
+html[lang=en] .topbar .brand strong{font-size:clamp(17px,1.45vw,25px)}
+@media(max-width:540px){html[lang=en] .topbar .brand strong{font-size:clamp(13px,3.1vw,18px)}}
