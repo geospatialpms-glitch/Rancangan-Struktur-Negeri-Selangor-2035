@@ -2454,32 +2454,23 @@ html[lang=en] .topbar .brand strong{font-size:clamp(17px,1.45vw,25px)}
 @media(prefers-reduced-motion:reduce){.hero-pbt .district-halo{animation:none}.hero-pbt .district-surface{transition:none}}
 
 
-/* Editorial chapter heading. The pale map is a decorative version of the existing GIS outline. */
+/* Centered editorial chapter heading with a clean cream background. */
 .home-route .chapter-carousel-section .chapter-heading-centered{
  display:grid;grid-template-columns:minmax(0,1fr);justify-content:center;position:relative;isolation:isolate;justify-items:center;align-items:center;
  text-align:center;gap:8px;overflow:hidden;min-width:0;
  margin:0 0 clamp(14px,1.6vw,23px);padding:clamp(21px,2.3vw,34px) 18px clamp(20px,2.1vw,30px);
- background:radial-gradient(ellipse at 50% 50%,#f7eddbb3 0%,#fbf8f0a6 42%,transparent 76%);
+ background:radial-gradient(ellipse at 50% 50%,#f7eddb79 0%,#fbf8f071 42%,transparent 76%);
  border-radius:20px;
 }
-.home-route .chapter-carousel-section .chapter-heading-centered::before{
- content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
- background:#8e5963;opacity:.115;
- -webkit-mask:url("assets/theme/selangor-district-outline.svg") center 46% / clamp(270px,40vw,530px) auto no-repeat;
- mask:url("assets/theme/selangor-district-outline.svg") center 46% / clamp(270px,40vw,530px) auto no-repeat;
-}
-.home-route .chapter-carousel-section .chapter-heading-centered::after{
- content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
- background:linear-gradient(90deg,#faf8f400 12%,#faf8f46b 36%,#faf8f47c 50%,#faf8f46b 64%,#faf8f400 88%);
-}
+.home-route .chapter-carousel-section .chapter-heading-centered::before,
+.home-route .chapter-carousel-section .chapter-heading-centered::after{content:none;display:none}
 .chapter-heading-centered .chapter-section-count{
- display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0;background:transparent;border:none;box-shadow:none;
- font:750 clamp(10px,.9vw,12px)/1.5 Inter,Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#946621;white-space:normal;
+ display:block;text-align:center;max-width:100%;padding:0;background:transparent;border:none;box-shadow:none;
+ font:700 clamp(10px,.86vw,11.5px)/1.55 Inter,Arial,sans-serif;letter-spacing:.085em;text-transform:uppercase;color:#946621;white-space:normal;
+ text-wrap:balance;
 }
-.chapter-heading-centered .chapter-section-count::before,.chapter-heading-centered .chapter-section-count::after{
- content:"";height:1px;width:clamp(15px,2.5vw,36px);flex:none;background:linear-gradient(90deg,transparent,#c39a56);
-}
-.chapter-heading-centered .chapter-section-count::after{transform:scaleX(-1)}
+.chapter-heading-centered .chapter-section-count::before,.chapter-heading-centered .chapter-section-count::after{content:none;display:none}
+.chapter-heading-centered .chapter-kicker-star{display:inline-block;color:#b88c47;margin-left:5px;font-size:.95em;vertical-align:baseline}
 .chapter-heading-centered .chapter-heading-copy{max-width:880px;width:100%;min-width:0}
 .home-route .chapter-carousel-section .chapter-heading-centered h2{
  font:700 clamp(34px,3.55vw,54px)/1.06 "Cormorant Garamond",Georgia,serif;letter-spacing:-.026em;
