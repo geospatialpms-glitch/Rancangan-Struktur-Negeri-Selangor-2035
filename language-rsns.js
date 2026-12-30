@@ -316,6 +316,8 @@ Teras 1: Ekonomi & Digital|Pillar 1: Economy & Digital
 Teras 2: Mampan & KSAS|Pillar 2: Sustainability & ESA
 Teras 3: Berdaya Huni|Pillar 3: Liveability
 Terokai setiap bab|Explore each chapter
+RANCANGAN STRUKTUR NEGERI SELANGOR 2035 (PENGUBAHAN)|SELANGOR STATE STRUCTURE PLAN 2035 (AMENDMENT)
+Telusuri tujuh bab utama RSN Selangor 2035 — skrol atau pilih kad di bawah untuk meneroka.|Explore the seven main chapters of the Selangor Structure Plan 2035 — scroll or select a card below to explore.
 Pilih bab dan fokus untuk memahami perancangan, angka penting serta tindakan RSN.|Choose a chapter and focus topic to understand the plan, key figures and actions.
 7 Bab|7 Chapters
 26 Halaman StoryMap|26 StoryMap Pages
