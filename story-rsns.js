@@ -450,7 +450,7 @@ async function readPage(n,page){
  const sel='<label>Halaman PDF <select id="page-select" data-bab="'+n+'">'+rows.map(r=>'<option value="'+r.page+'" '+(r.page===clamped?'selected':'')+'>'+r.page+'</option>').join('')+'</select></label>';
  const toolbar='<div class="page-toolbar"><button class="btn outline" data-action="page" data-bab="'+n+'" data-page="'+(clamped-1)+'" '+(clamped===c.range[0]?'disabled':'')+'>← Sebelum</button>'+sel+'<button class="btn outline" data-action="page" data-bab="'+n+'" data-page="'+(clamped+1)+'" '+(clamped===c.range[1]?'disabled':'')+'>Seterusnya →</button></div>';
  const m=maps.find(m=>m.page===clamped);
- dialogBody.innerHTML=toolbar+'<p class="source-note">Lapisan teks diekstrak secara automatik; format lajur, jadual dan grafik boleh berbeza daripada dokumen asal. Untuk semakan rasmi, buka PDF.</p>'+(m?'<img class="map-full" src="assets/pelan/'+m.id+'.jpg" alt="'+esc(m.title)+'">':'')+'<pre class="page-text">'+esc(p.text||'Halaman ini mengandungi imej atau grafik tanpa lapisan teks. Rujuk PDF asal.')+'</pre>'+toolbar.replace('id="page-select"','id="page-select-bottom"')+pdfLink();
+ dialogBody.innerHTML=toolbar+'<p class="source-note">Lapisan teks diekstrak secara automatik; format lajur, jadual dan grafik boleh berbeza daripada dokumen asal. Untuk semakan rasmi, buka PDF.</p>'+(m?'<img class="map-full" src="assets/pelan/'+m.id+'.jpg" alt="'+esc(m.title)+'">':'')+(window.RSNSLang?.en?'<p class="source-note" data-original-language>Original Gazette text (Malay).</p>':'')+'<pre class="page-text">'+esc(p.text||'Halaman ini mengandungi imej atau grafik tanpa lapisan teks. Rujuk PDF asal.')+'</pre>'+toolbar.replace('id="page-select"','id="page-select-bottom"')+pdfLink();
  dialog.scrollTop=0;
  }catch(e){if(version===req)dialogBody.innerHTML='<p>Halaman tidak dapat dimuatkan. Sila buka dokumen asal.</p>'+pdfLink();}
 }
@@ -469,7 +469,7 @@ function filterPolicies(){
  const q=$('#policy-search').value.toLowerCase().trim();
  let rows=RSNS_POLICY_DATA.filter(p=>{
   const t=getPillar(p.code);
-  const search=[p.code,p.title,...p.initiatives.map(i=>[p.code,i.id,i.text,i.planning,i.execution,i.monitoring].join(' '))].join(' ').toLowerCase();
+  const search=[p.code,p.title,p.originalTitle||'',...p.initiatives.map(i=>[p.code,i.id,i.text,i.planning,i.execution,i.monitoring].join(' '))].join(' ').toLowerCase();
   return (filterTeras==='all'||t.key===filterTeras)&&(filterDirection==='all'||filterDirection===t.key+'-'+getDirection(p))&&search.includes(q);
  });
  const max=Math.max(1,Math.ceil(rows.length/perPage));policyPage=Math.max(1,Math.min(policyPage,max));
@@ -485,7 +485,8 @@ function filterPolicies(){
 function viewPolicy(code){
  const p=RSNS_POLICY_DATA.find(p=>p.code===code);if(!p)return;
  const t=getPillar(p.code),dir=getDirection(p);
- showDialog(p.code+' · '+t.title,'<div class="card"><span class="badge '+t.class+'">'+p.code+' · Hala Tuju '+dir+'</span><h3 style="margin-top:10px">'+esc(p.title)+'</h3><p>'+esc(t.directions[dir-1][2])+'</p><p class="source-note">PDF hlm. '+p.page+' · '+p.initiatives.length+' rekod inisiatif daripada jadual. '+readBtn(5,p.page,'Baca dasar dalam dokumen →')+'</p></div>'+p.initiatives.map(i=>'<article class="card initiative"><div class="initiative-head"><strong>'+esc(p.code+' '+i.id)+'</strong><small>PDF hlm. '+i.page+(i.endPage?'–'+i.endPage:'')+'</small></div><p>'+esc(i.text)+'</p><div class="agency-grid">'+[['Perancangan',i.planning],['Pelaksanaan',i.execution],['Penguatkuasaan & Pemantauan',i.monitoring]].map(a=>'<div><b>'+esc(a[0])+'</b>'+esc(a[1]||'Rujuk jadual asal')+'</div>').join('')+'</div><div style="margin-top:10px">'+readBtn(5,i.page)+'</div></article>').join('')+'<p class="source-note">Singkatan agensi dan kandungan diekstrak daripada jadual asal. Untuk semakan pelan subjek, warna status, susunan jadual atau kelengkapan teks, rujuk PDF WARTA.</p>'+pdfLink());
+ const officialNotice=window.RSNSLang?.en?'<p class="source-note" data-original-language>English policy title is an explanatory translation. The detailed initiatives and agency listings below retain the original Malay Gazette text.</p>':'';
+ showDialog(p.code+' · '+t.title,'<div class="card"><span class="badge '+t.class+'">'+p.code+' · Hala Tuju '+dir+'</span><h3 style="margin-top:10px">'+esc(p.title)+'</h3><p>'+esc(t.directions[dir-1][2])+'</p><p class="source-note">PDF hlm. '+p.page+' · '+p.initiatives.length+' rekod inisiatif daripada jadual. '+readBtn(5,p.page,'Baca dasar dalam dokumen →')+'</p></div>'+officialNotice+p.initiatives.map(i=>'<article class="card initiative"><div class="initiative-head"><strong>'+esc(p.code+' '+i.id)+'</strong><small>PDF hlm. '+i.page+(i.endPage?'–'+i.endPage:'')+'</small></div><p>'+esc(i.text)+'</p><div class="agency-grid">'+[['Perancangan',i.planning],['Pelaksanaan',i.execution],['Penguatkuasaan & Pemantauan',i.monitoring]].map(a=>'<div><b>'+esc(a[0])+'</b>'+esc(a[1]||'Rujuk jadual asal')+'</div>').join('')+'</div><div style="margin-top:10px">'+readBtn(5,i.page)+'</div></article>').join('')+'<p class="source-note">Singkatan agensi dan kandungan diekstrak daripada jadual asal. Untuk semakan pelan subjek, warna status, susunan jadual atau kelengkapan teks, rujuk PDF WARTA.</p>'+pdfLink());
 }
 function countNote(){
  showDialog('Nota semakan jumlah inisiatif','<p>Ringkasan rasmi di halaman PDF 120–121 menetapkan <strong>534 inisiatif</strong>: Teras 1 (78), Teras 2 (281) dan Teras 3 (175). Pecahan status: 280 kekal, 115 pindaan, 139 baharu.</p><p>Ekstraksi automatik jadual di Hab Dasar menghasilkan 536 rekod kod: 78 BM, 281 MP dan 177 MM selepas menggabungkan sambungan MP8 P7. Dua rekod perbezaan pada Teras 3 tidak dipadam tanpa pengesahan daripada dokumen asal atau penerbit. Jumlah ringkasan WARTA tidak diubah.</p>'+readBtn(5,121,'Lihat halaman ringkasan WARTA →')+pdfLink());
@@ -624,8 +625,8 @@ function updateActive(){
  });
  $('.sidebar-bottom a').classList.toggle('active',current.id==='docs');
  $('.home-link').classList.toggle('active',current.id==='home');
- $('.document-link').classList.toggle('active',current.id==='docs');
- $('#chapter-trigger').classList.toggle('active',!!current.n);
+
+ $('#chapter-trigger').classList.toggle('active',!!current.n||current.id==='docs');
 }
 function renderRoute(){
  const raw=location.hash.slice(1);
@@ -680,10 +681,11 @@ function searchStory(){
    }
   });
  });
- if(typeof RSNS_POLICY_DATA!=='undefined')RSNS_POLICY_DATA.filter(p=>(p.code+' '+p.title).toLowerCase().includes(q)).forEach(p=>matches.push({label:p.code+' · '+p.title,sub:'Bab 05 · Dasar',href:pageHref(5,'hab-dasar'),code:p.code}));
+ if(typeof RSNS_POLICY_DATA!=='undefined')RSNS_POLICY_DATA.filter(p=>(p.code+' '+p.title+' '+(p.originalTitle||'')).toLowerCase().includes(q)).forEach(p=>matches.push({label:p.code+' · '+p.title,sub:'Bab 05 · Dasar',href:pageHref(5,'hab-dasar'),code:p.code}));
  $('#global-search-results').innerHTML=matches.slice(0,10).map(m=>'<a href="'+m.href+'" '+(m.code?'data-open-policy="'+esc(m.code)+'"':'')+'><strong>'+esc(m.label)+'</strong><small>'+esc(m.sub)+'</small></a>').join('')||'<p>Tiada hasil sepadan.</p>';
  $('#global-search-results').hidden=false;$('#global-search').setAttribute('aria-expanded','true');
 }
+window.RSNSLang?.apply(chapters,pagesByChapter,chapterInsights,pillars,maps,projects,RSNS_POLICY_DATA);
 renderSidebar();renderDropdown();chooseMenu(1);
 $('#chapter-trigger').addEventListener('click',()=>openChapterMenu($('#chapter-menu').hidden));
 document.querySelectorAll('.menu-row').forEach(r=>r.addEventListener('pointerenter',()=>chooseMenu(Number(r.dataset.menuChapter))));
@@ -707,6 +709,7 @@ window.addEventListener('hashchange',renderRoute);
 window.addEventListener('scroll',()=>{const d=document.documentElement;$('#reading-progress').style.width=(d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight)*100)+'%'},{passive:true});
 renderRoute();
 initHomeCarousel();
+window.RSNSLang?.start();
 $('#footer-top')?.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
 
 /* Accessible pause/resume for the announcement ticker. */
@@ -749,3 +752,6 @@ if(announcementToggle){
   observer.observe(overview);
  }else{animate();}
 })();
+
+/* Align anchor and hero positions to the actual header height. */
+(function(){const header=document.querySelector('.topbar');if(!header)return;const update=()=>document.documentElement.style.setProperty('--header-height',header.getBoundingClientRect().height+'px');update();if('ResizeObserver' in window)new ResizeObserver(update).observe(header);window.addEventListener('resize',update,{passive:true});})();
