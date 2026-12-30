@@ -218,7 +218,7 @@ function initHomeCarousel(){
   }
  }
  function refreshPlaybackHint(){
-  if(hint)hint.textContent=motion.matches?'Skrol tetikus, pilih kad bab atau fokus untuk meneroka.':'Bab bertukar secara automatik. Skrol tetikus atau pilih kad untuk meneroka sendiri.';
+  if(hint)hint.textContent='Telusuri tujuh bab utama RSN Selangor 2035 — skrol atau pilih kad di bawah untuk meneroka.';
   if(selectorHint)selectorHint.textContent='Skrol ↑ / ↓ atau pilih kad';
  }
  backdrops.innerHTML=chapters.map((c,i)=>'<img class="chapter-backdrop'+(i===0?' is-current':'')+'" src="'+imagePath(c.n)+'" alt=""'+imageSize(c.n)+' decoding="async" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'>').join('');
