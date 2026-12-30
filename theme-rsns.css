@@ -1660,3 +1660,23 @@ html{scroll-padding-top:calc(var(--header-height) + 18px)}
  .chapter-topic-row-head{gap:7px}
 }
 @media(prefers-reduced-motion:reduce){.chapter-focus-tab,.chapter-summary-open{transition:none!important}}
+
+/* Keep the desktop feature and insight board compact enough for stable chapter scrolling. */
+@media(min-width:1101px){
+ .chapter-harmony .chapter-feature{grid-template-columns:minmax(0,.98fr) minmax(0,1.12fr);gap:22px}
+ .chapter-harmony .chapter-carousel-copy{padding:8px 0 8px 20px}
+ .chapter-harmony .chapter-carousel-copy h3{font-size:clamp(2.15rem,2.95vw,3.3rem);margin-bottom:8px}
+ .chapter-harmony .chapter-carousel-kicker{margin-bottom:6px;padding:4px 8px}
+ .chapter-harmony .chapter-carousel-summary{font-size:clamp(.83rem,1vw,.91rem);line-height:1.48;margin-bottom:7px}
+ .chapter-meaning{padding:6px 9px;margin-bottom:8px}
+ .chapter-meaning p{line-height:1.4}
+ .chapter-harmony .chapter-visual{min-height:clamp(249px,30svh,315px)}
+ .chapter-focus-body{grid-template-columns:minmax(0,.69fr) minmax(0,2.52fr)}
+ .chapter-focus-result{grid-template-columns:minmax(0,1.75fr) minmax(0,.91fr);gap:9px}
+ .chapter-focus{margin-top:11px;padding:9px 10px}
+ .chapter-focus-head{margin-bottom:7px}
+ .chapter-focus-copy>p{font-size:12.5px;line-height:1.42}
+ .chapter-focus-tab{min-height:40px}
+ .chapter-harmony .chapter-carousel-selector{margin-top:9px;padding-top:8px}
+ .chapter-harmony .chapter-slider-card,.chapter-harmony .chapter-slider-card.is-active{height:clamp(92px,10.5svh,112px)}
+}
