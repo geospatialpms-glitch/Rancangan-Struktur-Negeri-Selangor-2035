@@ -2452,3 +2452,103 @@ html[lang=en] .topbar .brand strong{font-size:clamp(17px,1.45vw,25px)}
 @media(max-width:850px){.hero-pbt-map{max-height:425px}}
 @media(max-width:620px){.hero-pbt-map{width:100%;max-height:none}.hero-pbt-caption{font-size:10px}.hero-pbt-tooltip{font-size:10px;padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){.hero-pbt .district-halo{animation:none}.hero-pbt .district-surface{transition:none}}
+
+
+/* Editorial chapter heading. The pale map is a decorative version of the existing GIS outline. */
+.home-route .chapter-carousel-section .chapter-heading-centered{
+ display:grid;position:relative;isolation:isolate;justify-items:center;align-items:center;
+ text-align:center;gap:8px;overflow:hidden;min-width:0;
+ margin:0 0 clamp(14px,1.6vw,23px);padding:clamp(21px,2.3vw,34px) 18px clamp(20px,2.1vw,30px);
+ background:radial-gradient(ellipse at 50% 50%,#f7eddbb3 0%,#fbf8f0a6 42%,transparent 76%);
+ border-radius:20px;
+}
+.home-route .chapter-carousel-section .chapter-heading-centered::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:#8e5963;opacity:.115;
+ -webkit-mask:url("assets/theme/selangor-district-outline.svg") center 46% / clamp(270px,40vw,530px) auto no-repeat;
+ mask:url("assets/theme/selangor-district-outline.svg") center 46% / clamp(270px,40vw,530px) auto no-repeat;
+}
+.home-route .chapter-carousel-section .chapter-heading-centered::after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(90deg,#faf8f400 12%,#faf8f46b 36%,#faf8f47c 50%,#faf8f46b 64%,#faf8f400 88%);
+}
+.chapter-heading-centered .chapter-section-count{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0;background:transparent;border:none;box-shadow:none;
+ font:750 clamp(10px,.9vw,12px)/1.5 Inter,Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#946621;white-space:normal;
+}
+.chapter-heading-centered .chapter-section-count::before,.chapter-heading-centered .chapter-section-count::after{
+ content:"";height:1px;width:clamp(15px,2.5vw,36px);flex:none;background:linear-gradient(90deg,transparent,#c39a56);
+}
+.chapter-heading-centered .chapter-section-count::after{transform:scaleX(-1)}
+.chapter-heading-centered .chapter-heading-copy{max-width:880px;width:100%;min-width:0}
+.home-route .chapter-carousel-section .chapter-heading-centered h2{
+ font:700 clamp(34px,3.55vw,54px)/1.06 "Cormorant Garamond",Georgia,serif;letter-spacing:-.026em;
+ color:#702c41;margin:0;text-wrap:balance;
+}
+.home-route .chapter-carousel-section .chapter-heading-centered p{
+ font:500 clamp(13px,1.08vw,15.5px)/1.65 Inter,Arial,sans-serif;color:#645348;margin:10px auto 0;
+ max-width:740px;text-wrap:pretty;
+}
+@media(max-width:620px){
+ .home-route .chapter-carousel-section .chapter-heading-centered{padding:21px 12px 23px;gap:6px;margin-bottom:14px;border-radius:15px}
+ .home-route .chapter-carousel-section .chapter-heading-centered h2{font-size:clamp(32px,8vw,40px)}
+ .home-route .chapter-carousel-section .chapter-heading-centered p{font-size:13px;line-height:1.55;margin-top:8px}
+ .chapter-heading-centered .chapter-section-count{font-size:9.5px;gap:6px;letter-spacing:.06em}
+}
+
+/* Footer: consistently spaced columns, balanced proportions and restrained vertical rules. */
+.site-footer.rsn-footer .footer-shell{max-width:1580px;padding:26px clamp(24px,3.7vw,58px) 0}
+.site-footer.rsn-footer .footer-grid{
+ display:grid;grid-template-columns:minmax(0,1.21fr) minmax(0,1.03fr) minmax(0,1.15fr) minmax(0,.69fr);
+ column-gap:clamp(23px,2.3vw,42px);row-gap:24px;align-items:stretch;padding:0 0 23px
+}
+.site-footer.rsn-footer .footer-grid> *{min-width:0}
+.site-footer.rsn-footer .footer-nav,.site-footer.rsn-footer .footer-contact,.site-footer.rsn-footer .footer-actions{
+ position:relative;border-top:0;padding:0 0 0 clamp(18px,1.65vw,31px);border-left:1px solid #dfbd7b33;max-width:none
+}
+.site-footer.rsn-footer .footer-nav{display:flex;flex-direction:column;gap:0;align-items:flex-start;justify-content:flex-start}
+.site-footer.rsn-footer h2{font-size:clamp(17px,1.3vw,20px);line-height:1.18;margin:1px 0 15px;padding-bottom:10px}
+.site-footer.rsn-footer .footer-identity{align-items:center;gap:10px;min-height:56px;max-width:100%}
+.site-footer.rsn-footer .footer-identity-text strong{font-size:13.2px;line-height:1.3}
+.site-footer.rsn-footer .footer-identity-text small{font-size:11.3px;line-height:1.5}
+.site-footer.rsn-footer .footer-brand-title{font-size:clamp(23px,1.85vw,30px);margin:10px 0 0;padding-top:12px;line-height:1.05}
+.site-footer.rsn-footer .footer-nav a,.site-footer.rsn-footer .footer-nav .footer-link{font-size:12.5px;line-height:1.45;margin-bottom:10px}
+.site-footer.rsn-footer .footer-nav .footer-source-links{margin-top:4px;row-gap:5px}
+.site-footer.rsn-footer .footer-nav .footer-source-links a{font-size:10.7px;line-height:1.4;margin:0}
+.site-footer.rsn-footer .footer-address{font-size:12.5px;line-height:1.5;margin-bottom:12px}
+.site-footer.rsn-footer .footer-contact-links{gap:7px}
+.site-footer.rsn-footer .footer-contact-links a{font-size:12px;line-height:1.4}
+.site-footer.rsn-footer .footer-actions{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:flex-start;gap:1px}
+.site-footer.rsn-footer .footer-actions h2{width:100%;text-align:center}
+.site-footer.rsn-footer .footer-actions h2::after{left:50%;transform:translateX(-50%)}
+.site-footer.rsn-footer .footer-home.footer-home-orb{padding:2px 4px;gap:9px;margin-top:2px}
+.site-footer.rsn-footer .home-orb{width:76px;height:76px}
+.site-footer.rsn-footer .home-label{font-size:12px;text-align:center}
+.site-footer.rsn-footer .footer-bottom{padding:12px 0 13px}
+@media(max-width:1250px) and (min-width:1051px){
+ .site-footer.rsn-footer .footer-shell{padding-inline:25px}
+ .site-footer.rsn-footer .footer-grid{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr) minmax(0,1.07fr) minmax(0,.73fr);column-gap:18px}
+ .site-footer.rsn-footer .footer-nav,.site-footer.rsn-footer .footer-contact,.site-footer.rsn-footer .footer-actions{padding-left:17px}
+ .site-footer.rsn-footer .footer-identity{flex-direction:row;gap:7px}
+ .site-footer.rsn-footer .footer-crests{width:73px;flex:0 0 73px;height:53px}
+ .site-footer.rsn-footer .footer-crests img{width:279px;top:-5px}
+ .site-footer.rsn-footer .footer-identity-text strong{font-size:12px}
+ .site-footer.rsn-footer .footer-identity-text small{font-size:10.4px}
+ .site-footer.rsn-footer .footer-contact-links a{font-size:11px}
+}
+@media(max-width:1050px){
+ .site-footer.rsn-footer .footer-shell{padding:23px 28px 0}
+ .site-footer.rsn-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 35px;padding-bottom:20px}
+ .site-footer.rsn-footer .footer-nav,.site-footer.rsn-footer .footer-contact,.site-footer.rsn-footer .footer-actions{padding:0;border-left:0}
+ .site-footer.rsn-footer .footer-identity{flex-direction:row;align-items:center}
+ .site-footer.rsn-footer .footer-crests{flex:0 0 90px;height:65px}
+ .site-footer.rsn-footer .footer-contact,.site-footer.rsn-footer .footer-actions{border-top:1px solid #d5ad733b;padding-top:17px}
+ .site-footer.rsn-footer .footer-actions{align-items:center}
+}
+@media(max-width:520px){
+ .site-footer.rsn-footer .footer-shell{padding:20px 21px 0}
+ .site-footer.rsn-footer .footer-grid{grid-template-columns:1fr;gap:17px;padding-bottom:19px}
+ .site-footer.rsn-footer .footer-nav,.site-footer.rsn-footer .footer-contact,.site-footer.rsn-footer .footer-actions{border-top:1px solid #d5ad733b;padding-top:16px}
+ .site-footer.rsn-footer .footer-brand-title{font-size:28px}
+ .site-footer.rsn-footer .footer-actions{padding-bottom:4px}
+}
