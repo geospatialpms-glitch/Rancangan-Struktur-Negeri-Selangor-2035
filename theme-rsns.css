@@ -2397,3 +2397,58 @@ html[lang=en] .topbar .brand strong{font-size:clamp(17px,1.45vw,25px)}
  .site-footer.rsn-footer{padding-top:30px}
  .site-footer.rsn-footer::before{height:30px;background-size:58px 27.5px}
 }
+
+/* Cream ticker and left-anchored institutional masthead. */
+.topbar.maroon-masthead .nav-wrap{max-width:none;width:100%;padding-inline:clamp(16px,1.7vw,32px)}
+@media(min-width:1381px){
+ .topbar.maroon-masthead .brand{gap:clamp(14px,1.25vw,24px)}
+ .topbar.maroon-masthead .department-lockup{gap:12px}
+ .topbar.maroon-masthead .department-name{max-width:232px;font-size:11px;line-height:1.35}
+ .topbar.maroon-masthead .department-name b{font-size:13px}
+ .topbar.maroon-masthead .department-name em{font-size:10px}
+ .topbar.maroon-masthead .brand .brand-prefix{font-size:18px}
+ .topbar.maroon-masthead .brand .brand-wordmark strong{font-size:clamp(24px,1.57vw,29px);line-height:1.02}
+ .topbar.maroon-masthead .brand small{font-size:12px}
+}
+@media(min-width:1001px) and (max-width:1380px){.topbar.maroon-masthead .nav-wrap{padding-inline:18px;gap:10px}}
+@media(max-width:540px){.topbar.maroon-masthead .nav-wrap{padding-inline:11px}}
+.topbar.maroon-masthead .announcement-bar{
+ background:linear-gradient(100deg,#fffaf0,#f5eddd 55%,#fffaf0);color:#60303a;
+ border-top:1px solid #c5a06a;border-bottom:1px solid #d4bc90
+}
+.topbar.maroon-masthead .announcement-bar .welcome-label{
+ background:linear-gradient(115deg,#eddbb5,#e5c88f);color:#542632;border-right:1px solid #c7a770;box-shadow:3px 0 10px #6b3b2419
+}
+.topbar.maroon-masthead .announcement-bar .ticker-star{color:#a47137}
+.topbar.maroon-masthead .announcement-bar .ticker-copy{color:#62313a;font-weight:700}
+
+/* PBT map: actual simplified local authority geometry, fine relief, inline labels only. */
+.hero-pbt-geography{grid-template-rows:1fr auto auto;gap:6px;overflow:visible}
+.hero-pbt-geography::before{inset:6% -3% 0;background:radial-gradient(ellipse at center,#f7cb7822,transparent 68%)}
+.hero-pbt-map{filter:drop-shadow(0 11px 9px #24101888) drop-shadow(0 3px 1px #4d262d88) drop-shadow(0 0 11px #e5b46960);width:min(100%,600px);max-height:clamp(365px,61vh,650px)}
+.hero-map-depth{fill:url(#heroPbtSide);stroke:#8f5b36;stroke-width:1.1;stroke-linejoin:round;opacity:.79;pointer-events:none}
+.hero-map-depth use{pointer-events:none}
+.hero-pbt .district-surface{stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round;filter:none}
+.hero-pbt:is(:hover,:focus-visible,.is-highlighted,.is-selected) .district-surface{fill:#fbe2a6aa;stroke:#fff5cc;stroke-width:2.1;filter:drop-shadow(0 0 3px #ffdf8db5)}
+.hero-pbt .district-halo{fill:#e9c06b55;stroke:#fce2a2a6;stroke-width:.6;transform-box:fill-box;transform-origin:center;animation:heroPbtHalo 3.8s ease-in-out infinite;animation-delay:var(--pin-delay,0s)}
+.hero-pbt .district-pin{fill:#ffefd0;stroke:#dba85e;stroke-width:.8;filter:drop-shadow(0 0 2px #f6ce78)}
+.hero-pbt:is(.is-selected,.is-highlighted) .district-halo{fill:#f7d887a6;stroke:#fff1c2;animation:none;transform:scale(1.2)}
+.hero-pbt:is(.is-selected,.is-highlighted) .district-pin{fill:#fffaf1;stroke:#f7e2a8}
+@keyframes heroPbtHalo{0%,100%{transform:scale(.92);opacity:.62}50%{transform:scale(1.5);opacity:1}}
+.hero-pbt-tooltip{
+ position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-100%);
+ max-width:min(280px,calc(100% - 12px));width:max-content;pointer-events:none;white-space:normal;text-align:center;
+ padding:9px 13px;border-radius:999px;background:#321e25ed;color:#fff6e7;border:1px solid #e2c185a3;
+ box-shadow:0 5px 17px #1e0e1d77,0 1px 0 #f4ce8866 inset;backdrop-filter:blur(12px);
+ font:650 clamp(10px,.8vw,12px)/1.35 Inter,Arial,sans-serif;letter-spacing:.015em;
+}
+.hero-pbt-tooltip[hidden]{display:none!important}
+.hero-pbt-tooltip.is-below{transform:translate(-50%,0)}
+.hero-pbt-caption{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;max-width:100%;padding:7px 14px;border:1px solid #efce9573;border-radius:999px;background:#2d1c2a91;color:#fbedda;backdrop-filter:blur(12px);font:500 11px/1.4 Inter,sans-serif;box-shadow:0 3px 10px #261a293d;text-align:center}
+.hero-pbt-caption b{font-weight:750;color:#f9dca0;white-space:nowrap}
+.hero-map-caption-divider{width:1px;height:13px;background:#eccb8c7d}
+.hero-map-source{font:400 9px/1.35 Inter,sans-serif;color:#f9e6c4;text-shadow:0 1px 3px #251420;text-align:center}
+@media(min-width:851px) and (max-height:810px){.hero-pbt-map{max-height:54vh}}
+@media(max-width:850px){.hero-pbt-map{max-height:425px}}
+@media(max-width:620px){.hero-pbt-map{width:100%;max-height:none}.hero-pbt-caption{font-size:10px}.hero-pbt-tooltip{font-size:10px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.hero-pbt .district-halo{animation:none}.hero-pbt .district-surface{transition:none}}
