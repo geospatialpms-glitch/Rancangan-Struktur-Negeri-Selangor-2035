@@ -2158,3 +2158,97 @@ html[lang=en] .topbar .brand strong{font-size:clamp(17px,1.45vw,25px)}
 }
 @media(max-width:350px){.hero-title-main{font-size:49px}.hero-title-year{font-size:55px}.panorama-actions .btn{font-size:10px;padding-inline:10px}.hero-district text{font-size:10.5px}}
 @media(prefers-reduced-motion:reduce){.hero-district,.district-surface,.hero-scroll-link span,.search-option{transition:none}}
+
+/* Compact institutional footer: maroon satin with a restrained geometric songket border. */
+.site-footer.rsn-footer{
+ --footer-gold:#edd096;--footer-text:#f9eee7;--footer-muted:#dfc7bd;
+ position:relative;color:var(--footer-text);border:0;
+ background:radial-gradient(ellipse at 86% 7%,#74324080,transparent 46%),linear-gradient(118deg,#42151e,#521d2a 54%,#38141e);
+ padding-top:16px;overflow:hidden;
+}
+.site-footer.rsn-footer::before{
+ top:0;height:16px;left:0;right:0;box-sizing:border-box;
+ background:
+ repeating-linear-gradient(45deg,transparent 0 5px,#d8a96391 5px 6px,transparent 6px 11px),
+ repeating-linear-gradient(-45deg,transparent 0 5px,#d8a96391 5px 6px,transparent 6px 11px),
+ linear-gradient(90deg,#602532,#45151f 52%,#622a36);
+ border-top:2px solid #c49a58;border-bottom:2px solid #c49a58;
+}
+.site-footer.rsn-footer .footer-shell{max-width:1600px;width:100%;padding:25px clamp(24px,4.8vw,76px) 0}
+.site-footer.rsn-footer .footer-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.88fr) minmax(0,1.12fr) minmax(0,.96fr);gap:clamp(20px,3.1vw,50px);align-items:start;padding:0 0 23px}
+.site-footer.rsn-footer .footer-grid>*{min-width:0}
+.site-footer.rsn-footer .footer-identity{display:flex;align-items:center;gap:12px;color:var(--footer-text);text-decoration:none;width:fit-content;min-height:59px}
+.site-footer.rsn-footer .footer-crests{position:relative;overflow:hidden;flex:0 0 90px;height:65px;display:block}
+.site-footer.rsn-footer .footer-crests img{position:absolute;top:-6px;left:0;width:344px;max-width:none;height:auto;display:block}
+.site-footer.rsn-footer .footer-identity-text{display:flex;flex-direction:column;gap:4px;line-height:1.35;min-width:0}
+.site-footer.rsn-footer .footer-identity-text strong{font:700 13px/1.3 Inter,Arial,sans-serif;color:#fff5e9}
+.site-footer.rsn-footer .footer-identity-text small{font:500 11px/1.5 Inter,Arial,sans-serif;color:var(--footer-muted)}
+.site-footer.rsn-footer .footer-brand-title{
+ font:700 clamp(22px,1.75vw,30px)/1.02 "Cormorant Garamond",Georgia,serif;
+ color:#f4dfb6;letter-spacing:-.02em;margin:13px 0 0;padding-top:12px;position:relative
+}
+.site-footer.rsn-footer .footer-brand-title::before{content:"";position:absolute;top:0;left:0;width:36px;height:1px;background:#c69c61}
+.site-footer.rsn-footer .footer-brand-title span{color:#efc675}
+.site-footer.rsn-footer .footer-edition{font:600 12px/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;margin:6px 0 0;color:var(--footer-gold);text-transform:uppercase}
+.site-footer.rsn-footer h2{
+ font:700 18px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--footer-gold);
+ text-transform:uppercase;letter-spacing:.025em;margin:3px 0 15px;padding:0 0 9px;position:relative
+}
+.site-footer.rsn-footer h2::after{content:"";position:absolute;bottom:0;left:0;width:28px;height:1px;background:#c69c61}
+.site-footer.rsn-footer .footer-nav{align-items:flex-start;position:static;border:0;background:none;padding:0;box-shadow:none}
+.site-footer.rsn-footer .footer-nav a,.site-footer.rsn-footer .footer-nav .footer-link{
+ position:relative;display:block;width:fit-content;text-align:left;white-space:normal;
+ font:500 12.5px/1.45 Inter,Arial,sans-serif;letter-spacing:0;color:var(--footer-text);margin:0 0 10px;padding:0 0 0 13px;
+ border:0;border-radius:0;box-shadow:none;background:none;cursor:pointer;transition:color .18s ease,transform .18s ease
+}
+.site-footer.rsn-footer .footer-nav :is(a,.footer-link)::before{content:"";width:4px;height:4px;border-radius:50%;background:#dbb16e;position:absolute;left:0;top:.53em}
+.site-footer.rsn-footer .footer-nav :is(a,.footer-link):hover{color:#ffdf99;transform:translateX(3px);text-decoration:none}
+.site-footer.rsn-footer .footer-address{display:grid;gap:2px;font:400 12.5px/1.5 Inter,Arial,sans-serif;color:var(--footer-muted);margin:0 0 11px;font-style:normal}
+.site-footer.rsn-footer .footer-contact-links{display:grid;gap:7px}
+.site-footer.rsn-footer .footer-contact-links a{display:flex;align-items:center;gap:8px;min-width:0;color:var(--footer-text);font:500 11.5px/1.4 Inter,Arial,sans-serif;text-decoration:none}
+.site-footer.rsn-footer .footer-contact-links a span{overflow-wrap:anywhere}
+.site-footer.rsn-footer .footer-contact-links a:hover{color:#ffde9a;text-decoration:underline;text-underline-offset:3px}
+.site-footer.rsn-footer .footer-contact-links svg,.site-footer.rsn-footer .footer-home svg{width:16px;height:16px;flex:none;stroke:var(--footer-gold);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.site-footer.rsn-footer .contact-external{color:var(--footer-gold)}
+.site-footer.rsn-footer .footer-home{
+ display:flex;align-items:center;justify-content:space-between;gap:7px;background:linear-gradient(117deg,#efcd80,#dda64c);
+ border:1px solid #f0cd83;border-radius:8px;padding:12px 10px;min-height:42px;box-shadow:0 3px 13px #d29b493d;
+ font:700 11.5px/1.35 Inter,Arial,sans-serif;color:#451e24;text-decoration:none;transition:filter .18s ease,transform .18s ease
+}
+.site-footer.rsn-footer .footer-home svg{stroke:#522827}
+.site-footer.rsn-footer .footer-home:hover{filter:brightness(1.09);transform:translateY(-1px)}
+.site-footer.rsn-footer .footer-top{width:100%;justify-content:space-between;margin:8px 0 0;min-height:36px;border:1px solid #e8c99163;border-radius:8px;background:#fff6e817;color:#fff0db;padding:8px 11px;font:600 11.5px/1.3 Inter,Arial,sans-serif;backdrop-filter:blur(10px)}
+.site-footer.rsn-footer .footer-top span:first-child{font-size:inherit}
+.site-footer.rsn-footer .footer-top:hover{background:#ffffff23;color:#ffe2a8}
+.site-footer.rsn-footer .footer-source-links{display:flex;gap:5px 12px;margin-top:11px;flex-wrap:wrap}
+.site-footer.rsn-footer .footer-source-links a{color:var(--footer-muted);font:500 10.8px/1.45 Inter,Arial,sans-serif;text-decoration:none}
+.site-footer.rsn-footer .footer-source-links a:hover{text-decoration:underline;color:#ffe2a8}
+.site-footer.rsn-footer .footer-source-links a span{color:var(--footer-gold)}
+.site-footer.rsn-footer .footer-bottom{border-color:#d5ad7357;gap:12px;padding:13px 0 14px;color:var(--footer-muted);font:400 11px/1.5 Inter,Arial,sans-serif}
+.site-footer.rsn-footer .footer-bottom p:first-child{display:flex;gap:4px 8px;flex-wrap:wrap;align-items:center}
+.site-footer.rsn-footer .footer-bottom p:last-child{white-space:nowrap}
+.site-footer.rsn-footer :is(a,button):focus-visible{outline:2px solid #f5d48e;outline-offset:4px}
+@media(max-width:1190px) and (min-width:901px){
+ .site-footer.rsn-footer .footer-shell{padding-inline:26px}
+ .site-footer.rsn-footer .footer-grid{gap:20px;grid-template-columns:minmax(0,1.05fr) minmax(0,.8fr) minmax(0,1.12fr) minmax(0,.96fr)}
+ .site-footer.rsn-footer .footer-identity{flex-direction:column;align-items:flex-start;gap:3px}
+ .site-footer.rsn-footer .footer-crests{flex:none}
+ .site-footer.rsn-footer .footer-home{font-size:11px}
+}
+@media(max-width:900px){
+ .site-footer.rsn-footer .footer-shell{padding:24px 25px 0}
+ .site-footer.rsn-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 35px;padding-bottom:21px}
+ .site-footer.rsn-footer .footer-actions{max-width:330px}
+ .site-footer.rsn-footer .footer-bottom{align-items:flex-start}
+}
+@media(max-width:520px){
+ .site-footer.rsn-footer .footer-shell{padding:20px 20px 0}
+ .site-footer.rsn-footer .footer-grid{grid-template-columns:1fr;gap:19px;padding-bottom:20px}
+ .site-footer.rsn-footer .footer-brand-title{font-size:26px}
+ .site-footer.rsn-footer .footer-nav,.site-footer.rsn-footer .footer-contact,.site-footer.rsn-footer .footer-actions{border-top:1px solid #d5ad733b;padding-top:15px;max-width:none}
+ .site-footer.rsn-footer .footer-nav a,.site-footer.rsn-footer .footer-nav .footer-link{margin-bottom:10px}
+ .site-footer.rsn-footer .footer-bottom{flex-direction:column;gap:6px;padding:13px 0}
+ .site-footer.rsn-footer .footer-bottom-dot{display:none}
+ .site-footer.rsn-footer .footer-bottom p:first-child{display:grid;gap:3px}
+}
+@media(prefers-reduced-motion:reduce){.site-footer.rsn-footer :is(a,button){transition:none}}
