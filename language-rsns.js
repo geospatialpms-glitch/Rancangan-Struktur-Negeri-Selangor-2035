@@ -589,6 +589,10 @@ DAERAH NEGERI SELANGOR|DISTRICTS OF SELANGOR
 Pilih daerah untuk meneroka peta|Choose a district to explore the map
 Klik untuk lihat daerah ini|Click to view this district
 Skrol untuk terokai 7 bab|Scroll to explore all 7 chapters
+Dua belas PBT Selangor|Twelve local authorities of Selangor
+12 PBT|12 Local authorities
+Klik kawasan untuk melihat nama PBT|Select an area to view its local authority name
+Sempadan PBT dipermudah untuk paparan web.|Local authority boundaries simplified for web display.
 Maklumat dan navigasi footer|Footer information and navigation
 Jata Negara dan Jata Selangor|Malaysia and Selangor coats of arms
 Dasar & inisiatif pelaksanaan|Policies & implementation initiatives
