@@ -2648,3 +2648,94 @@ html[lang=en] .topbar .brand strong{font-size:clamp(17px,1.45vw,25px)}
 .chapter-intro-video-frame{display:block;}
 @media(max-width:850px){.chapter-harmony .chapter-video-guide{grid-template-columns:1fr;gap:12px;min-height:0}.chapter-harmony .chapter-selector-head>span{font-size:11px}.chapter-video-play-orb{width:65px}}
 @media(prefers-reduced-motion:reduce){.chapter-video-play,.chapter-video-play-orb{transition:none}}
+
+
+/* Silent looping footage in the actual video card and its large feature preview. */
+.chapter-harmony .chapter-preview-clip{
+ display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;
+ pointer-events:none;background:#3a2933 url('assets/theme/rsn-hero-poster.webp') center/cover no-repeat;
+}
+.chapter-harmony .chapter-preview-clip[hidden]{display:none!important}
+.chapter-harmony .chapter-card-photo .chapter-rail-preview{
+ z-index:0;filter:saturate(1.05) contrast(1.025);transition:transform .45s ease;
+}
+.chapter-harmony .chapter-video-card:hover .chapter-rail-preview{transform:scale(1.04)}
+.chapter-harmony .chapter-feature-preview{z-index:2;object-position:center 52%}
+.chapter-harmony .chapter-video-play{background:linear-gradient(135deg,#2313211f,#25122240)}
+.chapter-harmony .chapter-video-play:hover{background:linear-gradient(135deg,#321b2b40,#301b2d6a)}
+.chapter-harmony .chapter-thumb-play{right:7px;bottom:6px;background:#371c2dbd;backdrop-filter:blur(5px)}
+.chapter-harmony .chapter-thumb-duration{
+ position:absolute;z-index:2;bottom:8px;left:7px;padding:3px 5px;border:1px solid #ecd5ad52;border-radius:4px;background:#2e182cc7;
+ color:#fff1d7;font:650 9px/1 Inter,Arial,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums;
+}
+
+/* Dedicated cinema-sized video dialog. Other StoryMap dialogs remain untouched. */
+#detail-dialog.chapter-cinema-dialog{
+ width:min(96vw,1600px,calc(170.6667vh - 196px));width:min(96vw,1600px,calc(170.6667dvh - 196px));
+ max-width:96vw;max-height:96vh;max-height:96dvh;margin:auto;padding:0;
+ background:linear-gradient(125deg,#47202c 0%,#2a1320 48%,#321820 100%);
+ color:#f7e8d5;border:1px solid #d6b776b3;border-radius:17px;
+ box-shadow:0 24px 90px #12070caa,0 0 0 4px #caa05a18,inset 0 1px #f3d8a339;
+ overflow:auto;scrollbar-width:thin;scrollbar-color:#9b7548 #381d28;
+}
+#detail-dialog.chapter-cinema-dialog::backdrop{background:rgba(24,10,18,.74);backdrop-filter:blur(9px) saturate(.72)}
+.chapter-cinema-dialog .dialog-header{
+ position:sticky;top:0;display:flex;gap:16px;min-height:58px;padding:12px 16px 11px 20px;
+ background:linear-gradient(110deg,#552635 0%,#3b1926 60%,#321923 100%);
+ border-bottom:1px solid #c49d5b73;box-shadow:0 1px #f1d69a14;
+}
+.chapter-cinema-dialog .dialog-header h2{
+ display:flex;align-items:center;gap:13px;margin:0;min-width:0;
+ font:700 clamp(20px,2vw,31px)/1.1 "Cormorant Garamond",Georgia,serif;color:#ffefcf;letter-spacing:-.014em;
+}
+.chapter-cinema-dialog .dialog-header h2::before{
+ content:"";display:block;flex:none;width:4px;height:28px;border-radius:2px;
+ background:linear-gradient(#f5d896,#b58a4b);box-shadow:0 0 12px #dca75a5b;
+}
+.chapter-cinema-dialog .dialog-header button{
+ flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+ color:#ffefcf;background:#ffffff0d;border:1px solid #dfbf7999;font-size:26px;font-weight:400;line-height:1;
+ transition:background .18s,color .18s,border-color .18s;
+}
+.chapter-cinema-dialog .dialog-header button:hover{background:#eac477;color:#461e2d;border-color:#ffe1a0}
+.chapter-cinema-dialog .dialog-header button:focus-visible,.chapter-cinema-actions :is(a,button):focus-visible{outline:2px solid #f3ce82;outline-offset:3px}
+#detail-dialog.chapter-cinema-dialog #dialog-body{padding:12px 14px 10px;gap:8px;display:grid}
+.chapter-cinema-screen{
+ display:grid;place-items:center;width:100%;aspect-ratio:16/9;overflow:hidden;position:relative;
+ border-radius:10px;background:#100a10;border:1px solid #d0ad6c68;box-shadow:0 9px 26px #11091161;
+}
+.chapter-cinema-screen .chapter-intro-video-frame{display:block;position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:16/9;border:0;border-radius:0;background:#100a0f}
+.chapter-cinema-screen:fullscreen{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;border:0;border-radius:0;background:#000}
+.chapter-cinema-screen:fullscreen .chapter-intro-video-frame{width:100%;height:100%;aspect-ratio:auto}
+.chapter-cinema-footer{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px;
+ color:#eddbc1;padding:0 3px;font:500 12px/1.3 Inter,Arial,sans-serif;
+}
+.chapter-cinema-meta,.chapter-cinema-actions{display:flex;align-items:center;gap:12px;min-width:0}
+.chapter-cinema-time{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:#f6d38d;font-variant-numeric:tabular-nums}
+.chapter-cinema-time svg,.chapter-cinema-button svg{width:16px;height:16px;flex:none}
+.chapter-cinema-source{padding-left:12px;border-left:1px solid #dcba8060;color:#e5d3bc;font-weight:550}
+.chapter-cinema-actions{gap:7px;flex:none}
+.chapter-cinema-button,.chapter-cinema-link{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 10px;min-height:32px;
+ border:1px solid #cba87370;border-radius:7px;color:#f8e5c5;background:#ffffff0c;white-space:nowrap;
+ text-decoration:none;font:650 11.5px/1.25 Inter,Arial,sans-serif;cursor:pointer;transition:background .18s,border-color .18s,color .18s;
+}
+.chapter-cinema-link{background:#e7c17d;color:#44222b;border-color:#f1d49b}
+.chapter-cinema-button:hover{background:#fff0d526;border-color:#e5c07e;color:#fff4d7}
+.chapter-cinema-link:hover{background:#f8daa1;color:#3c1825}
+.chapter-cinema-button[hidden]{display:none!important}
+@media(max-width:680px){
+ #detail-dialog.chapter-cinema-dialog{width:96vw;border-radius:12px;max-height:96dvh}
+ .chapter-cinema-dialog .dialog-header{padding:10px 12px;gap:9px;min-height:56px}
+ .chapter-cinema-dialog .dialog-header h2{font-size:clamp(17px,4.3vw,23px);gap:8px}
+ .chapter-cinema-dialog .dialog-header h2::before{height:24px;flex-basis:3px}
+ .chapter-cinema-dialog .dialog-header button{width:34px;height:34px;font-size:23px}
+ #detail-dialog.chapter-cinema-dialog #dialog-body{padding:9px 8px 11px;gap:10px}
+ .chapter-cinema-footer{flex-wrap:wrap;font-size:11px;gap:8px}
+ .chapter-cinema-meta{gap:9px}.chapter-cinema-source{padding-left:9px}
+ .chapter-cinema-actions{flex:1;justify-content:flex-end;flex-wrap:wrap}
+ .chapter-cinema-button,.chapter-cinema-link{min-height:34px;padding:7px 9px;font-size:11px}
+}
+@media(max-width:370px){.chapter-cinema-actions{width:100%;justify-content:stretch}.chapter-cinema-actions>*{flex:1}}
+@media(prefers-reduced-motion:reduce){.chapter-harmony .chapter-rail-preview,.chapter-cinema-dialog .dialog-header button,.chapter-cinema-button,.chapter-cinema-link{transition:none}}

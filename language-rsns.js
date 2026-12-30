@@ -624,6 +624,9 @@ Halaman StoryMap|StoryMap pages
 Tonton video|Watch video
 Jika video tidak dimainkan,|If the video does not play,
 buka melalui Google Drive ↗|open in Google Drive ↗
+Tonton video penuh|Watch full video
+Pratonton tanpa bunyi · Video RSN 2035|Muted preview · 2035 Structure Plan video
+Buka di Google Drive|Open in Google Drive
 `.trim();
 const dict=new Map(pairs.split('\n').filter(Boolean).map(row=>row.split('|')));
 function tr(value){

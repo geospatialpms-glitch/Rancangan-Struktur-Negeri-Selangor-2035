@@ -164,7 +164,8 @@ function initHomeCarousel(){
  const count=slides.length,clampIndex=index=>Math.max(0,Math.min(count-1,index));
  const videoPlay=$('#chapter-video-play'),videoNext=$('#chapter-video-next'),videoGuide=$('#chapter-video-guide');
  const focusSection=stage.querySelector('.chapter-focus:not(.chapter-video-guide)'),visualExpand=$('#chapter-visual-expand'),credit=stage.querySelector('.chapter-visual-credit');
- const playIcon='<span class="chapter-thumb-play" aria-hidden="true">▶</span>';
+ const playIcon='<span class="chapter-thumb-play" aria-hidden="true">▶</span><span class="chapter-thumb-duration" aria-hidden="true">6:22</span>';
+ const mainPreview=$('#chapter-feature-preview'),detailDialog=$('#detail-dialog');
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
  const details=stage.querySelector('.chapter-active-details'),progress=$('#chapter-step-progress');
  const prev=$('#carousel-prev'),next=$('#carousel-next'),hint=$('#chapter-scroll-hint'),selectorHint=$('#chapter-selector-hint');
@@ -226,10 +227,48 @@ function initHomeCarousel(){
   if(selectorHint)selectorHint.textContent='Skrol ↑ / ↓ atau pilih kad';
  }
  backdrops.innerHTML=slides.map((c,i)=>'<img class="chapter-backdrop'+(i===0?' is-current':'')+'" src="'+imagePath(c.n)+'" alt=""'+imageSize(c.n)+' decoding="async" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'>').join('');
- rail.innerHTML=slides.map((c,i)=>'<button type="button" class="chapter-slider-card'+(i===0?' chapter-video-card is-active':'')+'" data-carousel-index="'+i+'" aria-pressed="'+(i===0)+'" aria-label="'+(i===0?'Video RSN Selangor 2035':'Bab '+num(c.n)+': '+esc(c.short))+'"><span class="chapter-card-photo"><img src="'+imagePath(c.n)+'"'+imageSize(c.n)+' alt="" loading="lazy" decoding="async"><span class="chapter-card-number">'+(i===0?'VIDEO':'BAB '+num(c.n))+'</span>'+(i===0?playIcon:'')+'</span><span class="chapter-card-title">'+esc(c.short)+'</span></button>').join('');
+ rail.innerHTML=slides.map((c,i)=>'<button type="button" class="chapter-slider-card'+(i===0?' chapter-video-card is-active':'')+'" data-carousel-index="'+i+'" aria-pressed="'+(i===0)+'" aria-label="'+(i===0?'Video RSN Selangor 2035':'Bab '+num(c.n)+': '+esc(c.short))+'"><span class="chapter-card-photo">'+(i===0?'<video class="chapter-preview-clip chapter-rail-preview" poster="assets/theme/rsn-hero-poster.webp" data-preview-src="assets/theme/rsn-hero-loop.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>':'<img src="'+imagePath(c.n)+'"'+imageSize(c.n)+' alt="" loading="lazy" decoding="async">')+'<span class="chapter-card-number">'+(i===0?'VIDEO':'BAB '+num(c.n))+'</span>'+(i===0?playIcon:'')+'</span><span class="chapter-card-title">'+esc(c.short)+'</span></button>').join('');
  if(progress)progress.innerHTML=slides.map((c,i)=>'<button type="button" data-progress-index="'+i+'" title="'+(i===0?'Video RSN Selangor 2035':'Bab '+num(c.n)+': '+esc(c.short))+'" aria-label="'+(i===0?'Video RSN Selangor 2035':'Lompat ke Bab '+num(c.n)+': '+esc(c.short))+'"></button>').join('');
  const cards=Array.from(rail.querySelectorAll('.chapter-slider-card'));
  const images=Array.from(backdrops.querySelectorAll('.chapter-backdrop'));
+ // The silent, original ten-second reference clip is shared between the video
+ // thumbnail and feature. Decode only while each preview is on screen.
+ const railPreview=rail.querySelector('.chapter-rail-preview');
+ const previews=[railPreview,mainPreview].filter(Boolean);
+ const previewVisible=new Map(previews.map(v=>[v,false]));
+ const previewWanted=new WeakMap();
+ function syncVideoPreviews(){
+  for(const v of previews){
+   const shouldPlay=Boolean(previewVisible.get(v))&&!motion.matches&&document.visibilityState==='visible'&&!detailDialog.open&&section.offsetWidth>0&&(v!==mainPreview||active===0);
+   if(previewWanted.get(v)===shouldPlay)continue;
+   previewWanted.set(v,shouldPlay);
+   if(shouldPlay){
+    v.muted=true;v.defaultMuted=true;
+    if(!v.getAttribute('src'))v.src=v.dataset.previewSrc;
+    const request=v.play();if(request&&typeof request.catch==='function')request.catch(()=>{});
+   }else v.pause();
+  }
+ }
+ function refreshPreviewVisibility(){
+  for(const v of previews){
+   const r=v.getBoundingClientRect(),clip=v===railPreview?rail.getBoundingClientRect():r;
+   const visibleW=Math.max(0,Math.min(r.right,clip.right,innerWidth)-Math.max(r.left,clip.left,0));
+   const visibleH=Math.max(0,Math.min(r.bottom,clip.bottom,innerHeight)-Math.max(r.top,clip.top,0));
+   previewVisible.set(v,r.width>0&&r.height>0&&visibleW*visibleH>=r.width*r.height*.15);
+  }
+  syncVideoPreviews();
+ }
+ if('IntersectionObserver' in window){
+  const previewObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>previewVisible.set(entry.target,entry.isIntersecting&&entry.intersectionRatio>=.15));syncVideoPreviews();},{threshold:[0,.15]});
+  previews.forEach(v=>previewObserver.observe(v));
+ }else{
+  window.addEventListener('scroll',refreshPreviewVisibility,{passive:true});
+  window.addEventListener('resize',refreshPreviewVisibility,{passive:true});
+  rail.addEventListener('scroll',refreshPreviewVisibility,{passive:true});
+ }
+ new MutationObserver(syncVideoPreviews).observe(detailDialog,{attributes:true,attributeFilter:['open']});
+ document.addEventListener('visibilitychange',syncVideoPreviews);
+ motion.addEventListener?.('change',syncVideoPreviews);
  if('IntersectionObserver' in window){
   const preload=new IntersectionObserver(entries=>{
    if(entries.some(entry=>entry.isIntersecting)){images.forEach(img=>{img.loading='eager';});preload.disconnect();}
@@ -315,6 +354,8 @@ function initHomeCarousel(){
   const link=$('#carousel-explore'),position=$('#carousel-position');
   stage.dataset.active=String(c.n);
   stage.classList.toggle('is-video-slide',isVideo);
+  mainPreview.hidden=!isVideo;syncVideoPreviews();
+  requestAnimationFrame(refreshPreviewVisibility);
   summaryOpen.hidden=isVideo;videoNext.hidden=!isVideo;videoPlay.hidden=!isVideo;visualExpand.hidden=isVideo;
   focusSection.hidden=isVideo;videoGuide.hidden=!isVideo;
   if(isVideo){
@@ -325,7 +366,7 @@ function initHomeCarousel(){
    link.href=videoUrl+'/view';link.innerHTML='Tonton video <span aria-hidden="true">▶</span>';
    position.innerHTML='<strong class="chapter-position-video">VIDEO</strong>';
    position.setAttribute('aria-label','Video pengenalan sebelum Bab 01');
-   credit.textContent='Video RS Negeri Selangor 2035 (Pengubahan)';
+   credit.textContent='Pratonton tanpa bunyi · Video RSN 2035';
   }else{
    const pages=pagesByChapter[c.n].length;
    $('#carousel-kicker').textContent='BAB '+n+' · '+pages+' HALAMAN';
@@ -351,7 +392,13 @@ function initHomeCarousel(){
  }
  function openIntroVideo(){
   pauseFor(1000,true);
-  showDialog('Video RS Negeri Selangor 2035','<iframe class="video-frame chapter-intro-video-frame" title="Video RS Negeri Selangor 2035" src="'+videoUrl+'/preview" allow="autoplay; fullscreen" allowfullscreen></iframe><p class="source-note">Jika video tidak dimainkan, <a href="'+videoUrl+'/view" target="_blank" rel="noopener">buka melalui Google Drive ↗</a>.</p>');
+  showDialog('Video RS Negeri Selangor 2035 (Pengubahan)',
+   '<div class="chapter-cinema-screen" id="chapter-cinema-screen"><iframe class="video-frame chapter-intro-video-frame" title="Video RS Negeri Selangor 2035" src="'+videoUrl+'/preview" allow="autoplay; fullscreen" allowfullscreen></iframe></div>'+
+   '<div class="chapter-cinema-footer"><div class="chapter-cinema-meta"><span class="chapter-cinema-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>6:22</strong></span><span class="chapter-cinema-source">PLANMalaysia Selangor</span></div>'+
+   '<div class="chapter-cinema-actions"><button class="chapter-cinema-button" id="chapter-cinema-fullscreen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/></svg><span>Paparan penuh</span></button><a class="chapter-cinema-link" href="'+videoUrl+'/view" target="_blank" rel="noopener">Buka di Google Drive <span aria-hidden="true">↗</span></a></div></div>',{cinema:true});
+  const screen=$('#chapter-cinema-screen'),full=$('#chapter-cinema-fullscreen');
+  if(!document.fullscreenEnabled||typeof screen.requestFullscreen!=='function')full.hidden=true;
+  else full.addEventListener('click',()=>{if(document.fullscreenElement){document.exitFullscreen?.();}else screen.requestFullscreen().catch(()=>{});});
  }
  videoPlay.addEventListener('click',openIntroVideo);
  videoNext.addEventListener('click',()=>choose(1));
@@ -407,12 +454,12 @@ function initHomeCarousel(){
 const dialog=$('#detail-dialog'), dialogTitle=$('#dialog-title'), dialogBody=$('#dialog-body');
 let version=0, originFocus=null, districtMap=null;
 function clearDistrictMap(){if(districtMap){districtMap.remove();districtMap=null;}}
-function showDialog(title,html){
- clearDistrictMap();version++;dialogTitle.textContent=title;dialogBody.innerHTML=html;
+function showDialog(title,html,options={}){
+ clearDistrictMap();version++;dialog.classList.toggle('chapter-cinema-dialog',Boolean(options.cinema));dialogTitle.textContent=title;dialogBody.innerHTML=html;
  if(!dialog.open){originFocus=document.activeElement;dialog.showModal();}
  document.body.style.overflow='hidden';dialog.scrollTop=0;$('#close-dialog').focus();
 }
-dialog.addEventListener('close',()=>{clearDistrictMap();version++;dialogBody.innerHTML='';document.body.style.overflow='';if(originFocus?.isConnected)originFocus.focus({preventScroll:true});});
+dialog.addEventListener('close',()=>{clearDistrictMap();version++;dialogBody.innerHTML='';dialog.classList.remove('chapter-cinema-dialog');document.body.style.overflow='';if(originFocus?.isConnected)originFocus.focus({preventScroll:true});});
 $('#close-dialog').addEventListener('click',()=>dialog.close());
 function pdfLink(label='Buka PDF WARTA asal ↗'){return '<a href="'+pdfUrl+'" class="btn outline" target="_blank" rel="noopener">'+esc(label)+'</a>'}
 function viewMap(id){

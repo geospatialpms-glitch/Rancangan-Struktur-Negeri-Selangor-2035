@@ -6,9 +6,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="theme-rsns.css?v=rsn-video-33">
+<link rel="stylesheet" href="theme-rsns.css?v=rsn-cinema-34">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="data-rsns.js"></script><script defer src="language-rsns.js?v=6"></script><script defer src="story-rsns.js?v=rsn-video-33"></script>
+<script defer src="data-rsns.js"></script><script defer src="language-rsns.js?v=7"></script><script defer src="story-rsns.js?v=rsn-cinema-34"></script>
 </head>
 <body class="home-route">
 <a href="#main-content" class="skip-link">Langkau ke kandungan</a>
@@ -119,8 +119,9 @@
     </div>
     <figure class="chapter-visual">
      <div class="chapter-backdrops" id="chapter-backdrops" aria-hidden="true"></div>
+     <video id="chapter-feature-preview" class="chapter-preview-clip chapter-feature-preview" poster="assets/theme/rsn-hero-poster-hd.webp" data-preview-src="assets/theme/rsn-hero-loop.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" hidden></video>
      <button type="button" class="chapter-visual-expand" id="chapter-visual-expand" aria-label="Lihat gambar bab dalam paparan penuh"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5h5v-5"/></svg><span>Paparan penuh</span></button>
-     <button class="chapter-video-play" id="chapter-video-play" type="button" aria-label="Tonton video RSN Selangor 2035" hidden><span class="chapter-video-play-orb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l12-7z"/></svg></span><span class="chapter-video-play-label">Tonton video</span></button>
+     <button class="chapter-video-play" id="chapter-video-play" type="button" aria-label="Tonton video RSN Selangor 2035" hidden><span class="chapter-video-play-orb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l12-7z"/></svg></span><span class="chapter-video-play-label">Tonton video penuh</span></button>
      <figcaption class="chapter-visual-credit">Visual daripada video RS Negeri Selangor 2035 (Pengubahan)</figcaption>
     </figure>
    </div>
