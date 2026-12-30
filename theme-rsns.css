@@ -2552,3 +2552,81 @@ html[lang=en] .topbar .brand strong{font-size:clamp(17px,1.45vw,25px)}
  .site-footer.rsn-footer .footer-brand-title{font-size:28px}
  .site-footer.rsn-footer .footer-actions{padding-bottom:4px}
 }
+
+
+/* Champagne glass treatment: the city remains visible through each real PBT polygon. */
+.hero-pbt-map{
+ filter:drop-shadow(0 7px 6px #24131f72) drop-shadow(0 2px 1px #5838455c) drop-shadow(0 0 7px #f4d29b49);
+}
+.hero-pbt-geography::before{
+ background:radial-gradient(ellipse at 49% 45%,#f9daa715 0%,#dfb27b0d 38%,transparent 71%);
+}
+.hero-map-depth{
+ fill:none;stroke:url(#heroPbtSide);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;
+ opacity:.8;filter:drop-shadow(0 1.8px 1px #201523ad)
+}
+.hero-pbt .district-surface{
+ fill:url(#heroDistrictFill);stroke:url(#heroDistrictStroke);stroke-width:1.15;
+ stroke-linejoin:round;stroke-linecap:round;
+ filter:drop-shadow(0 0 1px #fff4d034);
+}
+.hero-glass-reflection{
+ fill:url(#heroPbtReflection);stroke:none;pointer-events:none;opacity:.78;
+}
+.hero-glass-reflection use{pointer-events:none}
+.hero-pbt:is(:hover,:focus-visible,.is-highlighted,.is-selected) .district-surface{
+ fill:url(#heroPbtActiveFill);stroke:#fff7df;stroke-width:2;filter:drop-shadow(0 0 4px #f8db9f9c)
+}
+.hero-pbt .district-halo{fill:#e9c98437;stroke:#f8df9d91;stroke-width:.65}
+.hero-pbt .district-pin{fill:#fff9e0;stroke:#d7b376;stroke-width:.65;filter:drop-shadow(0 0 2px #f8e1ad)}
+.hero-pbt-tooltip{background:#392632e8;color:#fff6e5;border-color:#e9ca918a;font-weight:650;box-shadow:0 5px 17px #1d122662,inset 0 1px #fff3d426}
+
+/* Harmony with the masthead, footer and editorial chapter heading. */
+.panorama-copy h1{
+ font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;
+ letter-spacing:-.018em;text-shadow:0 3px 22px #240b194d;
+}
+.panorama-copy .hero-title-prefix{
+ color:#e9d0a9;font-weight:600;letter-spacing:.055em;
+ font-size:clamp(20px,2.18vw,34px);line-height:1.12;margin:0 0 10px;
+}
+.panorama-copy .hero-title-main{
+ color:#fff0d8;font-weight:700;letter-spacing:-.028em;line-height:.9;
+ font-size:clamp(59px,5.55vw,94px);text-shadow:0 2px 16px #290c1c40;
+}
+.panorama-copy .hero-title-year{
+ color:#edc47d;font-weight:650;font-size:clamp(62px,5.65vw,95px);
+ line-height:.94;letter-spacing:-.03em;margin-top:4px;
+ text-shadow:0 3px 19px #36142147;
+}
+.panorama-copy .panorama-revision{
+ color:#e6c99a;font-weight:600;letter-spacing:.075em;font-size:clamp(18px,1.75vw,27px);
+ margin:10px 0 0;
+}
+.panorama-copy .panorama-kicker{color:#eacb96}
+.panorama-copy .panorama-motto{color:#fff5e4;font-weight:650}
+.panorama-copy .panorama-motto span{color:#ead1ab}
+.panorama-copy .panorama-desc{color:#faf0e1}
+@media(min-width:851px) and (max-height:810px){
+ .panorama-copy .hero-title-main{font-size:clamp(52px,5.05vw,80px)}
+ .panorama-copy .hero-title-year{font-size:clamp(55px,5.3vw,84px)}
+}
+@media(max-width:1100px){
+ .panorama-copy .hero-title-main{font-size:clamp(54px,6.05vw,70px)}
+ .panorama-copy .hero-title-year{font-size:clamp(57px,6.35vw,73px)}
+}
+@media(max-width:850px){
+ .panorama-copy .hero-title-prefix{font-size:21px}
+ .panorama-copy .hero-title-main{font-size:clamp(48px,6vw,62px)}
+ .panorama-copy .hero-title-year{font-size:clamp(51px,6.4vw,65px)}
+}
+@media(max-width:620px){
+ .panorama-copy .hero-title-prefix{font-size:clamp(20px,5.5vw,25px)}
+ .panorama-copy .hero-title-main{font-size:clamp(52px,12.6vw,74px)}
+ .panorama-copy .hero-title-year{font-size:clamp(58px,13.4vw,79px)}
+ .panorama-copy .panorama-revision{font-size:20px}
+}
+@media(max-width:350px){
+ .panorama-copy .hero-title-main{font-size:48px}
+ .panorama-copy .hero-title-year{font-size:54px}
+}
