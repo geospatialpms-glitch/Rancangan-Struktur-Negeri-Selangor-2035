@@ -158,9 +158,13 @@ function initHomeCarousel(){
  const section=$('#kandungan'),sticky=section&&section.querySelector('.chapter-scroll-sticky');
  const stage=$('#chapter-carousel'),rail=$('#chapter-rail'),backdrops=$('#chapter-backdrops');
  if(!section||!sticky||!stage||!rail||!backdrops)return;
- const num=n=>String(n).padStart(2,'0'),naturalShots=new Set([2,4,5,6,7]),imagePath=n=>'assets/theme/chapters/'+(naturalShots.has(n)?'natural/':'')+'bab-'+num(n)+'.webp';
- const imageSize=n=>naturalShots.has(n)?' width="1280" height="720"':' width="1600" height="900"';
- const count=chapters.length,clampIndex=index=>Math.max(0,Math.min(count-1,index));
+ const num=n=>String(n).padStart(2,'0'),naturalShots=new Set([2,4,5,6,7]),imagePath=n=>n===0?'assets/theme/rsn-hero-poster-hd.webp':'assets/theme/chapters/'+(naturalShots.has(n)?'natural/':'')+'bab-'+num(n)+'.webp';
+ const imageSize=n=>n===0?' width="1920" height="1080"':naturalShots.has(n)?' width="1280" height="720"':' width="1600" height="900"';
+ const slides=[{n:0,short:'Video RSN 2035'},...chapters];
+ const count=slides.length,clampIndex=index=>Math.max(0,Math.min(count-1,index));
+ const videoPlay=$('#chapter-video-play'),videoNext=$('#chapter-video-next'),videoGuide=$('#chapter-video-guide');
+ const focusSection=stage.querySelector('.chapter-focus:not(.chapter-video-guide)'),visualExpand=$('#chapter-visual-expand'),credit=stage.querySelector('.chapter-visual-credit');
+ const playIcon='<span class="chapter-thumb-play" aria-hidden="true">▶</span>';
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
  const details=stage.querySelector('.chapter-active-details'),progress=$('#chapter-step-progress');
  const prev=$('#carousel-prev'),next=$('#carousel-next'),hint=$('#chapter-scroll-hint'),selectorHint=$('#chapter-selector-hint');
@@ -221,9 +225,9 @@ function initHomeCarousel(){
   if(hint)hint.textContent='Telusuri tujuh bab utama RSN Selangor 2035 — skrol atau pilih kad di bawah untuk meneroka.';
   if(selectorHint)selectorHint.textContent='Skrol ↑ / ↓ atau pilih kad';
  }
- backdrops.innerHTML=chapters.map((c,i)=>'<img class="chapter-backdrop'+(i===0?' is-current':'')+'" src="'+imagePath(c.n)+'" alt=""'+imageSize(c.n)+' decoding="async" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'>').join('');
- rail.innerHTML=chapters.map((c,i)=>'<button type="button" class="chapter-slider-card'+(i===0?' is-active':'')+'" data-carousel-index="'+i+'" aria-pressed="'+(i===0)+'" aria-label="Bab '+num(c.n)+': '+esc(c.short)+'"><span class="chapter-card-photo"><img src="'+imagePath(c.n)+'"'+imageSize(c.n)+' alt="" loading="lazy" decoding="async"><span class="chapter-card-number">BAB '+num(c.n)+'</span></span><span class="chapter-card-title">'+esc(c.short)+'</span></button>').join('');
- if(progress)progress.innerHTML=chapters.map((c,i)=>'<button type="button" data-progress-index="'+i+'" title="Bab '+num(c.n)+': '+esc(c.short)+'" aria-label="Lompat ke Bab '+num(c.n)+': '+esc(c.short)+'"></button>').join('');
+ backdrops.innerHTML=slides.map((c,i)=>'<img class="chapter-backdrop'+(i===0?' is-current':'')+'" src="'+imagePath(c.n)+'" alt=""'+imageSize(c.n)+' decoding="async" '+(i===0?'fetchpriority="high"':'loading="lazy"')+'>').join('');
+ rail.innerHTML=slides.map((c,i)=>'<button type="button" class="chapter-slider-card'+(i===0?' chapter-video-card is-active':'')+'" data-carousel-index="'+i+'" aria-pressed="'+(i===0)+'" aria-label="'+(i===0?'Video RSN Selangor 2035':'Bab '+num(c.n)+': '+esc(c.short))+'"><span class="chapter-card-photo"><img src="'+imagePath(c.n)+'"'+imageSize(c.n)+' alt="" loading="lazy" decoding="async"><span class="chapter-card-number">'+(i===0?'VIDEO':'BAB '+num(c.n))+'</span>'+(i===0?playIcon:'')+'</span><span class="chapter-card-title">'+esc(c.short)+'</span></button>').join('');
+ if(progress)progress.innerHTML=slides.map((c,i)=>'<button type="button" data-progress-index="'+i+'" title="'+(i===0?'Video RSN Selangor 2035':'Bab '+num(c.n)+': '+esc(c.short))+'" aria-label="'+(i===0?'Video RSN Selangor 2035':'Lompat ke Bab '+num(c.n)+': '+esc(c.short))+'"></button>').join('');
  const cards=Array.from(rail.querySelectorAll('.chapter-slider-card'));
  const images=Array.from(backdrops.querySelectorAll('.chapter-backdrop'));
  if('IntersectionObserver' in window){
@@ -238,7 +242,7 @@ function initHomeCarousel(){
  let selectedFocus=0;
  function displayFocus(index,opts={}){
   if(active<0||!focusTabs||!focusResult)return;
-  const c=chapters[active],info=chapterInsights[c.n];
+  const c=slides[active],info=chapterInsights[c.n];
   if(!info)return;
   selectedFocus=Math.max(0,Math.min(info.focus.length-1,index));
   focusMemory[active]=selectedFocus;
@@ -272,7 +276,7 @@ function initHomeCarousel(){
  });
  summaryOpen?.addEventListener('click',()=>{
   pauseFor(1000,true);
-  const c=chapters[active],info=chapterInsights[c.n];if(!c||!info)return;
+  const c=slides[active],info=chapterInsights[c.n];if(!c||!info)return;
   const rows=c.topics.map(t=>{
    const p=pagesByChapter[c.n].find(p=>topicMatch(t[0],p[2]));
    return '<article class="chapter-topic-row" data-topic-row><div class="chapter-topic-row-head"><span class="chapter-topic-code">'+esc(t[0])+'</span><h3>'+esc(t[1])+'</h3></div><p>'+esc(t[2])+'</p><div class="chapter-topic-row-meta"><span>PDF WARTA · hlm. '+esc(t[3])+'</span><a href="'+pageHref(c.n,p?.[0])+'">Terokai dalam StoryMap ↗</a></div></article>';
@@ -304,19 +308,36 @@ function initHomeCarousel(){
   }
   const old=active;active=index;
   resetAutoTimer();
-  const c=chapters[active],n=num(c.n),pages=pagesByChapter[c.n].length;
+  const c=slides[active],n=num(c.n),isVideo=c.n===0;
   cards.forEach((card,i)=>{const selected=i===active;card.classList.toggle('is-active',selected);card.setAttribute('aria-pressed',String(selected));});
   images.forEach((img,i)=>{img.classList.toggle('is-current',i===active);if(Math.abs(i-active)<=1)img.loading='eager';});
   steps.forEach((s,i)=>{s.classList.toggle('is-passed',i<active);s.classList.toggle('is-current',i===active);if(i===active)s.setAttribute('aria-current','step');else s.removeAttribute('aria-current');});
-  $('#carousel-kicker').textContent='BAB '+n+' · '+pages+' HALAMAN';
-  $('#carousel-title').textContent=c.short;
-  $('#carousel-summary').textContent=c.intro;
-  refreshInsights(c);
-  const link=$('#carousel-explore');link.href=pageHref(c.n);link.innerHTML='Teroka Bab '+n+' <span aria-hidden="true">↗</span>';
-  const position=$('#carousel-position');position.innerHTML='<strong>'+n+'</strong><span>/</span>'+num(count);
-  position.setAttribute('aria-label','Bab '+c.n+' daripada '+count);
+  const link=$('#carousel-explore'),position=$('#carousel-position');
   stage.dataset.active=String(c.n);
-  $('#chapter-visual-expand')?.setAttribute('aria-label','Lihat visual Bab '+n+': '+c.short+' dalam paparan penuh');
+  stage.classList.toggle('is-video-slide',isVideo);
+  summaryOpen.hidden=isVideo;videoNext.hidden=!isVideo;videoPlay.hidden=!isVideo;visualExpand.hidden=isVideo;
+  focusSection.hidden=isVideo;videoGuide.hidden=!isVideo;
+  if(isVideo){
+   $('#carousel-kicker').textContent='VIDEO PENGENALAN';
+   $('#carousel-title').textContent='Video RSN Selangor 2035';
+   $('#carousel-summary').textContent='Saksikan video Rancangan Struktur Negeri Selangor 2035 (Pengubahan) sebagai pengenalan sebelum meneroka tujuh bab utama.';
+   $('#carousel-meaning').textContent='Kenali hala tuju pembangunan negeri dan konteks perancangan secara visual.';
+   link.href=videoUrl+'/view';link.innerHTML='Tonton video <span aria-hidden="true">▶</span>';
+   position.innerHTML='<strong class="chapter-position-video">VIDEO</strong>';
+   position.setAttribute('aria-label','Video pengenalan sebelum Bab 01');
+   credit.textContent='Video RS Negeri Selangor 2035 (Pengubahan)';
+  }else{
+   const pages=pagesByChapter[c.n].length;
+   $('#carousel-kicker').textContent='BAB '+n+' · '+pages+' HALAMAN';
+   $('#carousel-title').textContent=c.short;
+   $('#carousel-summary').textContent=c.intro;
+   refreshInsights(c);
+   link.href=pageHref(c.n);link.innerHTML='Teroka Bab '+n+' <span aria-hidden="true">↗</span>';
+   position.innerHTML='<strong>'+n+'</strong><span>/</span>'+num(chapters.length);
+   position.setAttribute('aria-label','Bab '+c.n+' daripada '+chapters.length);
+   credit.textContent='Visual daripada video RS Negeri Selangor 2035 (Pengubahan)';
+   visualExpand.setAttribute('aria-label','Lihat visual Bab '+n+': '+c.short+' dalam paparan penuh');
+  }
   prev.disabled=false;next.disabled=false;
   if(old>=0&&!motion.matches&&details&&typeof details.animate==='function'){
    if(textAnim)textAnim.cancel();
@@ -328,6 +349,13 @@ function initHomeCarousel(){
  function choose(index,opts={}){
   pauseFor(850,true);selectChapter(clampIndex(index),opts);
  }
+ function openIntroVideo(){
+  pauseFor(1000,true);
+  showDialog('Video RS Negeri Selangor 2035','<iframe class="video-frame chapter-intro-video-frame" title="Video RS Negeri Selangor 2035" src="'+videoUrl+'/preview" allow="autoplay; fullscreen" allowfullscreen></iframe><p class="source-note">Jika video tidak dimainkan, <a href="'+videoUrl+'/view" target="_blank" rel="noopener">buka melalui Google Drive ↗</a>.</p>');
+ }
+ videoPlay.addEventListener('click',openIntroVideo);
+ videoNext.addEventListener('click',()=>choose(1));
+ $('#carousel-explore').addEventListener('click',e=>{if(active===0){e.preventDefault();openIntroVideo();}});
  function fitGalleryInView(){
   const r=stage.getBoundingClientRect(),header=$('.topbar'),ceiling=header?Math.max(0,header.getBoundingClientRect().bottom):0;
   const available=innerHeight-ceiling,shown=Math.max(0,Math.min(innerHeight,r.bottom)-Math.max(ceiling,r.top));
@@ -343,7 +371,7 @@ function initHomeCarousel(){
  });
  $('#chapter-visual-expand')?.addEventListener('click',()=>{
   pauseFor(1000,true);
-  const c=chapters[active];if(!c)return;
+  const c=slides[active];if(!c||c.n===0)return;
   showDialog('Bab '+num(c.n)+' · '+c.short,'<figure class="chapter-photo-view"><img class="chapter-photo-full" src="'+imagePath(c.n)+'"'+imageSize(c.n)+' alt="Visual Bab '+num(c.n)+': '+esc(c.short)+'" loading="eager"><figcaption>Petikan visual daripada video RS Negeri Selangor 2035 (Pengubahan).</figcaption></figure>');
  });
  prev.addEventListener('click',()=>choose((active+count-1)%count));

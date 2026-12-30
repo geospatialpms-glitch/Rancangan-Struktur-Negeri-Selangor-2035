@@ -603,6 +603,27 @@ Menara PPNS, Tingkat 2–4 & 9|PPNS Tower, Levels 2–4 & 9
 Navigasi utama|Main navigation
 Kembali ke halaman utama|Return to home
 Video rujukan|Reference video
+Video dan tujuh bab RSN Selangor|Video and seven chapters of the Selangor Structure Plan
+Pilih video atau bab|Choose a video or chapter
+Pilih video atau Bab 01 hingga 07|Choose the video or Chapters 01 to 07
+VIDEO|VIDEO
+VIDEO PENGENALAN|INTRODUCTION VIDEO
+Video RSN 2035|2035 Structure Plan video
+Video RSN Selangor 2035|Selangor Structure Plan 2035 video
+Tonton video RSN Selangor 2035|Watch the Selangor Structure Plan 2035 video
+Video pengenalan sebelum Bab 01|Introduction video before Chapter 01
+Terus ke Bab 01|Continue to Chapter 01
+Panduan penerokaan RSN|Structure Plan exploration guide
+Selepas menonton video|After watching the video
+Terokai perincian perancangan negeri, daripada asas penyediaan hingga pelaksanaan dan pemantauan, melalui tujuh bab di bawah.|Explore the details of state planning, from its foundations to implementation and monitoring, through the seven chapters below.
+Saksikan video Rancangan Struktur Negeri Selangor 2035 (Pengubahan) sebagai pengenalan sebelum meneroka tujuh bab utama.|Watch the Selangor State Structure Plan 2035 (Amendment) video as an introduction to its seven main chapters.
+Kenali hala tuju pembangunan negeri dan konteks perancangan secara visual.|Discover the state's development direction and planning context visually.
+Video RS Negeri Selangor 2035 (Pengubahan)|Selangor State Structure Plan 2035 (Amendment) video
+Bab utama|Main chapters
+Halaman StoryMap|StoryMap pages
+Tonton video|Watch video
+Jika video tidak dimainkan,|If the video does not play,
+buka melalui Google Drive ↗|open in Google Drive ↗
 `.trim();
 const dict=new Map(pairs.split('\n').filter(Boolean).map(row=>row.split('|')));
 function tr(value){
