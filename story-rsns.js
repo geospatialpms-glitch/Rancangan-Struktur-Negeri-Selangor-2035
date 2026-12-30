@@ -731,17 +731,48 @@ function moveSearchCursor(delta){
  items.forEach((el,i)=>el.classList.toggle('is-keyboard',i===searchCursor));items[searchCursor].scrollIntoView({block:'nearest',behavior:'instant'});
 }
 function initHeroDistricts(){
- const groups=document.querySelectorAll('.hero-district');
- const name=$('#hero-map-name'),hint=$('#hero-map-hint');
- if(!groups.length||!name||!hint)return;
- const en=()=>!!window.RSNSLang?.en;
- const reset=()=>{name.textContent=en()?'9 Districts':'9 Daerah';hint.textContent=en()?'Choose a district to explore the map':'Pilih daerah untuk meneroka peta'};
+ const art=document.querySelector('.hero-pbt-geography .hero-map-art');
+ const groups=Array.from(art?.querySelectorAll('.hero-pbt')||[]);
+ const tip=document.querySelector('#hero-pbt-tooltip');
+ if(!groups.length||!tip)return;
+ let selected=null,hovered=null,focused=null;
+ function render(){
+  const active=hovered||focused||selected;
+  groups.forEach(g=>{
+   g.classList.toggle('is-selected',g===selected);
+   g.classList.toggle('is-highlighted',g===active);
+   g.setAttribute('aria-pressed',String(g===selected));
+  });
+  if(!active){tip.hidden=true;tip.textContent='';return;}
+  tip.textContent=active.dataset.pbtName;
+  tip.hidden=false;
+  const pin=active.querySelector('.district-pin').getBoundingClientRect();
+  const rect=art.getBoundingClientRect();
+  const margin=tip.offsetWidth/2+6;
+  const x=Math.max(margin,Math.min(rect.width-margin,pin.left+pin.width/2-rect.left));
+  const y=pin.top+pin.height/2-rect.top;
+  const below=y<tip.offsetHeight+16;
+  tip.style.left=x+'px';tip.style.top=(y+(below?11:-11))+'px';
+  tip.classList.toggle('is-below',below);
+ }
+ function choose(g){
+  selected=g;render();
+ }
  groups.forEach(g=>{
-  const show=()=>{name.textContent=g.dataset.districtLabel;hint.textContent=en()?'Click to view this district':'Klik untuk lihat daerah ini'};
-  g.addEventListener('pointerenter',show);g.addEventListener('pointerleave',()=>{if(document.activeElement!==g)reset()});
-  g.addEventListener('focus',show);g.addEventListener('blur',reset);
-  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();viewDistrictMap(g.dataset.district)}});
+  g.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){hovered=g;render();}});
+  g.addEventListener('pointerleave',()=>{if(hovered===g){hovered=null;render();}});
+  g.addEventListener('focus',()=>{focused=g;render();});
+  g.addEventListener('blur',()=>{if(focused===g){focused=null;render();}});
+  g.addEventListener('click',e=>{e.stopPropagation();choose(g);});
+  g.addEventListener('keydown',e=>{
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(g);}
+   if(e.key==='Escape'){e.preventDefault();selected=null;hovered=null;focused=null;g.blur();render();}
+  });
  });
+ art.addEventListener('click',e=>{if(!e.target.closest('.hero-pbt')){selected=null;hovered=null;focused=null;render();}});
+ window.addEventListener('resize',render,{passive:true});
+ if('ResizeObserver' in window)new ResizeObserver(render).observe(art);
+ render();
 }
 
 window.RSNSLang?.apply(chapters,pagesByChapter,chapterInsights,pillars,maps,projects,RSNS_POLICY_DATA);
