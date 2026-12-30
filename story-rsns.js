@@ -166,7 +166,7 @@ function initHomeCarousel(){
  const prev=$('#carousel-prev'),next=$('#carousel-next'),hint=$('#chapter-scroll-hint'),selectorHint=$('#chapter-selector-hint');
  let active=-1,textAnim=null;
  const autoTrack=$('#chapter-auto-progress'),autoFill=$('#chapter-auto-fill'),playbackState=$('#chapter-playback-state');
- const autoDuration=14000;
+ const autoDuration=9000;
  let autoElapsed=0,autoLastTime=null,autoLastPercent=-1,idleUntil=0,wheelLockUntil=0,wheelDelta=0,lastWheel=0;
  let runningState='',lastPointerX=null,lastPointerY=null;
  function drawAutoProgress(fraction){
