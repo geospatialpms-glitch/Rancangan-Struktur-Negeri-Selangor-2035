@@ -6,9 +6,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="theme-rsns.css?v=rsn-insight-18">
+<link rel="stylesheet" href="theme-rsns.css?v=rsn-autoplay-19">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="data-rsns.js"></script><script defer src="story-rsns.js?v=rsn-insight-18"></script>
+<script defer src="data-rsns.js"></script><script defer src="story-rsns.js?v=rsn-autoplay-19"></script>
 </head>
 <body class="home-route">
 <a href="#main-content" class="skip-link">Langkau ke kandungan</a>
@@ -119,12 +119,19 @@
    <div class="chapter-carousel-selector">
     <div class="chapter-selector-head">
      <span>Pilih bab</span>
+     <div class="chapter-selector-tools">
+      <div class="chapter-playback" role="group" aria-label="Mod paparan bab">
+       <button type="button" id="chapter-mode-manual" aria-pressed="true" title="Kawal sendiri dengan skrol atau kad"><span class="chapter-mode-icon" aria-hidden="true">↕</span> Manual</button>
+       <button type="button" id="chapter-mode-auto" aria-pressed="false" title="Tukar bab secara automatik setiap 14 saat"><span class="chapter-mode-icon chapter-play-icon" aria-hidden="true"></span> Autoplay</button>
+      </div>
      <div class="carousel-controls" aria-label="Navigasi karusel">
       <button type="button" id="carousel-prev" class="carousel-arrow" aria-label="Bab sebelumnya"><span aria-hidden="true">‹</span></button>
       <span class="carousel-position" id="carousel-position" aria-label="Bab 1 daripada 7"><strong>01</strong><span>/</span>07</span>
       <button type="button" id="carousel-next" class="carousel-arrow" aria-label="Bab seterusnya"><span aria-hidden="true">›</span></button>
      </div>
+     </div>
     </div>
+    <div class="chapter-auto-progress" id="chapter-auto-progress" role="progressbar" aria-label="Kemajuan autoplay bab" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-hidden="true"><span id="chapter-auto-fill"></span></div>
     <div class="chapter-rail" id="chapter-rail" role="group" aria-label="Pilih bab 01 hingga 07"></div>
    </div>
   </div>
