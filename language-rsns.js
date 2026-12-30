@@ -627,6 +627,7 @@ buka melalui Google Drive ↗|open in Google Drive ↗
 Tonton video penuh|Watch full video
 Pratonton tanpa bunyi · Video RSN 2035|Muted preview · 2035 Structure Plan video
 Buka di Google Drive|Open in Google Drive
+Keluar paparan penuh|Exit full view
 `.trim();
 const dict=new Map(pairs.split('\n').filter(Boolean).map(row=>row.split('|')));
 function tr(value){

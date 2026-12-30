@@ -397,8 +397,20 @@ function initHomeCarousel(){
    '<div class="chapter-cinema-footer"><div class="chapter-cinema-meta"><span class="chapter-cinema-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>6:22</strong></span><span class="chapter-cinema-source">PLANMalaysia Selangor</span></div>'+
    '<div class="chapter-cinema-actions"><button class="chapter-cinema-button" id="chapter-cinema-fullscreen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/></svg><span>Paparan penuh</span></button><a class="chapter-cinema-link" href="'+videoUrl+'/view" target="_blank" rel="noopener">Buka di Google Drive <span aria-hidden="true">↗</span></a></div></div>',{cinema:true});
   const screen=$('#chapter-cinema-screen'),full=$('#chapter-cinema-fullscreen');
-  if(!document.fullscreenEnabled||typeof screen.requestFullscreen!=='function')full.hidden=true;
-  else full.addEventListener('click',()=>{if(document.fullscreenElement){document.exitFullscreen?.();}else screen.requestFullscreen().catch(()=>{});});
+  function setTheatre(on){
+   dialog.classList.toggle('is-cinema-theatre',on);
+   full.setAttribute('aria-pressed',String(on));
+   full.querySelector('span').textContent=on?'Keluar paparan penuh':'Paparan penuh';
+  }
+  full.setAttribute('aria-pressed','false');
+  full.addEventListener('click',async()=>{
+   if(dialog.classList.contains('is-cinema-theatre')){setTheatre(false);return;}
+   if(document.fullscreenElement){try{await document.exitFullscreen();}catch{}return;}
+   if(document.fullscreenEnabled&&typeof screen.requestFullscreen==='function'){
+    try{await screen.requestFullscreen();if(document.fullscreenElement===screen)return;}catch{}
+   }
+   if(dialog.open)setTheatre(true);
+  });
  }
  videoPlay.addEventListener('click',openIntroVideo);
  videoNext.addEventListener('click',()=>choose(1));
@@ -455,11 +467,11 @@ const dialog=$('#detail-dialog'), dialogTitle=$('#dialog-title'), dialogBody=$('
 let version=0, originFocus=null, districtMap=null;
 function clearDistrictMap(){if(districtMap){districtMap.remove();districtMap=null;}}
 function showDialog(title,html,options={}){
- clearDistrictMap();version++;dialog.classList.toggle('chapter-cinema-dialog',Boolean(options.cinema));dialogTitle.textContent=title;dialogBody.innerHTML=html;
+ clearDistrictMap();version++;dialog.classList.remove('is-cinema-theatre');dialog.classList.toggle('chapter-cinema-dialog',Boolean(options.cinema));dialogTitle.textContent=title;dialogBody.innerHTML=html;
  if(!dialog.open){originFocus=document.activeElement;dialog.showModal();}
  document.body.style.overflow='hidden';dialog.scrollTop=0;$('#close-dialog').focus();
 }
-dialog.addEventListener('close',()=>{clearDistrictMap();version++;dialogBody.innerHTML='';dialog.classList.remove('chapter-cinema-dialog');document.body.style.overflow='';if(originFocus?.isConnected)originFocus.focus({preventScroll:true});});
+dialog.addEventListener('close',()=>{clearDistrictMap();version++;dialogBody.innerHTML='';dialog.classList.remove('chapter-cinema-dialog','is-cinema-theatre');document.body.style.overflow='';if(originFocus?.isConnected)originFocus.focus({preventScroll:true});});
 $('#close-dialog').addEventListener('click',()=>dialog.close());
 function pdfLink(label='Buka PDF WARTA asal ↗'){return '<a href="'+pdfUrl+'" class="btn outline" target="_blank" rel="noopener">'+esc(label)+'</a>'}
 function viewMap(id){
