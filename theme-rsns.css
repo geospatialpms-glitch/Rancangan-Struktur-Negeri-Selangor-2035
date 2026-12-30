@@ -1899,3 +1899,28 @@ html{scroll-padding-top:calc(var(--header-height) + 18px)}
  .chapter-harmony .carousel-controls{gap:5px}
  .chapter-harmony .chapter-rail{grid-auto-columns:minmax(132px,43%)}
 }
+
+/* Desktop: fit the full explorer comfortably in one viewport without shrinking labels. */
+@media(min-width:1101px){
+ .home-route .chapter-carousel.chapter-showcase.chapter-harmony{padding:16px;gap:0;row-gap:0}
+ .chapter-harmony .chapter-feature{grid-template-columns:minmax(0,.97fr) minmax(0,1.13fr);gap:25px}
+ .chapter-harmony .chapter-carousel-copy{padding:4px 0 4px 12px}
+ .chapter-harmony .chapter-carousel-copy h3{font-size:clamp(2.15rem,2.7vw,2.95rem);margin:6px 0 8px}
+ .chapter-harmony .chapter-carousel-summary{font-size:14px;line-height:1.5;margin-bottom:8px}
+ .chapter-meaning{padding:6px 10px;margin-bottom:8px}
+ .chapter-meaning p{font-size:12.75px;line-height:1.4}
+ .chapter-harmony .carousel-explore.btn,.chapter-summary-open{min-height:37px;padding-block:8px}
+ .chapter-harmony .chapter-visual{min-height:clamp(250px,28svh,300px)}
+ .chapter-focus{margin-top:12px;padding:10px 13px}
+ .chapter-focus-head{gap:12px;margin-bottom:7px}
+ .chapter-focus-tab{min-height:35px;padding:6px 10px}
+ .chapter-focus-result{padding-top:8px;gap:14px;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr)}
+ .chapter-focus-copy>p{font-size:13px;line-height:1.47;margin-bottom:5px}
+ .chapter-focus-copy h5{font-size:15.5px;line-height:1.3;margin-bottom:4px}
+ .chapter-focus-metric{min-height:78px;padding:8px 11px}
+ .chapter-harmony .chapter-carousel-selector{margin-top:11px;padding-top:8px}
+ .chapter-harmony .chapter-selector-head{margin-bottom:6px}
+ .chapter-auto-progress{margin-bottom:8px}
+ .chapter-harmony .chapter-slider-card,.chapter-harmony .chapter-slider-card.is-active{height:clamp(100px,11.3svh,114px)}
+ .chapter-harmony .chapter-card-title{flex-basis:39px;min-height:39px;padding:5px 8px}
+}
