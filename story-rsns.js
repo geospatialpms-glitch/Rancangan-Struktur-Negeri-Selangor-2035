@@ -398,7 +398,7 @@ function decodeDistrictRing(str){
  while(at<str.length){lat+=delta();lon+=delta();out.push([lat/1e5,lon/1e5]);}
  return out;
 }
-async function viewDistrictMap(){
+async function viewDistrictMap(initialDistrict=""){
  showDialog('Peta Interaktif Negeri Selangor','<div class="district-map-intro"><p>Terokai sembilan daerah Selangor. Pilih daerah pada peta atau senarai untuk melihat sempadannya.</p><div class="district-map-controls"><label for="district-select">Daerah</label><select id="district-select"><option value="">Semua daerah</option></select><button id="district-reset" class="btn outline" type="button">Lihat semua daerah</button></div></div><div class="district-map-host" id="district-map" role="region" aria-label="Peta interaktif sembilan daerah Selangor"><p class="district-loading">Memuatkan peta…</p></div><p class="source-note">Sempadan daerah daripada shapefile pengguna yang digunakan dalam StoryMap Rancangan Pemajuan Selangor; dipermudah pada 0.003° untuk paparan web, bukan rujukan ukur atau pewartaan rasmi.</p><div class="district-map-links"><button type="button" class="btn outline" data-action="map" data-id="kawasan-kajian">Lihat pelan kawasan kajian WARTA ↗</button><a class="btn primary" href="#bab-6/6.4">Pelan strategik &amp; wilayah ekonomi →</a></div>');
  const req=version;
  try{
@@ -428,7 +428,7 @@ async function viewDistrictMap(){
   select.addEventListener('change',()=>chooseDistrict(select.value));
   $('#district-reset').addEventListener('click',()=>chooseDistrict(''));
   districtMap.fitBounds(bounds,{padding:[24,24]});
-  requestAnimationFrame(()=>{if(districtMap&&req===version){districtMap.invalidateSize();districtMap.fitBounds(bounds,{padding:[24,24]});}});
+  requestAnimationFrame(()=>{if(districtMap&&req===version){districtMap.invalidateSize();if(initialDistrict&&groups[initialDistrict])chooseDistrict(initialDistrict,true);else districtMap.fitBounds(bounds,{padding:[24,24]});}});
  }catch(err){if(req===version&&$('#district-map')){$('#district-map').innerHTML='<div class="district-loading">Peta interaktif tidak dapat dimuatkan. Sila rujuk pelan kawasan kajian WARTA di bawah.</div>';}}
 }
 function viewMedia(){
@@ -510,7 +510,7 @@ function selectRegion(i){
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action;
  if(a==='map')viewMap(b.dataset.id);
- else if(a==='district-map')viewDistrictMap();
+ else if(a==='district-map')viewDistrictMap(b.dataset.district||'');
  else if(a==='media')viewMedia();
  else if(a==='page')readPage(Number(b.dataset.bab),Number(b.dataset.page));
  else if(a==='policy')viewPolicy(b.dataset.code);
@@ -611,9 +611,10 @@ function chooseMenu(n){
 }
 function openChapterMenu(open){
  $('#chapter-menu').hidden=!open;$('#chapter-trigger').setAttribute('aria-expanded',String(open));
- if(open)chooseMenu(current.n||menuN||1);
+ if(open){closeSearch();chooseMenu(current.n||menuN||1);}
 }
-function closeSearch(){$('#global-search-results').hidden=true;$('#global-search').setAttribute('aria-expanded','false')}
+let searchCursor=-1;
+function closeSearch(){const box=$('#global-search-results'),input=$('#global-search');box.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');searchCursor=-1;}
 function closeMobile(){
  $('#chapter-nav').classList.remove('open');$('#menu-toggle').setAttribute('aria-expanded','false');
  $('#story-sidebar').classList.remove('open');$('#sidebar-toggle').setAttribute('aria-expanded','false');
@@ -665,38 +666,100 @@ function renderRoute(){
  if($('#regional-map'))setupMap();
  if(pendingPolicy&&c.n===5&&p[0]==='hab-dasar'){const code=pendingPolicy;pendingPolicy=null;viewPolicy(code);}
 }
+/* One result per actual StoryMap destination, except distinct policy records. */
+const searchNormal=v=>String(v??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/\s+/g,' ').trim();
+const searchLabels=()=>window.RSNSLang?.en?{title:'Search results',chapters:'Chapters & topics',policies:'Policies',chapter:'Chapter',policy:'Policy',result:'results',empty:'No matching results. Try a chapter, topic, keyword or policy code.',close:'Close search',select:'Navigate',open:'Open',key:'Search',more:'matching destinations',related:'related topics'}:{title:'Hasil carian',chapters:'Bab & topik',policies:'Dasar',chapter:'Bab',policy:'Dasar',result:'hasil',empty:'Tiada hasil sepadan. Cuba nama bab, topik, kata kunci atau kod dasar.',close:'Tutup carian',select:'Pilih',open:'Buka',key:'Carian',more:'destinasi sepadan',related:'topik berkaitan'};
+function searchHighlight(value,query){
+ const t=String(value),low=t.toLocaleLowerCase(),q=query.toLocaleLowerCase().trim(),i=low.indexOf(q);
+ if(!q||i<0)return esc(t);
+ return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length));
+}
 function searchStory(){
- const q=$('#global-search').value.trim().toLowerCase();
+ const input=$('#global-search'),box=$('#global-search-results'),raw=input.value.trim(),q=searchNormal(raw);
  if(!q){closeSearch();return}
- const matches=[];
+ openChapterMenu(false);
+ const words=q.split(' ').filter(Boolean),labels=searchLabels(),unique=new Map();
+ function score(title,code,context){
+  const t=searchNormal(title),c=searchNormal(code),all=t+' '+c+' '+searchNormal(context);
+  if(!words.every(w=>all.includes(w)))return -1;
+  if(c===q||t===q)return 100;
+  if(t.startsWith(q))return 80;
+  if(t.includes(q))return 65;
+  if(c.includes(q))return 60;
+  if(words.every(w=>t.includes(w)))return 52;
+  return all.includes(q)?28:15;
+ }
+ function add(key,result,rank){
+  if(rank<0)return;
+  const old=unique.get(key);
+  if(!old||rank>old.rank)unique.set(key,{...result,rank,related:old?(old.related||0)+1:0});
+  else old.related=(old.related||0)+1;
+ }
+ const chapterLabel=n=>labels.chapter+' '+String(n).padStart(2,'0');
  chapters.forEach(c=>{
-  if((c.title+' '+c.short+' bab '+c.n).toLowerCase().includes(q))matches.push({label:'Bab 0'+c.n+' · '+c.short,sub:c.title,href:pageHref(c.n)});
-  pagesByChapter[c.n].forEach(p=>{
-   if((p[0]+' '+p[1]).toLowerCase().includes(q))matches.push({label:p[1],sub:'Bab 0'+c.n+' · '+p[0],href:pageHref(c.n,p[0])});
+  const pages=pagesByChapter[c.n],first=pages[0],href=pageHref(c.n,first[0]);
+  add(href,{kind:'chapter',label:c.short,sub:chapterLabel(c.n)+' · '+first[1],href},score(c.title,chapterLabel(c.n),c.short+' '+c.intro));
+  pages.forEach(p=>{
+   const href=pageHref(c.n,p[0]);add(href,{kind:'chapter',label:p[1],sub:chapterLabel(c.n)+' · '+p[0],href},score(p[1],p[0],c.short));
   });
   c.topics.forEach(t=>{
-   if((t[0]+' '+t[1]+' '+t[2]).toLowerCase().includes(q)){
-    const p=pagesByChapter[c.n].find(p=>topicMatch(t[0],p[2]));
-    if(p)matches.push({label:t[0]+' · '+t[1],sub:'Bab 0'+c.n,href:pageHref(c.n,p[0])});
-   }
+   const p=pages.find(p=>topicMatch(t[0],p[2]));if(!p)return;
+   const href=pageHref(c.n,p[0]);add(href,{kind:'chapter',label:t[0]+' · '+t[1],sub:chapterLabel(c.n)+' · '+p[1],href},score(t[1],t[0],t[2]));
   });
  });
- if(typeof RSNS_POLICY_DATA!=='undefined')RSNS_POLICY_DATA.filter(p=>(p.code+' '+p.title+' '+(p.originalTitle||'')).toLowerCase().includes(q)).forEach(p=>matches.push({label:p.code+' · '+p.title,sub:'Bab 05 · Dasar',href:pageHref(5,'hab-dasar'),code:p.code}));
- $('#global-search-results').innerHTML=matches.slice(0,10).map(m=>'<a href="'+m.href+'" '+(m.code?'data-open-policy="'+esc(m.code)+'"':'')+'><strong>'+esc(m.label)+'</strong><small>'+esc(m.sub)+'</small></a>').join('')||'<p>Tiada hasil sepadan.</p>';
- $('#global-search-results').hidden=false;$('#global-search').setAttribute('aria-expanded','true');
+ if(typeof RSNS_POLICY_DATA!=='undefined')RSNS_POLICY_DATA.forEach(p=>{
+  const rank=score(p.title,p.code,p.originalTitle||'');
+  add('policy:'+p.code,{kind:'policy',label:p.title,sub:chapterLabel(5)+' · '+labels.policy+' '+p.code,href:pageHref(5,'hab-dasar'),code:p.code},rank);
+ });
+ const ranked=Array.from(unique.values()).sort((a,b)=>b.rank-a.rank||a.label.localeCompare(b.label));
+ const matches=ranked.slice(0,10),display=kind=>matches.filter(m=>m.kind===kind);
+ const searchIcon=kind=>kind==='policy'?'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l4 4v14H5V3zM14 3v5h5M8 13h8M8 17h6"/></svg>':'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C8.9 3.5 5.6 3.6 3 4.6v14c2.9-1.1 6.2-.8 9 1 2.8-1.8 6.1-2.1 9-1v-14c-2.6-1-5.9-1.1-9 .9ZM12 5.5v14"/></svg>';
+ function group(kind,title){
+  const rows=display(kind);if(!rows.length)return '';
+  return '<div class="search-group"><div class="search-group-title">'+esc(title)+'</div>'+rows.map(m=>'<a class="search-option" href="'+esc(m.href)+'" data-kind="'+kind+'" '+(m.code?'data-open-policy="'+esc(m.code)+'"':'')+'><span class="search-result-icon" aria-hidden="true">'+searchIcon(kind)+'</span><span><strong>'+searchHighlight(m.label,raw)+'</strong><small>'+esc(m.sub)+'</small></span><span class="search-result-arrow" aria-hidden="true">›</span></a>').join('')+'</div>';
+ }
+ const total=ranked.length,info=total>matches.length?matches.length+' / '+total+' '+labels.result:total+' '+labels.result;
+ box.innerHTML='<div class="search-panel-head"><div><strong>'+labels.title+'</strong><span role="status">'+esc(info)+'</span></div><button class="search-panel-close" type="button" aria-label="'+esc(labels.close)+'" title="'+esc(labels.close)+'">×</button></div>'+
+ (matches.length?group('chapter',labels.chapters)+group('policy',labels.policies):'<div class="search-empty">'+esc(labels.empty)+'</div>')+
+ (matches.length?'<div class="search-panel-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> '+labels.select+'</span><span><kbd>Enter</kbd> '+labels.open+' · <kbd>Esc</kbd> '+(window.RSNSLang?.en?'Close':'Tutup')+'</span></div>':'');
+ box.hidden=false;input.setAttribute('aria-expanded','true');searchCursor=-1;
+ box.querySelector('.search-panel-close').addEventListener('click',()=>{input.value='';closeSearch();input.focus({preventScroll:true});});
 }
+function moveSearchCursor(delta){
+ const items=Array.from($('#global-search-results').querySelectorAll('.search-option'));if(!items.length)return;
+ searchCursor=searchCursor<0?(delta>0?0:items.length-1):(searchCursor+delta+items.length)%items.length;
+ items.forEach((el,i)=>el.classList.toggle('is-keyboard',i===searchCursor));items[searchCursor].scrollIntoView({block:'nearest',behavior:'instant'});
+}
+function initHeroDistricts(){
+ const groups=document.querySelectorAll('.hero-district');
+ const name=$('#hero-map-name'),hint=$('#hero-map-hint');
+ if(!groups.length||!name||!hint)return;
+ const en=()=>!!window.RSNSLang?.en;
+ const reset=()=>{name.textContent=en()?'9 Districts':'9 Daerah';hint.textContent=en()?'Choose a district to explore the map':'Pilih daerah untuk meneroka peta'};
+ groups.forEach(g=>{
+  const show=()=>{name.textContent=g.dataset.districtLabel;hint.textContent=en()?'Click to view this district':'Klik untuk lihat daerah ini'};
+  g.addEventListener('pointerenter',show);g.addEventListener('pointerleave',()=>{if(document.activeElement!==g)reset()});
+  g.addEventListener('focus',show);g.addEventListener('blur',reset);
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();viewDistrictMap(g.dataset.district)}});
+ });
+}
+
 window.RSNSLang?.apply(chapters,pagesByChapter,chapterInsights,pillars,maps,projects,RSNS_POLICY_DATA);
 renderSidebar();renderDropdown();chooseMenu(1);
 $('#chapter-trigger').addEventListener('click',()=>openChapterMenu($('#chapter-menu').hidden));
 document.querySelectorAll('.menu-row').forEach(r=>r.addEventListener('pointerenter',()=>chooseMenu(Number(r.dataset.menuChapter))));
 document.querySelectorAll('.submenu-trigger').forEach(b=>b.addEventListener('click',()=>chooseMenu(Number(b.dataset.menuN))));
 $('#global-search').addEventListener('input',searchStory);$('#global-search').addEventListener('focus',()=>{if($('#global-search').value)searchStory()});
-$('#global-search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#global-search-results a')?.click()}});
+$('#global-search').addEventListener('keydown',e=>{
+ const box=$('#global-search-results');if(e.key==='Escape'&&!box.hidden){e.preventDefault();e.stopPropagation();closeSearch();return}
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(box.hidden&&$('#global-search').value.trim())searchStory();if(!box.hidden){e.preventDefault();moveSearchCursor(e.key==='ArrowDown'?1:-1)}}
+ if(e.key==='Enter'&&!box.hidden){e.preventDefault();const items=box.querySelectorAll('.search-option');(items[Math.max(0,searchCursor)]||null)?.click()}
+});
 $('#menu-toggle').addEventListener('click',()=>{const open=$('#chapter-nav').classList.toggle('open');$('#menu-toggle').setAttribute('aria-expanded',String(open))});
 $('#sidebar-toggle').addEventListener('click',()=>{const open=$('#story-sidebar').classList.toggle('open');$('#sidebar-toggle').setAttribute('aria-expanded',String(open))});
 document.addEventListener('click',e=>{
  if(!e.target.closest('#chapter-dropdown'))openChapterMenu(false);
- if(!e.target.closest('#global-search-box'))closeSearch();
+ if(!e.target.closest('#global-search-box, #global-search-results'))closeSearch();
  const a=e.target.closest('a[href^="#"]');if(!a)return;
  if(a.dataset.hubTeras)requestedTeras=a.dataset.hubTeras;
  const code=a.dataset.openPolicy;
@@ -710,6 +773,7 @@ window.addEventListener('scroll',()=>{const d=document.documentElement;$('#readi
 renderRoute();
 initHomeCarousel();
 window.RSNSLang?.start();
+initHeroDistricts();
 $('#footer-top')?.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
 
 /* Accessible pause/resume for the announcement ticker. */
