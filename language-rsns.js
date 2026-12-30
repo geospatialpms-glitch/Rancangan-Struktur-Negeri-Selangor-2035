@@ -589,6 +589,14 @@ DAERAH NEGERI SELANGOR|DISTRICTS OF SELANGOR
 Pilih daerah untuk meneroka peta|Choose a district to explore the map
 Klik untuk lihat daerah ini|Click to view this district
 Skrol untuk terokai 7 bab|Scroll to explore all 7 chapters
+Maklumat dan navigasi footer|Footer information and navigation
+Jata Negara dan Jata Selangor|Malaysia and Selangor coats of arms
+Dasar & inisiatif pelaksanaan|Policies & implementation initiatives
+Hubungi kami|Contact us
+Menara PPNS, Tingkat 2–4 & 9|PPNS Tower, Levels 2–4 & 9
+Navigasi utama|Main navigation
+Kembali ke halaman utama|Return to home
+Video rujukan|Reference video
 `.trim();
 const dict=new Map(pairs.split('\n').filter(Boolean).map(row=>row.split('|')));
 function tr(value){
