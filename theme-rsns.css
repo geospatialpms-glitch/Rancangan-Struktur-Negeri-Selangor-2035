@@ -3663,3 +3663,157 @@ body.chapter-one-route .footer-source-links a[href*="19VA8PXdJJ-dIYwDzwRsj-fDcd4
 }
 .b2-agenda-detail .b2-detail-nav button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none;transform:none}
 .b2-agendas .b2-agenda-list[data-count="1"] .b2-agenda-card:last-child{grid-column:1/-1;width:min(100%,600px);justify-self:center}
+
+/* 2.1 review cards: compact matched visual headers, content distributed without a dead gap. */
+.b2-lppo .b2-review-grid{align-items:stretch;gap:14px}
+.b2-lppo .b2-review-card{display:grid;grid-template-columns:88px minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:13px;row-gap:12px;padding:16px;align-content:start}
+.b2-lppo .b2-review-visual{grid-area:1/1;min-height:0;padding:0;background:none;align-self:center}
+.b2-lppo .b2-review-visual .b2-review-art{width:88px;aspect-ratio:4/3;border-radius:9px}
+.b2-lppo .b2-review-card>h3{grid-area:1/2;align-self:center;font-size:clamp(20px,1.65vw,25px);line-height:1.22}
+.b2-lppo .b2-review-policies{grid-column:1/-1;grid-row:2;display:grid;grid-template-rows:repeat(3,minmax(58px,1fr));align-content:stretch;gap:8px}
+.b2-lppo .b2-policy-row{padding:10px;min-height:57px}
+.b2-lppo .b2-review-warning{grid-column:1/-1;grid-row:3;margin-top:0;align-self:end;padding:11px}
+.b2-lppo .b2-spatial-card{grid-template-rows:auto auto auto 1fr auto;row-gap:9px}
+.b2-lppo .b2-spatial-card .b2-review-desc,.b2-lppo .b2-spatial-card .b2-spatial-chips,.b2-lppo .b2-spatial-card .b2-spatial-focus,.b2-lppo .b2-spatial-card .b2-spatial-link{grid-column:1/-1}
+.b2-lppo .b2-spatial-card .b2-spatial-focus{min-height:0;align-self:stretch}
+.b2-lppo .b2-spatial-card .b2-spatial-link{margin-top:0}
+@container (max-width:660px){.b2-lppo .b2-review-card{grid-template-columns:74px minmax(0,1fr);gap:9px 11px;padding:12px}.b2-lppo .b2-review-visual .b2-review-art{width:74px}.b2-lppo .b2-review-policies{grid-template-rows:auto}.b2-lppo .b2-policy-row{min-height:0}.b2-lppo .b2-review-card>h3{font-size:20px}}
+/* 2.3 profile dashboard — responsive, compact information and illustrated controls */
+.b2-trends{container-type:inline-size;gap:16px}
+.b2-agenda-art.atlas-trend{background-image:url("assets/theme/bab02-trend-icons.webp")}
+.b2-trend-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
+.b2-trend-kpi{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:left;padding:13px 12px;min-height:108px;border:1px solid #dfd3bb;border-top:2px solid #c89b3c;background:linear-gradient(145deg,#fffdf8,#f6efdf);border-radius:12px;color:#4a1822;box-shadow:0 3px 10px #4a182209;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.b2-trend-kpi:hover{transform:translateY(-2px);box-shadow:0 5px 12px #4a182218;border-color:#c89b3c}
+.b2-trend-kpi-copy{min-width:0;display:flex;flex:1;flex-direction:column;gap:5px;align-items:flex-start}
+.b2-trend-kpi-copy>strong{font:650 clamp(24px,2vw,32px)/1.05 var(--b1-display);color:#4a1822;letter-spacing:-.035em;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+.b2-trend-kpi-copy>strong small{font-size:.65em;letter-spacing:0;white-space:nowrap}
+.b2-trend-kpi-copy>span{font-size:12px;line-height:1.3;font-weight:750;color:#4a1822}
+.b2-trend-kpi-tag{display:block;background:#f0e5cb;color:#77552b;border-radius:5px;padding:4px 6px;font-size:10.5px;line-height:1.25;font-weight:650}
+.b2-trend-kpi .b2-kpi-art{width:58px;height:58px;flex:0 0 58px;border-radius:10px;background-color:#fbf4e5}
+.b2-trend-kpi:hover .b2-kpi-art{transform:scale(1.05)}
+.b2-trend-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;border:1px solid #e2d4b7;background:linear-gradient(110deg,#f1e8d4,#f9f3e5);border-radius:10px}
+.b2-trend-tabs button{display:flex;justify-content:center;align-items:center;gap:8px;min-height:48px;min-width:0;padding:6px 9px;border:1px solid transparent;border-radius:7px;cursor:pointer;background:transparent;color:#4a1822;text-align:center;font-size:13px;font-weight:750;line-height:1.25;transition:background .18s,border-color .18s}
+.b2-trend-tabs button .b2-agenda-art{width:33px;height:33px;background-color:#fbf3e1;border:1px solid #dfccaa;border-radius:7px}
+.b2-trend-tabs button:hover{background:#f3e4c5;border-color:#dcc492}
+.b2-trend-tabs button.active{color:#fff1d3;background:linear-gradient(135deg,#6a3043,#4a1822);border-color:#c89b3c;box-shadow:0 2px 5px #4a18221e}
+.b2-trend-body{display:grid;gap:12px;min-width:0}
+.b2-trend-enter{animation:b2-arrive .33s ease both}
+.b2-trend-pair{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:12px;align-items:stretch;min-width:0}
+.b2-trend-stack{display:grid;grid-template-rows:auto 1fr;gap:12px;min-width:0}
+.b2-trend-panel{display:flex;flex-direction:column;gap:11px;min-width:0;padding:15px;border:1px solid #dfd4bf;border-radius:12px;background:linear-gradient(145deg,#fffdf8,#faf5e9);box-shadow:0 3px 10px #4a182209}
+.b2-trend-panel h3{font:600 clamp(20px,1.55vw,25px)/1.2 var(--b1-display);color:#4a1822;margin:0;letter-spacing:-.01em}
+.b2-trend-muted{margin:0;color:#71634f;font-size:12px;line-height:1.5}
+.b2-pop-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.b2-pop-top>div:first-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.b2-pop-total{font:650 clamp(28px,2.7vw,39px)/1.12 var(--b1-display);color:#4a1822;font-variant-numeric:tabular-nums;white-space:nowrap}
+.b2-trends .b2-year{gap:4px}
+.b2-trends .b2-year button{min-width:50px;min-height:34px;padding:6px 9px}
+.b2-trend-bar-list{display:grid;gap:2px}
+.b2-trend-bar{display:grid;grid-template-columns:minmax(92px,.85fr) minmax(36px,1.25fr) minmax(77px,auto);align-items:center;gap:8px;min-width:0;min-height:33px;padding:5px 6px;background:transparent;border:1px solid transparent;border-bottom-color:#e8decc;border-radius:5px;cursor:pointer;text-align:left;transition:background .18s,border-color .18s}
+.b2-trend-bar-label{display:flex;align-items:center;gap:5px;min-width:0;color:#534337;font-size:12.5px;line-height:1.25;font-weight:550}
+.b2-trend-bar-label>.b2-agenda-art{width:28px;height:28px;border-radius:5px;background-color:#fcf6e9}
+.b2-trend-bar-label>span:last-child{min-width:0;overflow-wrap:anywhere}
+.b2-trend-bar strong{color:#4a1822;font-size:12px;font-weight:750;text-align:right;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.b2-trend-bar .b2-track{height:10px}
+.b2-trend-bar .b2-track i{width:var(--bar);min-width:2px;animation:b2-grow .52s cubic-bezier(.2,.6,.3,1) both}
+.b2-trend-bar:hover,.b2-trend-bar.active{background:#f4e9ce;border-color:#dec890}
+.b2-trend-bar.active .b2-track i{box-shadow:0 0 0 1px #4a1822}
+.b2-trend-scale{font-size:11px;color:#7a6a55;line-height:1.4;margin:0}
+.b2-trend-insight{display:flex;flex-direction:column;gap:4px;border:1px solid #e7d7b6;border-left:3px solid #c89b3c;background:linear-gradient(110deg,#f1e6ca,#faf3e5);padding:9px 11px;border-radius:8px;color:#6c5538;font-size:12px;line-height:1.4;min-height:52px}
+.b2-trend-insight strong{color:#4a1822;font-weight:750;font-size:12.5px;line-height:1.3}
+.b2-trend-insight span{display:block}
+.b2-pop-chart .b2-trend-insight{margin-top:auto}
+.b2-change-row{display:grid;grid-template-columns:48px minmax(0,1fr) 21px minmax(0,1fr);align-items:center;gap:9px}
+.b2-change-art{width:48px;height:48px;border-radius:8px;background-color:#f8eed6}
+.b2-change-row small{display:block;font-size:11px;color:#78644b;margin-bottom:4px}
+.b2-change-row strong{display:block;color:#4a1822;font:650 clamp(19px,1.7vw,26px)/1.13 var(--b1-display);white-space:nowrap;font-variant-numeric:tabular-nums}
+.b2-change-arrow{font-size:21px;text-align:center;color:#b99a52}
+.b2-change-highlight{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;background:linear-gradient(115deg,#edddb7,#f4ebd5);padding:8px 10px;border-radius:7px}
+.b2-change-highlight strong{color:#4a1822;font-size:14px;font-weight:750}
+.b2-change-highlight span{color:#765521;font-size:11px;font-weight:650}
+.b2-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;flex:1}
+.b2-profile-grid button{min-width:0;display:flex;align-items:center;gap:7px;text-align:left;padding:6px 8px;border:1px solid #e7d9bc;background:#faf2e0;color:#4a1822;border-radius:8px;min-height:50px;cursor:pointer;transition:background .18s,border-color .18s}
+.b2-profile-grid button:hover,.b2-profile-grid button.active{background:#f0e2c0;border-color:#c89b3c}
+.b2-profile-grid button .b2-agenda-art{width:35px;height:35px;background-color:#fff7e3;border-radius:7px}
+.b2-profile-grid button>span:last-child{display:flex;flex-direction:column;gap:3px;min-width:0}
+.b2-profile-grid button strong{font:650 20px/1.05 var(--b1-display);color:#4a1822}
+.b2-profile-grid button small{color:#69553e;font-size:11px;line-height:1.23}
+.b2-profile-detail{min-height:50px}
+.b2-ethnic-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.b2-ethnic-grid>div>span{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:12px;color:#554738;margin-bottom:7px}
+.b2-ethnic-grid strong{color:#4a1822;font-size:12px;white-space:nowrap}
+.b2-ethnic-grid .b2-track{height:9px}
+.b2-ethnic-grid .b2-track i{background:var(--ethnic);min-width:2px}
+.b2-demographic-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;background:#f4ecd9;padding:8px;border:1px solid #e6d8bd;border-radius:8px}
+.b2-demographic-facts>span{display:flex;flex-direction:column;gap:3px;padding:3px 7px;border-right:1px solid #dfd0b1;font-size:11px;color:#6d5943;line-height:1.3}
+.b2-demographic-facts>span:last-child{border-right:0}
+.b2-demographic-facts b{color:#4a1822;font-size:14px}
+.b2-trend-poverty{border:1px solid #dfd0b5;background:#fffdf7;border-radius:9px;padding:0 14px}
+.b2-trend-poverty summary{display:flex;align-items:center;gap:9px;color:#4a1822;cursor:pointer;list-style:none;min-height:53px;font-size:13px;font-weight:750}
+.b2-trend-poverty summary::-webkit-details-marker{display:none}
+.b2-trend-poverty summary .b2-agenda-art{width:33px;height:33px;background-color:#f8eed9;border-radius:6px}
+.b2-trend-poverty summary>span:nth-child(2){flex:1}
+.b2-trend-poverty summary>b{font-size:20px;color:#a7803a;transition:transform .2s}
+.b2-trend-poverty[open] summary>b{transform:rotate(180deg)}
+.b2-trend-poverty[open] .b2-table-wrap{animation:b2-arrive .25s ease both}
+.b2-trend-poverty>p{padding:10px 0}
+.b2-sector-panel .b2-trend-bar{grid-template-columns:minmax(118px,1fr) minmax(32px,1fr) minmax(96px,auto);min-height:42px}
+.b2-sector-panel .b2-trend-insight{margin-top:auto}
+.b2-strength-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.b2-strength-grid>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px 9px;border:1px solid #e5d6b8;border-radius:8px;background:#f9f0dd;min-width:0}
+.b2-strength-grid .b2-agenda-art{width:32px;height:32px;border-radius:7px;background-color:#fff8e6}
+.b2-strength-grid strong{font:650 23px/1.13 var(--b1-display);color:#4a1822;white-space:nowrap}
+.b2-strength-grid small{font-size:11px;line-height:1.28;color:#6c5740}
+.b2-household-comparison{display:grid;grid-template-columns:53px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.b2-household-comparison .b2-agenda-art{width:53px;height:53px;background:#f9efd9 url("assets/theme/bab02-trend-icons.webp") no-repeat var(--agenda-x) var(--agenda-y)/400% 400%;border-radius:8px}
+.b2-household-comparison small{display:block;font-size:11px;color:#74604a;margin-bottom:4px}
+.b2-household-comparison strong{font:650 clamp(19px,1.7vw,26px)/1.15 var(--b1-display);color:#4a1822;white-space:nowrap;font-variant-numeric:tabular-nums}
+.b2-trend-income-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.b2-trend-income-grid>div{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;padding:12px;border:1px solid #e4d5b9;border-radius:9px;background:linear-gradient(145deg,#faf3e3,#f4e8ce)}
+.b2-trend-income-grid>div>span:first-child{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.b2-trend-income-grid small{font-size:11px;font-weight:750;color:#61421e;background:#e7d1a2;padding:3px 7px;border-radius:14px}
+.b2-trend-income-grid strong{font:650 clamp(22px,1.9vw,29px)/1.12 var(--b1-display);color:#4a1822;white-space:nowrap}
+.b2-trend-income-grid>div>span:first-child>span{font-size:11px;line-height:1.4;color:#6f5b43}
+.b2-trend-income-grid .b2-agenda-art{width:52px;height:52px;border-radius:8px;background-color:#fcf4e3}
+.b2-land-pair{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:start}
+.b2-trend-map{margin:0;display:flex;flex-direction:column;align-items:center;padding:5px;background:#f4efe2;border:1px solid #ded6c2;border-radius:8px;overflow:hidden}
+.b2-trend-map img{width:100%;height:auto;display:block;object-fit:contain;border-radius:5px}
+.b2-trend-map figcaption{width:100%;padding:7px 4px 2px;font-size:11px;color:#77664f;line-height:1.4}
+.b2-trend-map-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;padding:8px;background:#f6eddb;border-radius:7px}
+.b2-trend-map-legend>span{display:flex;gap:6px;align-items:center;font-size:10.5px;color:#594b3c;min-width:0;line-height:1.25}
+.b2-trend-map-legend i{width:10px;height:10px;flex:0 0 10px;border-radius:3px;background:var(--swatch);border:1px solid #87765f33}
+.b2-trend-map-legend strong{white-space:nowrap;color:#4a1822}
+.b2-trend-land-balance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.b2-trend-land-balance>div{display:flex;gap:8px;align-items:center;min-width:0;padding:11px 9px;border:1px solid #d9d9c6;border-radius:8px;background:#ecf0e3}
+.b2-trend-land-balance>div+div{background:#f2e8d0;border-color:#e0cc9c}
+.b2-trend-land-balance .b2-agenda-art{width:41px;height:41px;border-radius:6px;background-color:#fff8e9}
+.b2-trend-land-balance>div>span:last-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.b2-trend-land-balance strong{font:650 clamp(22px,1.8vw,29px)/1 var(--b1-display);color:#4a1822}
+.b2-trend-land-balance b{font-size:12px;line-height:1.25;color:#574333}
+.b2-trend-land-balance small{font-size:11px;color:#695740;white-space:nowrap}
+.b2-trend-land-stack{display:flex;height:10px;overflow:hidden;border-radius:8px;background:#e6dccc}
+.b2-trend-land-stack i:first-child{width:71.73%;background:#708872;transform-origin:left;animation:b2-grow .5s ease both}
+.b2-trend-land-stack i:last-child{width:28.27%;background:#c89b3c;transform-origin:left;animation:b2-grow .5s ease both}
+.b2-trends .b2-land-select{margin:0;gap:5px;flex-wrap:wrap}
+.b2-trends .b2-land-select button{min-height:34px;line-height:1.2;font-size:11.5px;padding:6px 9px}
+.b2-land-bars .b2-trend-bar{grid-template-columns:minmax(122px,.95fr) minmax(30px,.8fr) minmax(129px,auto);min-height:34px;padding:3px 3px;gap:5px}
+.b2-land-bars .b2-trend-bar strong{font-size:11px}
+.b2-land-bars .b2-trend-bar-label{font-size:11.5px}
+.b2-land-bars .b2-trend-bar-label>.b2-agenda-art{width:25px;height:25px}
+.b2-land-bars .b2-track{height:8px}
+.b2-land-bars .natural .b2-track i{background:linear-gradient(90deg,#738a64,#a8b98a)}
+.b2-land-bars .built .b2-track i{background:linear-gradient(90deg,#59202d,#c89b3c)}
+.b2-land-change{display:flex;align-items:center;gap:10px;padding:9px;border:1px solid #e3d4b7;background:#faf3e2;border-radius:8px}
+.b2-land-change .b2-agenda-art{width:39px;height:39px;border-radius:7px;background-color:#fff7e4}
+.b2-land-change strong{color:#4a1822;font-size:13px}
+.b2-land-change p{margin:4px 0 0;color:#705b43;font-size:11.5px;line-height:1.4}
+.b2-trends button:focus-visible,.b2-trend-poverty summary:focus-visible{outline:2px solid #c89b3c;outline-offset:2px}
+@container(min-width:1250px){
+ .b2-trend-kpi{padding:15px;min-height:116px}.b2-trend-kpi .b2-kpi-art{width:72px;height:72px;flex-basis:72px}.b2-trend-kpi-copy>span{font-size:13px}.b2-trend-panel{padding:17px}
+ .b2-profile-grid button{min-height:58px}.b2-profile-grid button .b2-agenda-art{width:39px;height:39px}.b2-trend-bar{min-height:38px}.b2-land-bars .b2-trend-bar{min-height:38px}.b2-trend-bar-label{font-size:13px}.b2-land-bars .b2-trend-bar-label{font-size:12.5px}
+ .b2-trend-map-legend{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container(max-width:970px){.b2-trend-kpi{padding:11px 9px;gap:5px}.b2-trend-kpi .b2-kpi-art{width:49px;height:49px;flex-basis:49px}.b2-trend-kpi-copy>strong{font-size:25px}.b2-trend-pair{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:10px}.b2-trend-panel{padding:12px;gap:9px}.b2-trend-stack{gap:10px}.b2-trend-bar{grid-template-columns:minmax(83px,.85fr) minmax(28px,1fr) minmax(70px,auto);gap:5px}.b2-change-row{grid-template-columns:35px minmax(0,1fr) 17px minmax(0,1fr);gap:5px}.b2-change-art{width:35px;height:35px}.b2-change-row strong{font-size:20px}.b2-profile-grid button{padding:6px;gap:5px}.b2-profile-grid button .b2-agenda-art{width:31px;height:31px}.b2-profile-grid button strong{font-size:18px}.b2-sector-panel .b2-trend-bar{grid-template-columns:minmax(102px,1fr) minmax(25px,.7fr) minmax(91px,auto);gap:4px}.b2-sector-panel .b2-trend-bar strong{font-size:11px}.b2-sector-panel .b2-trend-bar-label{font-size:11.5px}.b2-household-comparison{grid-template-columns:39px 1fr 1fr;gap:6px}.b2-household-comparison .b2-agenda-art{width:39px;height:39px}.b2-household-comparison strong{font-size:20px}.b2-land-pair{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.b2-land-bars .b2-trend-bar{grid-template-columns:minmax(100px,1fr) minmax(20px,.6fr) minmax(119px,auto)}.b2-land-bars .b2-trend-bar strong{font-size:10.5px}.b2-trend-land-balance .b2-agenda-art{width:32px;height:32px}}
+@container(max-width:760px){.b2-trend-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.b2-trend-kpi{min-height:100px;padding:10px}.b2-trend-kpi .b2-kpi-art{width:53px;height:53px;flex-basis:53px}.b2-trend-pair,.b2-land-pair{grid-template-columns:1fr;gap:10px}.b2-trend-panel{padding:13px;gap:10px}.b2-trend-stack{grid-template-rows:auto auto}.b2-trend-tabs button{font-size:11.5px;min-height:58px;padding:5px;gap:4px;flex-direction:column}.b2-trend-tabs button .b2-agenda-art{width:30px;height:30px}.b2-trend-bar{grid-template-columns:minmax(90px,.85fr) minmax(30px,1.3fr) minmax(70px,auto)}.b2-profile-grid button{min-height:52px}.b2-ethnic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.b2-demographic-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.b2-demographic-facts>span:nth-child(2){border-right:none}.b2-trend-income-grid{grid-template-columns:1fr;gap:7px}.b2-trend-income-grid>div{padding:10px 12px}.b2-trend-map img{width:min(100%,480px)}.b2-trend-map-legend{grid-template-columns:repeat(3,minmax(0,1fr))}.b2-land-bars .b2-trend-bar{grid-template-columns:minmax(105px,1fr) minmax(28px,.7fr) minmax(120px,auto)}}
+@container(max-width:390px){.b2-trend-kpi{min-height:100px;padding:9px;gap:4px}.b2-trend-kpi .b2-kpi-art{width:39px;height:39px;flex-basis:39px}.b2-trend-kpi-copy>strong{font-size:21px}.b2-trend-kpi-copy>span{font-size:11px}.b2-trend-kpi-tag{font-size:10px}.b2-trend-tabs button{font-size:10.5px}.b2-trend-panel{padding:10px}.b2-profile-grid button{gap:4px;padding:6px 4px}.b2-profile-grid button .b2-agenda-art{width:28px;height:28px}.b2-strength-grid>div{padding:7px 5px}.b2-strength-grid strong{font-size:19px}.b2-land-bars .b2-trend-bar{grid-template-columns:minmax(90px,1fr) minmax(16px,.55fr) minmax(112px,auto);gap:4px}.b2-land-bars .b2-trend-bar strong{font-size:10px}.b2-land-bars .b2-trend-bar-label>.b2-agenda-art{width:22px;height:22px}.b2-land-bars .b2-trend-bar-label{font-size:10.5px}.b2-trend-land-balance .b2-agenda-art{width:26px;height:26px}.b2-trend-land-balance strong{font-size:21px}.b2-trend-land-balance small{font-size:10px}.b2-trend-map-legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.b2-trend-enter,.b2-trend-bar .b2-track i,.b2-trend-land-stack i,.b2-trend-poverty[open] .b2-table-wrap{animation:none!important}.b2-trend-kpi,.b2-trend-kpi .b2-agenda-art,.b2-trend-tabs button,.b2-profile-grid button,.b2-trend-bar{transition:none!important}}
