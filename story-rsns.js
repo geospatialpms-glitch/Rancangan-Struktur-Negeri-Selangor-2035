@@ -526,6 +526,7 @@ async function readPage(n,page){
  const c=chapters.find(c=>c.n===n);
  if(!c)return;
  const clamped=Math.min(c.range[1],Math.max(c.range[0],page));
+ if(n===1){window.open(b1Pdf+'#page='+clamped,'_blank','noopener,noreferrer');return;}
  showDialog('Bab '+n+' · Halaman '+clamped,'<p>Memuatkan kandungan dokumen…</p>');
  const req=version;
  try{
@@ -611,9 +612,9 @@ document.addEventListener('change',e=>{if(e.target.id==='page-select'||e.target.
 // Chapter/page router. Only the current page is mounted; the source data stays intact.
 const pagesByChapter={
  1:[
-  ['1.1','Pengenalan & kerangka perundangan',['1.1'],[]],
-  ['1.2','Kawasan kajian',['1.2'],[0,1]],
-  ['1.3','Proses penyediaan',['1.3'],[2]]
+  ['1.1','Pengenalan & Perundangan',['1.1'],[]],
+  ['1.2','Kawasan Kajian',['1.2'],[0,1]],
+  ['1.3','Proses Penyediaan',['1.3'],[2]]
  ],
  2:[
   ['2.1','Laporan pemantauan (LPPO)',['2.1'],[1]],
@@ -716,6 +717,69 @@ function updateActive(){
 
  $('#chapter-trigger').classList.toggle('active',!!current.n||current.id==='docs');
 }
+
+/* Chapter 01 editorial dashboard. Facts follow the Gazette, PDF pp.19–27. */
+const b1Pdf='https://www.jpbdselangor.gov.my/images/pdf/RSN%20Selangor%202035%20Pengubahan/V24_Final%20Draf%20RS%20Negeri%20Selangor%202035%20Pengubahan%20-%20WARTA%20COMPRESS.pdf';
+const b1t=(ms,en)=>window.RSNSLang?.en?en:ms;
+const b1Districts=[
+ ['Petaling',4,'49,839.19',3,'MBSA, MBPJ, MBSJ'],
+ ['Gombak',4,'62,639.47',2,'MPS, MPAJ'],
+ ['Klang',2,'62,359.75',2,'MBDK, MBSA'],
+ ['Hulu Langat',7,'83,700.86',2,'MPAJ, MPKj'],
+ ['Sepang',3,'55,147.36',1,'MPSp'],
+ ['Kuala Langat',7,'85,091.82',1,'MPKL'],
+ ['Hulu Selangor',13,'175,169.63',1,'MPHS'],
+ ['Kuala Selangor',9,'118,856.93',1,'MPKS'],
+ ['Sabak Bernam',5,'99,311.08',1,'MDSB']
+];
+const b1PbtLegend=[['MBSA','#ffffa6'],['MBPJ','#ccff8b'],['MBSJ','#a0ffff'],['MBDK','#ffc95e'],['MPKj','#00bfc4'],['MPAJ','#cc9df3'],['MPS','#af664d'],['MPSp','#edd1cd'],['MPKL','#81a6fa'],['MPKS','#ffce99'],['MPHS','#f19a90'],['MDSB','#ffffd1']];
+function b1TabTitle(id){
+ return ({'1.1':b1t('Pengenalan & Perundangan','Introduction & legislation'),'1.2':b1t('Kawasan Kajian','Study area'),'1.3':b1t('Proses Penyediaan','Preparation process')})[id];
+}
+function b1Stat(value,label,n){
+ return '<article class="b1-stat"><span class="b1-stat-icon">'+icon(n)+'</span><div><strong>'+value+'</strong><span>'+esc(label)+'</span></div></article>';
+}
+function b1Intro(){
+ const roles=[
+ [b1t('Memenuhi peruntukan undang-undang','Meet statutory requirements'),b1t('Melaksanakan tanggungjawab perancangan di bawah Seksyen 8, Akta 172.','Fulfil planning duties under Section 8, Act 172.')],
+ [b1t('Menterjemahkan dasar baharu','Translate new policies'),b1t('Menyepadukan dasar terkini ke dalam perancangan fizikal negeri.','Integrate current policies into state physical planning.')],
+ [b1t('Menghubungkan hierarki rancangan','Connect planning levels'),b1t('Melengkapkan sistem RFN, RS dan RT.','Complete the national, state and local plan system.')],
+ [b1t('Membentuk hala tuju pembangunan','Set development direction'),b1t('Menetapkan matlamat dan cadangan sosioekonomi serta alam sekitar.','Define socioeconomic and environmental goals and proposals.')],
+ [b1t('Menyelaras keputusan pembangunan','Coordinate development decisions'),b1t('Menjadi asas bersama bagi kerajaan dan sektor swasta.','Provide a common basis for government and private-sector decisions.')],
+ [b1t('Memandu rancangan tempatan','Guide local plans'),b1t('Menyediakan rangka kerja bagi penyediaan RT.','Provide the framework for preparing local plans.')],
+ [b1t('Mengambil kira arahan perancangan','Reflect planning directions'),b1t('Memasukkan perkara yang ditentukan oleh JPN dan MPFN.','Include matters specified by the State Planning Committee and National Physical Planning Council.')]
+ ];
+ const laws=[
+ ['8(1)',b1t('Penyediaan rancangan','Plan preparation'),b1t('Pengarah Negeri menyediakan laporan tinjauan dan draf RS untuk kelulusan Jawatankuasa.','The State Director prepares the survey report and draft structure plan for committee approval.')],
+ ['11(1)',b1t('Kajian semula setiap 5 tahun','Review every 5 years'),b1t('Kajian meliputi seluruh negeri, seiring rancangan pembangunan lima tahun negeri.','Review covers the entire state in line with its five-year development plan.')],
+ ['11(2)',b1t('Cadangan pengubahan','Proposed amendments'),b1t('Pengubahan boleh dikemukakan bagi keseluruhan atau sebahagian negeri apabila perlu.','Amendments may be proposed for the whole state or part of it when needed.')]
+ ];
+ return '<div class="b1-topic-heading"><h2>1.1 '+esc(b1TabTitle('1.1'))+'</h2><p>'+b1t('Asas perancangan strategik Selangor dan sebab rancangan struktur perlu dikaji semula.','The foundation of Selangor’s strategic planning and why the structure plan is reviewed.')+'</p></div>'+
+ '<div class="b1-intro-grid"><article class="b1-feature"><span class="b1-feature-tag">'+b1t('SEKSYEN 8(3) · AKTA 172','SECTION 8(3) · ACT 172')+'</span><h3>'+b1t('Apakah Rancangan Struktur?','What is a Structure Plan?')+'</h3><p>'+b1t('Rancangan Struktur menetapkan dasar dan cadangan strategik untuk memandu pembangunan fizikal, guna tanah, alam sekitar, perhubungan, kesejahteraan rakyat dan pertumbuhan ekonomi negeri. Ia turut menyelaras cadangan dengan negeri bersempadanan.','A Structure Plan sets strategic policies and proposals for physical development, land use, the environment, connectivity, wellbeing and economic growth. It also coordinates proposals with neighbouring states.')+'</p><div class="b1-hierarchy"><span>RFN <small>'+b1t('Negara','National')+'</small></span><i>→</i><span class="selected">RS <small>'+b1t('Negeri','State')+'</small></span><i>→</i><span>RT <small>'+b1t('Tempatan','Local')+'</small></span></div></article><article class="b1-card b1-date-card"><h3>'+b1t('Pewartaan & tempoh perancangan','Gazettement & planning horizon')+'</h3><div class="b1-dates"><div><strong>2017</strong><p>'+b1t('RS asal · 2 Februari · Warta 301','Original plan · 2 February · Gazette 301')+'</p></div><div><strong>2026</strong><p>'+b1t('Pengubahan · 19 Mac · Warta 1000','Amendment · 19 March · Gazette 1000')+'</p></div><div><strong>2035</strong><p>'+b1t('Horizon perancangan, bukan tarikh luput RS.','Planning horizon, not the plan’s expiry date.')+'</p></div></div></article></div>'+
+ '<h3 class="b1-section-title">'+b1t('7 fungsi utama Rancangan Struktur','7 main functions of the Structure Plan')+'</h3><div class="b1-roles">'+roles.map((r,i)=>'<article class="b1-card b1-role"><span class="b1-num">'+String(i+1).padStart(2,'0')+'</span><div><h4>'+esc(r[0])+'</h4><p>'+esc(r[1])+'</p></div></article>').join('')+'</div>'+
+ '<h3 class="b1-section-title">'+b1t('Kerangka perundangan · Akta Perancangan Bandar dan Desa 1976 (Akta 172)','Legal framework · Town and Country Planning Act 1976 (Act 172)')+'</h3><div class="b1-law-grid">'+laws.map(r=>'<article class="b1-card b1-law"><span>'+esc(r[0])+'</span><h4>'+esc(r[1])+'</h4><p>'+esc(r[2])+'</p></article>').join('')+'</div><div class="b1-note">'+b1t('<strong>Kenapa perlu pengubahan?</strong> Menyesuaikan hala tuju RS dengan trend pembangunan, infrastruktur, projek strategik dan agenda perancangan baharu di peringkat global, nasional dan negeri.','<strong>Why amend the plan?</strong> To align the plan with development trends, infrastructure, strategic projects and new global, national and state planning agendas.')+'</div>';
+}
+function b1Study(){
+ const stats=[['792,116.09 ha',b1t('Keluasan Keseluruhan','Total area'),6],['9',b1t('Daerah Pentadbiran','Administrative districts'),4],['54',b1t('Mukim Keseluruhan','Total mukim'),3],['12',b1t('Pihak Berkuasa Tempatan (PBT)','Local authorities (PBT)'),1]];
+ return '<div class="b1-topic-heading"><h2>1.2 '+esc(b1TabTitle('1.2'))+'</h2><p>'+b1t('Kawasan kajian meliputi keseluruhan Negeri Selangor di pantai barat Semenanjung Malaysia.','The study area covers the whole of Selangor on the west coast of Peninsular Malaysia.')+'</p></div><div class="b1-stats">'+stats.map(s=>b1Stat(...s)).join('')+'</div>'+
+ '<div class="b1-study-grid"><section class="b1-study-map"><h3 class="b1-section-title">'+b1t('Peta Kawasan Kajian (Rajah 1.1)','Study area map (Figure 1.1)')+'</h3><article class="b1-card b1-map-card"><div class="b1-map-composite"><button class="b1-map-frame" data-action="map" data-id="kawasan-kajian" type="button" aria-label="'+b1t('Besarkan Rajah 1.1','Enlarge Figure 1.1')+'"><img src="assets/pelan/kawasan-kajian.jpg" alt="'+b1t('Rajah 1.1: Pelan rasmi kawasan kajian dan sempadan PBT Negeri Selangor','Figure 1.1: official study area and local authority boundaries in Selangor')+'"><span class="b1-map-expand">⤢ '+b1t('Paparan penuh','Full view')+'</span></button><aside class="b1-legend"><h4>'+b1t('Petunjuk','Legend')+'</h4><span class="b1-legend-label">'+b1t('Pihak berkuasa tempatan','Local authorities')+'</span><div class="b1-legend-pbt">'+b1PbtLegend.map(r=>'<span><i style="background:'+r[1]+'"></i>'+r[0]+'</span>').join('')+'</div><div class="b1-legend-other"><span><i class="b1-line district"></i>'+b1t('Sempadan daerah','District boundary')+'</span><span><i class="b1-line state"></i>'+b1t('Negeri bersempadan','State boundary')+'</span><span><i class="b1-water"></i>'+b1t('Zon pesisiran pantai (3 batu nautika)','Coastal zone (3 nautical miles)')+'</span></div></aside></div><div class="b1-map-caption"><span><strong>'+b1t('Rajah 1.1 · Kawasan Kajian','Figure 1.1 · Study area')+'</strong><small>PLANMalaysia Selangor, 2023 · PDF '+b1t('hlm.','p.')+' 25</small></span><button class="b1-secondary" type="button" data-action="district-map">'+b1t('Peta interaktif','Interactive map')+' ↗</button></div><p class="b1-small-note">'+b1t('Pelan ini bersifat indikatif. Klik peta untuk melihat rajah asal bersama petunjuk lengkap.','The plan is indicative. Click the map to view the original figure with its full legend.')+'</p></article></section>'+
+ '<section class="b1-study-admin"><h3 class="b1-section-title">'+b1t('Sempadan & Struktur Pentadbiran','Boundaries & administration')+'</h3><article class="b1-card b1-border-card"><h4>'+b1t('Sempadan Geografi','Geographical boundaries')+'</h4><p>'+b1t('3 negeri dan 2 wilayah persekutuan bersempadan.','Borders 3 states and 2 federal territories.')+'</p><div class="b1-badges">'+['Perak','Pahang','Negeri Sembilan',b1t('WP Kuala Lumpur','FT Kuala Lumpur'),b1t('WP Putrajaya','FT Putrajaya')].map(n=>'<span>'+esc(n)+'</span>').join('')+'</div></article><article class="b1-card b1-district-card"><h4>'+b1t('Perincian Daerah & Pentadbiran','District & administrative details')+'</h4><div class="b1-table-wrap"><table class="b1-table"><thead><tr><th scope="col">'+b1t('Daerah','District')+'</th><th scope="col">Mukim</th><th scope="col">'+b1t('Keluasan (ha)','Area (ha)')+'</th><th scope="col">PBT</th></tr></thead><tbody>'+b1Districts.map(d=>'<tr><th scope="row">'+esc(d[0])+'</th><td>'+d[1]+'</td><td>'+d[2]+'</td><td><strong>'+d[3]+'</strong><small>'+esc(d[4])+'</small></td></tr>').join('')+'</tbody><tfoot><tr><th scope="row">'+b1t('Jumlah negeri','State total')+'</th><td>54</td><td>792,116.09</td><td>12</td></tr></tfoot></table></div><p class="b1-small-note">'+b1t('PBT merentasi sempadan daerah; 12 ialah jumlah PBT unik. Keluasan Kuala Selangor menggunakan hlm. 23 (118,856.93 ha); Rajah 1.1 hlm. 25 memaparkan 118,858.63 ha.','Local authorities cross district boundaries; 12 is the unique total. Kuala Selangor area follows p. 23 (118,856.93 ha); Figure 1.1 on p. 25 shows 118,858.63 ha.')+'</p></article></section></div>';
+}
+function b1Process(){
+ const phases=[
+ [b1t('Penetapan semula matlamat & hala tuju','Reset goals & direction'),b1t('Semak matlamat, teras pembangunan dan strategi supaya selaras dengan aspirasi negeri serta agenda perancangan baharu.','Review goals, development pillars and strategies to align with state aspirations and new planning agendas.'),[b1t('Matlamat & teras','Goals & pillars'),b1t('Hala tuju strategik','Strategic direction')]],
+ [b1t('Penyediaan draf pengubahan','Prepare the amended draft'),b1t('Nilai hasil LPFNS dan LPPO, semak dasar, inisiatif, agensi, indikator serta sasaran. Kemas kini pelan subjek, pelan strategik dan data GIS.','Assess LPFNS and LPPO findings; review policies, initiatives, agencies, indicators and targets. Update subject plans, strategic plans and GIS data.'),[b1t('Dasar & inisiatif','Policies & initiatives'),b1t('Pelan dan data GIS','Plans and GIS data')]],
+ [b1t('Kelulusan & pewartaan','Approval & gazettement'),b1t('Publisiti dan representasi awam, siasatan tempatan serta pendengaran; proses kelulusan JPNS, rundingan dan nasihat MPFN serta persetujuan Pihak Berkuasa Negeri sebelum pewartaan.','Publicity and public representations, local inquiry and hearings; JPNS approval, MPFN consultation and advice, and State Authority consent before gazettement.'),[b1t('Penyertaan awam','Public participation'),b1t('Warta rasmi','Official Gazette')]],
+ [b1t('Pengemaskinian sistem LPFNS','Update the LPFNS system'),b1t('Selepas persetujuan pewartaan, kemas kini data GIS, teras, hala tuju strategik, dasar, inisiatif, keberhasilan, indikator dan sasaran.','After consent for gazettement, update GIS data, pillars, strategic directions, policies, initiatives, outcomes, indicators and targets.'),[b1t('Data GIS & indikator','GIS data & indicators'),b1t('Pemantauan','Monitoring')]]
+ ];
+ return '<div class="b1-topic-heading"><h2>1.3 '+esc(b1TabTitle('1.3'))+'</h2><p>'+b1t('Empat peringkat utama penyediaan RS Negeri Selangor 2035 (Pengubahan), daripada kajian semula hingga pengemaskinian sistem.','Four key stages, from review to updates of the state planning system.')+'</p></div><div class="b1-process-grid">'+phases.map((r,i)=>'<article class="b1-card b1-phase"><div class="b1-phase-top"><span class="b1-phase-number">'+String(i+1).padStart(2,'0')+'</span><span>'+b1t('PERINGKAT','STAGE')+' '+(i+1)+'</span></div><h3>'+esc(r[0])+'</h3><p>'+esc(r[1])+'</p><div class="b1-badges">'+r[2].map(s=>'<span>'+esc(s)+'</span>').join('')+'</div></article>').join('')+'</div><article class="b1-card b1-process-end"><div><h3>'+b1t('Daripada perancangan kepada pelaksanaan','From planning to implementation')+'</h3><p>'+b1t('Kerangka penyediaan menghubungkan kajian semula, penyediaan draf, kelulusan dan pemantauan supaya dasar dapat diterjemahkan kepada tindakan.','The preparation framework connects review, drafting, approval and monitoring so policies can be translated into action.')+'</p></div><a href="'+b1Pdf+'#page=27" target="_blank" rel="noopener noreferrer" class="b1-secondary">'+b1t('Lihat Rajah 1.2','View Figure 1.2')+' ↗</a></article>';
+}
+function renderB1(p){
+ const id=p[0],page={'1.1':19,'1.2':23,'1.3':26}[id];
+ const refer={'1.1':'19–22','1.2':'23–25','1.3':'26–27'}[id];
+ return '<section class="chapter chapter-one-dashboard" id="bab-1"><div class="wide"><div class="breadcrumbs"><a href="#utama">'+b1t('Halaman Utama','Home')+'</a><span>›</span><a href="#bab-1">'+b1t('Bab 01: Pengenalan','Chapter 01: Introduction')+'</a><span>›</span><span>'+id+' '+esc(b1TabTitle(id))+'</span></div><header class="b1-header"><h1>'+b1t('BAB 01: Pengenalan','CHAPTER 01: Introduction')+'</h1><nav class="b1-tabs" aria-label="'+b1t('Subtopik Bab 01','Chapter 01 topics')+'">'+['1.1','1.2','1.3'].map(v=>'<a href="'+pageHref(1,v)+'" '+(v===id?'class="active" aria-current="page"':'')+'><span class="b1-tab-code">'+v+'</span> '+esc(b1TabTitle(v))+'</a>').join('')+'</nav></header><div class="b1-content">'+(id==='1.1'?b1Intro():id==='1.2'?b1Study():b1Process())+'</div><footer class="b1-source-strip"><div><strong>'+b1t('Rujukan rasmi','Official reference')+'</strong><span>'+b1t('WARTA RS Negeri Selangor 2035 (Pengubahan) · Bab 1 · PDF hlm. ','Selangor Structure Plan 2035 (Amendment) Gazette · Chapter 1 · PDF pp. ')+refer+'</span></div><a href="'+b1Pdf+'#page='+page+'" target="_blank" rel="noopener noreferrer" class="b1-source-link">'+icon(1)+' '+b1t('Buka Dokumen Rasmi','Open official document')+' (PDF '+b1t('hlm.','p.')+' '+page+') ↗</a></footer></div></section>';
+}
+
 function renderRoute(){
  const raw=location.hash.slice(1);
  const match=raw.match(/^bab-([1-7])(?:\/([\w.-]+))?$/);
@@ -737,6 +801,7 @@ function renderRoute(){
  const c=chapters[Number(match[1])-1],pages=pagesByChapter[c.n];
  const p=pages.find(v=>v[0]===match[2])||pages[0],i=pages.indexOf(p);
  current={n:c.n,id:p[0]};const absolute=allPages.findIndex(v=>v.c.n===c.n&&v.p===p),prev=allPages[absolute-1],next=allPages[absolute+1];
+ if(c.n===1){$('#story-chapters').innerHTML=renderB1(p);document.title=b1t('Bab 1 · ','Chapter 1 · ')+b1TabTitle(p[0])+' | RS Negeri Selangor 2035';updateActive();window.scrollTo({top:0,behavior:'instant'});return;}
  const pathTitle=p[0]==='hab-dasar'?'Hab Dasar Interaktif':p[0]+' · '+p[1];
  $('#story-chapters').innerHTML='<section class="chapter" id="bab-'+c.n+'"><div class="wide"><div class="breadcrumbs"><a href="#utama">Halaman Utama</a><span>›</span><a href="'+pageHref(c.n)+'">Bab 0'+c.n+'</a><span>›</span><span>'+esc(p[1])+'</span></div><header class="chapter-head"><div class="chapter-emblem icon-'+c.n+'">'+icon(c.n)+'</div><div><span class="chapter-kicker">BAB 0'+c.n+'</span><h1>'+esc(c.title)+'</h1><p>'+esc(c.intro)+'</p></div></header><div class="page-selector"><label for="chapter-page-select">Halaman bab</label><select id="chapter-page-select">'+pages.map(v=>'<option value="'+pageHref(c.n,v[0])+'" '+(v===p?'selected':'')+'>'+esc(v[0]==='hab-dasar'?v[1]:v[0]+' · '+v[1])+'</option>').join('')+'</select><span class="page-total">'+(i+1)+' / '+pages.length+'</span></div><div class="subpage-head"><h2>'+esc(pathTitle)+'</h2><span>Halaman '+(i+1)+' daripada '+pages.length+'</span></div><div class="chapter-body">'+pageContent(c,p)+source(c.range.join('–'),'Rujukan bab.')+'<div><button class="btn outline" data-action="page" data-bab="'+c.n+'" data-page="'+(c.topics.find(t=>topicMatch(t[0],p[2]))?.[3]||c.range[0])+'">Baca dokumen asal mengikut halaman →</button></div></div><nav class="page-turn" aria-label="Halaman sebelumnya dan seterusnya">'+(prev?'<a class="turn prev" href="'+prev.href+'"><span class="turn-arrow">←</span><span><small>Sebelum · Bab 0'+prev.c.n+'</small><strong>'+esc(prev.p[1])+'</strong></span></a>':'<a class="turn prev" href="#utama"><span class="turn-arrow">←</span><span><small>Sebelum</small><strong>Halaman Utama</strong></span></a>')+(next?'<a class="turn next" href="'+next.href+'"><span><small>Seterusnya · Bab 0'+next.c.n+'</small><strong>'+esc(next.p[1])+'</strong></span><span class="turn-arrow">→</span></a>':'<a class="turn next" href="#dokumentasi"><span><small>Seterusnya</small><strong>Dokumen &amp; Video</strong></span><span class="turn-arrow">→</span></a>')+'</nav></div></section>';
  document.title='Bab '+c.n+' · '+p[1]+' | RS Negeri Selangor 2035';
