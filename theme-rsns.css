@@ -3073,7 +3073,7 @@ body.chapter-one-route .footer-source-links a[href*="19VA8PXdJJ-dIYwDzwRsj-fDcd4
 .b1-role-copy p{font-size:14px;line-height:1.6;color:#514a42}
 .b1-stats{gap:15px;margin:0 0 28px}
 .b1-stats .b1-stat{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;min-width:0;min-height:0;padding:10px;border-radius:14px;background:linear-gradient(160deg,#fffefb,#faf6eb);box-shadow:0 4px 14px #4a182208;border:1px solid #e5d9bd;overflow:hidden}
-.b1-stat-art,.b1-stat-map{aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#f0eadb}
+.b1-stat-art,.b1-stat-map{aspect-ratio:4/3;border-radius:8px;overflow:hidden;background-color:#f0eadb}
 .b1-stat-map{display:grid;place-items:center;padding:6px;background:#dfebea}
 .b1-stat-map img{display:block;max-width:100%;height:100%;max-height:100%;width:auto;object-fit:contain}
 .b1-stat-copy{padding:13px 10px 15px;display:flex;flex-direction:column;gap:7px;min-width:0}
@@ -3141,3 +3141,8 @@ body.chapter-one-route .footer-source-links a[href*="19VA8PXdJJ-dIYwDzwRsj-fDcd4
 @media(prefers-reduced-motion:reduce){.b1-role-art,.b1-milestone-step{transition:none}}
 
 .b1-stat-map{position:relative;display:block;padding:0;min-height:0}.b1-stat-map img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);max-width:none;max-height:none;object-fit:contain}
+
+/* Bab 01 v39: retain illustration sprites and improve map-card preview. */
+.b1-stat-map img{inset:0 auto auto 50%;width:auto;height:129%;max-width:none;max-height:none;transform:translateX(-50%);object-fit:contain;object-position:top center}
+.b1-header h1,.b1-topic-heading h2,.b1-section-title,.b1-feature h3,.b1-date-card h3,.b1-milestones h4{font-weight:600;letter-spacing:-.026em}
+.b1-role-copy h4,.b1-flow .b1-phase h3,.b1-milestones li strong{font-weight:600}
