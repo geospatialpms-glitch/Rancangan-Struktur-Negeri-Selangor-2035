@@ -3817,3 +3817,22 @@ body.chapter-one-route .footer-source-links a[href*="19VA8PXdJJ-dIYwDzwRsj-fDcd4
 @container(max-width:760px){.b2-trend-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.b2-trend-kpi{min-height:100px;padding:10px}.b2-trend-kpi .b2-kpi-art{width:53px;height:53px;flex-basis:53px}.b2-trend-pair,.b2-land-pair{grid-template-columns:1fr;gap:10px}.b2-trend-panel{padding:13px;gap:10px}.b2-trend-stack{grid-template-rows:auto auto}.b2-trend-tabs button{font-size:11.5px;min-height:58px;padding:5px;gap:4px;flex-direction:column}.b2-trend-tabs button .b2-agenda-art{width:30px;height:30px}.b2-trend-bar{grid-template-columns:minmax(90px,.85fr) minmax(30px,1.3fr) minmax(70px,auto)}.b2-profile-grid button{min-height:52px}.b2-ethnic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.b2-demographic-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.b2-demographic-facts>span:nth-child(2){border-right:none}.b2-trend-income-grid{grid-template-columns:1fr;gap:7px}.b2-trend-income-grid>div{padding:10px 12px}.b2-trend-map img{width:min(100%,480px)}.b2-trend-map-legend{grid-template-columns:repeat(3,minmax(0,1fr))}.b2-land-bars .b2-trend-bar{grid-template-columns:minmax(105px,1fr) minmax(28px,.7fr) minmax(120px,auto)}}
 @container(max-width:390px){.b2-trend-kpi{min-height:100px;padding:9px;gap:4px}.b2-trend-kpi .b2-kpi-art{width:39px;height:39px;flex-basis:39px}.b2-trend-kpi-copy>strong{font-size:21px}.b2-trend-kpi-copy>span{font-size:11px}.b2-trend-kpi-tag{font-size:10px}.b2-trend-tabs button{font-size:10.5px}.b2-trend-panel{padding:10px}.b2-profile-grid button{gap:4px;padding:6px 4px}.b2-profile-grid button .b2-agenda-art{width:28px;height:28px}.b2-strength-grid>div{padding:7px 5px}.b2-strength-grid strong{font-size:19px}.b2-land-bars .b2-trend-bar{grid-template-columns:minmax(90px,1fr) minmax(16px,.55fr) minmax(112px,auto);gap:4px}.b2-land-bars .b2-trend-bar strong{font-size:10px}.b2-land-bars .b2-trend-bar-label>.b2-agenda-art{width:22px;height:22px}.b2-land-bars .b2-trend-bar-label{font-size:10.5px}.b2-trend-land-balance .b2-agenda-art{width:26px;height:26px}.b2-trend-land-balance strong{font-size:21px}.b2-trend-land-balance small{font-size:10px}.b2-trend-map-legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.b2-trend-enter,.b2-trend-bar .b2-track i,.b2-trend-land-stack i,.b2-trend-poverty[open] .b2-table-wrap{animation:none!important}.b2-trend-kpi,.b2-trend-kpi .b2-agenda-art,.b2-trend-tabs button,.b2-profile-grid button,.b2-trend-bar{transition:none!important}}
+
+/* Final visual pass: align KPI baselines and distribute chart rows instead of leaving white gaps. */
+.b2-trend-kpi-copy{align-self:stretch;justify-content:flex-start}
+.b2-trend-kpi-copy>span{margin-top:auto}
+.b2-trend-kpi-copy>strong{min-height:1.15em}
+.b2-trend-kpi .b2-kpi-art{width:50px;height:50px;flex-basis:50px}
+.b2-trend-kpi:nth-child(2) .b2-trend-kpi-copy>strong{font-size:clamp(21px,1.75vw,28px);white-space:nowrap;letter-spacing:-.045em}
+.b2-trend-kpi:nth-child(2) .b2-trend-kpi-copy>strong small{font-size:.59em}
+.b2-pop-chart .b2-trend-bar-list{flex:1;grid-auto-rows:minmax(33px,1fr)}
+.b2-pop-chart .b2-trend-insight{margin-top:0}
+.b2-sector-panel .b2-trend-bar-list{flex:1;grid-auto-rows:minmax(42px,1fr)}
+.b2-sector-panel .b2-trend-insight{margin-top:0}
+.b2-land-pair{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}
+.b2-trend-land-stack{flex-shrink:0}
+.b2-map-insight{font-size:11.5px;line-height:1.4}
+@container(min-width:1250px){.b2-trend-kpi .b2-kpi-art{width:68px;height:68px;flex-basis:68px}.b2-trend-kpi:nth-child(2) .b2-trend-kpi-copy>strong{font-size:28px}}
+@container(max-width:970px){.b2-land-pair{grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr)}.b2-trend-kpi .b2-kpi-art{width:44px;height:44px;flex-basis:44px}.b2-trend-kpi:nth-child(2) .b2-trend-kpi-copy>strong{font-size:22px}}
+@container(max-width:760px){.b2-land-pair{grid-template-columns:1fr}.b2-pop-chart .b2-trend-bar-list,.b2-sector-panel .b2-trend-bar-list{flex:0 1 auto;grid-auto-rows:auto}.b2-trend-kpi .b2-kpi-art{width:47px;height:47px;flex-basis:47px}.b2-trend-kpi:nth-child(2) .b2-trend-kpi-copy>strong{white-space:normal;font-size:23px}}
+@container(max-width:390px){.b2-trend-kpi .b2-kpi-art{width:38px;height:38px;flex-basis:38px}.b2-trend-kpi:nth-child(2) .b2-trend-kpi-copy>strong{font-size:21px}}
