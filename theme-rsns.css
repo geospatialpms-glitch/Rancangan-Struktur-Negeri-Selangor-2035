@@ -3454,3 +3454,13 @@ body.chapter-one-route .footer-source-links a[href*="19VA8PXdJJ-dIYwDzwRsj-fDcd4
 .b2-income-grid>div{background:#f4ead4;border:1px solid #e3d6ba;padding:14px;border-radius:9px;display:grid;gap:5px}
 .b2-income-grid small{font-size:12px;font-weight:750;color:#79562d}.b2-income-grid strong{font:650 clamp(20px,2vw,28px)/1.2 var(--b1-display);color:#4a1822}.b2-income-grid span{font-size:12px;color:#6c5b4c}
 @media(max-width:650px){.b2-income-grid{grid-template-columns:1fr}}
+
+/* Match all topic tabs and rebalance the detail modal following live review. */
+.chapter-two-dashboard .b2-tabs{align-items:stretch}
+.chapter-two-dashboard .b2-tabs a{height:100%;min-height:68px;align-self:stretch}
+.chapter-two-dashboard .b2-tabs a .b1-tab-label strong{line-height:1.28}
+#detail-dialog.b1-phase-dialog:has(.b2-detail){width:min(800px,94vw)}
+.b2-detail-grid{grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);align-items:center;gap:20px}
+.b2-detail-key strong{font-size:19px}
+.b2-detail .b2-detail-extra{border-top:1px solid #e5dccc;margin-top:13px;padding-top:11px;font-size:12.5px;line-height:1.5}
+@media(max-width:650px){.chapter-two-dashboard .b2-tabs a{min-height:64px}.b2-detail-grid{grid-template-columns:1fr;gap:12px}}
