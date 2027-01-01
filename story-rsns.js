@@ -527,7 +527,7 @@ async function viewDistrictMap(initialDistrict=""){
    const style={pane:'district55',color:'#a95770',weight:2.2,opacity:.95,fillColor:districtColors[idx],fillOpacity:.24};
    const g=L.polygon(rings.map(r=>[decodeDistrictRing(r)]),style).addTo(districts);
    const option=document.createElement('option');option.value=name;option.textContent=label(name);select.appendChild(option);
-   g.bindTooltip(label(name),{permanent:true,direction:'center',className:'district-name',opacity:1});g.on('click',()=>chooseDistrict(name,false));groups[name]=g;
+   g.bindTooltip(label(name),{permanent:true,direction:'center',offset:name==='Kuala Langat'?[-22,0]:name==='Sepang'?[22,8]:[0,0],className:'district-name',opacity:1});g.on('click',()=>chooseDistrict(name,false));groups[name]=g;
   });
   const bounds=L.featureGroup(Object.values(groups)).getBounds();
   function chooseDistrict(name,zoom=true){
