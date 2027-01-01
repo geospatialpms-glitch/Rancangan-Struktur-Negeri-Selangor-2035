@@ -477,10 +477,19 @@ dialog.addEventListener('click',e=>{if(e.target!==dialog||!dialog.classList.cont
 function pdfLink(label='Buka PDF WARTA asal ↗'){return '<a href="'+pdfUrl+'" class="btn outline" target="_blank" rel="noopener">'+esc(label)+'</a>'}
 function viewMap(id){
  const m=maps.find(x=>x.id===id);if(!m)return;
- const url='assets/pelan/'+m.id+'.jpg';
- showDialog(m.title,'<div class="b2-map-detail"><div class="b2-map-tools"><p>'+b2t('Zum dan tatal untuk membaca label serta petunjuk rasmi Warta.','Zoom and scroll to read the Gazette labels and legend.')+'</p><div role="group" aria-label="'+b2t('Kawalan zum','Zoom controls')+'"><button type="button" data-map-zoom="out" aria-label="'+b2t('Kecilkan','Zoom out')+'">−</button><button type="button" data-map-zoom="reset">'+b2t('Muat skrin','Fit screen')+'</button><button type="button" data-map-zoom="in" aria-label="'+b2t('Besarkan','Zoom in')+'">+</button><strong id="b2-map-zoom-label" aria-live="polite">100%</strong></div></div><div class="b2-map-viewport" tabindex="0" aria-label="'+b2t('Peta boleh ditatal','Scrollable map')+'"><img src="'+url+'" alt="'+esc(m.title)+'" decoding="async"></div><div class="b2-map-footer"><span>'+esc(m.ref)+' · PDF '+m.page+' · PLANMalaysia Selangor</span><a class="b2-readable-cta" href="'+url+'" target="_blank" rel="noopener">'+b2t('Buka imej resolusi penuh','Open full-resolution image')+' ↗</a></div></div>',{phase:true});
+ const url=id==='kawasan-kajian'?'assets/theme/kawasan-kajian-hd.jpg':'assets/pelan/'+m.id+'.jpg';
+ showDialog(m.title,'<div class="b2-map-detail map-sheet55"><div class="b2-map-tools"><p>'+b2t('Pelan penuh bersama petunjuk. Gunakan zum untuk membaca butiran kecil.','Full plan including its legend. Zoom to read fine details.')+'</p><div role="group" aria-label="'+b2t('Kawalan zum','Zoom controls')+'"><button type="button" data-map-zoom="out" aria-label="'+b2t('Kecilkan','Zoom out')+'">−</button><button type="button" data-map-zoom="reset">'+b2t('Paparan penuh','Fit whole plan')+'</button><button type="button" data-map-zoom="in" aria-label="'+b2t('Besarkan','Zoom in')+'">+</button><strong id="b2-map-zoom-label" aria-live="polite">100%</strong></div></div><div class="b2-map-viewport" tabindex="0" aria-label="'+b2t('Peta boleh ditatal','Scrollable map')+'"><img src="'+url+'" alt="'+esc(m.title)+'" decoding="async"></div><div class="b2-map-footer"><span>'+esc(m.ref)+' · PDF '+m.page+' · PLANMalaysia Selangor</span><a class="b2-readable-cta" href="'+url+'" target="_blank" rel="noopener">'+b2t('Buka imej resolusi penuh','Open full-resolution image')+' ↗</a></div></div>',{phase:true});
  let zoom=100;const vp=dialogBody.querySelector('.b2-map-viewport'),img=vp.querySelector('img'),label=dialogBody.querySelector('#b2-map-zoom-label');
- dialogBody.querySelectorAll('[data-map-zoom]').forEach(b=>b.addEventListener('click',()=>{const cmd=b.dataset.mapZoom;zoom=cmd==='reset'?100:Math.max(100,Math.min(300,zoom+(cmd==='in'?25:-25)));img.style.width=zoom+'%';label.textContent=zoom+'%';if(cmd==='reset'){vp.scrollTop=0;vp.scrollLeft=0}}));
+ function draw(){
+   const ratio=img.naturalWidth/img.naturalHeight;if(!ratio)return;
+   const base=Math.min(vp.clientWidth,vp.clientHeight*ratio);
+   img.style.width=base*zoom/100+'px';img.style.height=base/ratio*zoom/100+'px';
+   label.textContent=zoom+'%';vp.classList.toggle('is-zoomed',zoom>100);
+   if(zoom===100){vp.scrollTop=0;vp.scrollLeft=0;}
+ }
+ img.addEventListener('load',draw);if(img.complete)draw();
+ if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(()=>{if(!vp.isConnected){observer.disconnect();return;}draw()});observer.observe(vp)}
+ dialogBody.querySelectorAll('[data-map-zoom]').forEach(b=>b.addEventListener('click',()=>{const cmd=b.dataset.mapZoom;zoom=cmd==='reset'?100:Math.max(100,Math.min(300,zoom+(cmd==='in'?25:-25)));draw()}));
 }
 // District map uses the same simplified, user-provided boundary data as the previous planning StoryMap.
 function decodeDistrictRing(str){
@@ -490,37 +499,65 @@ function decodeDistrictRing(str){
  return out;
 }
 async function viewDistrictMap(initialDistrict=""){
- showDialog('Peta Interaktif Negeri Selangor','<div class="district-map-intro"><p>Terokai sembilan daerah Selangor. Pilih daerah pada peta atau senarai untuk melihat sempadannya.</p><div class="district-map-controls"><label for="district-select">Daerah</label><select id="district-select"><option value="">Semua daerah</option></select><button id="district-reset" class="btn outline" type="button">Lihat semua daerah</button></div></div><div class="district-map-host" id="district-map" role="region" aria-label="Peta interaktif sembilan daerah Selangor"><p class="district-loading">Memuatkan peta…</p></div><p class="source-note">Sempadan daerah daripada shapefile pengguna yang digunakan dalam StoryMap Rancangan Pemajuan Selangor; dipermudah pada 0.003° untuk paparan web, bukan rujukan ukur atau pewartaan rasmi.</p><div class="district-map-links"><button type="button" class="btn outline" data-action="map" data-id="kawasan-kajian">Lihat pelan kawasan kajian WARTA ↗</button><a class="btn primary" href="#bab-6/6.4">Pelan strategik &amp; wilayah ekonomi →</a></div>');
+ const tr=b2t;
+ showDialog(tr('Peta Interaktif Negeri Selangor','Selangor Interactive Map'),'<div class="district-atlas55"><div class="atlas55-toolbar"><div class="atlas55-title">'+icon(6)+'<div><strong>'+tr('Atlas GIS Negeri Selangor','Selangor GIS Atlas')+'</strong><small>'+tr('9 daerah · 12 PBT','9 districts · 12 local authorities')+'</small></div></div><div class="atlas55-base" role="group" aria-label="'+tr('Peta asas','Basemap')+'"><button type="button" data-atlas-base="road" aria-pressed="false">'+tr('Peta Jalan','Street map')+'</button><button type="button" data-atlas-base="satellite" class="active" aria-pressed="true">'+tr('Satelit','Satellite')+'</button><button type="button" id="district-reset">↻ '+tr('Set semula','Reset')+'</button></div></div><div class="atlas55-controls"><label for="district-select">'+tr('Daerah','District')+'</label><select id="district-select"><option value="">'+tr('Semua daerah','All districts')+'</option></select><div class="atlas55-layers"><label><input type="checkbox" id="atlas55-district" checked> <i class="atlas55-line"></i>'+tr('Daerah','Districts')+'</label><label><input type="checkbox" id="atlas55-pbt"> <i class="atlas55-line pbt"></i>PBT</label></div></div><div class="district-map-host" id="district-map" role="region" aria-label="'+tr('Peta interaktif Selangor','Interactive Selangor map')+'"><p class="district-loading">'+tr('Memuatkan peta…','Loading map…')+'</p></div><div class="atlas55-status" role="status" id="atlas55-status">'+tr('Pilih daerah pada peta atau senarai. Hidupkan lapisan PBT untuk melihat sempadan pentadbiran tempatan.','Select a district on the map or in the list. Turn on the PBT layer for local authority boundaries.')+'</div><p class="source-note">'+tr('Sumber: sempadan daerah daripada shapefile pengguna (dipermudah 0.003°) dan 12 sempadan PBT daripada GeoJSON pengguna. Untuk visualisasi, bukan rujukan ukur atau pewartaan rasmi.','Source: user-supplied district shapefile (simplified at 0.003°) and 12 local authority boundaries from user-supplied GeoJSON. For visualization, not official survey or gazette boundaries.')+'</p></div>',{phase:true});
  const req=version;
  try{
-  if(!window.L)throw new Error('Leaflet tidak tersedia');
-  const res=await fetch('assets/theme/selangor-daerah-encoded.json');if(!res.ok)throw new Error('Data sempadan tidak tersedia');
+  if(!window.L)throw new Error('Leaflet unavailable');
+  const res=await fetch('assets/theme/selangor-daerah-encoded.json');if(!res.ok)throw new Error('No boundary data');
   const d=await res.json();if(version!==req||!dialog.open)return;
   const entries=Object.entries(d.encodedRings||{}).sort((a,b)=>a[0].localeCompare(b[0]));
-  if(entries.length!==9)throw new Error('Data tidak lengkap');
+  if(entries.length!==9)throw new Error('Incomplete district boundaries');
   const host=$('#district-map');host.innerHTML='';
-  districtMap=L.map(host,{scrollWheelZoom:false,preferCanvas:true,minZoom:6,maxZoom:13});
-  const districtColors=['#be7d85','#b6a1d1','#c5a66b','#7fb2a3','#c9899c','#81a9ce','#b39a73','#d9ae78','#a0ba8f'];
-  const groups={},select=$('#district-select');
-  const label=n=>n==='Kelang'?'Klang':n;
+  const m=districtMap=L.map(host,{scrollWheelZoom:true,preferCanvas:true,minZoom:5,maxZoom:18,zoomSnap:.25});
+  const status=$('#atlas55-status'),baseButtons=dialogBody.querySelectorAll('[data-atlas-base]');
+  const guide=tr('Pilih daerah pada peta atau senarai. Hidupkan lapisan PBT untuk melihat sempadan pentadbiran tempatan.','Select a district on the map or in the list. Turn on the PBT layer for local authority boundaries.');
+  const bases={satellite:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:18,maxZoom:18,attribution:'Imagery © Esri, Maxar, Earthstar Geographics and GIS users'}),road:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'})};
+  let activeBase;function switchBase(k){
+   if(activeBase)m.removeLayer(bases[activeBase]);activeBase=k;status.textContent=guide;
+   bases[k].addTo(m);baseButtons.forEach(b=>{const on=b.dataset.atlasBase===k;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
+  }
+  Object.entries(bases).forEach(([k,b])=>{b.on('tileerror',()=>{if(activeBase===k)status.textContent=tr('Sebahagian jubin peta asas tidak dapat dimuatkan. Cuba pilihan peta asas yang lain; sempadan kekal tersedia.','Some basemap tiles could not load. Try the other basemap; boundaries remain available.')});b.on('tileload',()=>{if(activeBase===k&&status.textContent.startsWith(tr('Sebahagian','Some')))status.textContent=guide})});
+  baseButtons.forEach(b=>b.addEventListener('click',()=>switchBase(b.dataset.atlasBase)));switchBase('satellite');
+  m.createPane('district55');m.getPane('district55').style.zIndex=410;m.createPane('pbt55');m.getPane('pbt55').style.zIndex=420;
+  const districts=L.layerGroup().addTo(m),groups={},select=$('#district-select'),districtToggle=$('#atlas55-district'),pbtToggle=$('#atlas55-pbt');
+  const districtColors=['#d3a9bb','#b4b8e6','#ebc777','#a1d1b2','#ca98b5','#81b8d7','#c2a37f','#e1b075','#acc888'];
+  const label=n=>n==='Kelang'?'Klang':n;let selected='';
   entries.forEach(([name,rings],idx)=>{
-   const group=L.polygon(rings.map(r=>[decodeDistrictRing(r)]),{color:'#8c4154',weight:1.7,fillColor:districtColors[idx],fillOpacity:.35}).addTo(districtMap);
+   const style={pane:'district55',color:'#a95770',weight:2.2,opacity:.95,fillColor:districtColors[idx],fillOpacity:.24};
+   const g=L.polygon(rings.map(r=>[decodeDistrictRing(r)]),style).addTo(districts);
    const option=document.createElement('option');option.value=name;option.textContent=label(name);select.appendChild(option);
-   group.bindTooltip(label(name),{permanent:true,direction:'center',className:'district-name',opacity:1});group.bindPopup('<strong>Daerah '+esc(label(name))+'</strong><br><small>Sempadan daerah dipermudah</small>');
-   groups[name]=group;group.on('click',()=>chooseDistrict(name,false));
+   g.bindTooltip(label(name),{permanent:true,direction:'center',className:'district-name',opacity:1});g.on('click',()=>chooseDistrict(name,false));groups[name]=g;
   });
   const bounds=L.featureGroup(Object.values(groups)).getBounds();
   function chooseDistrict(name,zoom=true){
-   select.value=name;
-   Object.entries(groups).forEach(([n,g])=>g.setStyle({weight:n===name?3:1.7,fillOpacity:n===name?.64:.35}));
-   if(name&&groups[name]){if(zoom)districtMap.fitBounds(groups[name].getBounds(),{padding:[25,25],maxZoom:11});groups[name].openPopup();}
-   else{districtMap.closePopup();districtMap.fitBounds(bounds,{padding:[24,24]});}
+   selected=name;select.value=name;m.closePopup();
+   Object.entries(groups).forEach(([n,g])=>g.setStyle({color:n===name?'#f6d17d':'#a95770',weight:n===name?4:2.2,fillOpacity:n===name?.40:.24}));
+   if(name&&groups[name]){
+    if(!m.hasLayer(districts)){districts.addTo(m);districtToggle.checked=true;}
+    if(zoom)m.fitBounds(groups[name].getBounds(),{padding:[48,48],maxZoom:10.75});
+    const row=b1Districts.find(a=>a[0]===label(name));
+    status.innerHTML='<strong>'+esc(label(name))+'</strong>'+(row?' · '+row[2]+' ha · '+row[1]+' Mukim · '+row[3]+' PBT ('+esc(row[4])+')':'');
+   }else{m.fitBounds(bounds,{padding:[24,24]});status.textContent=guide}
   }
   select.addEventListener('change',()=>chooseDistrict(select.value));
-  $('#district-reset').addEventListener('click',()=>chooseDistrict(''));
-  districtMap.fitBounds(bounds,{padding:[24,24]});
-  requestAnimationFrame(()=>{if(districtMap&&req===version){districtMap.invalidateSize();if(initialDistrict&&groups[initialDistrict])chooseDistrict(initialDistrict,true);else districtMap.fitBounds(bounds,{padding:[24,24]});}});
- }catch(err){if(req===version&&$('#district-map')){$('#district-map').innerHTML='<div class="district-loading">Peta interaktif tidak dapat dimuatkan. Sila rujuk pelan kawasan kajian WARTA di bawah.</div>';}}
+  districtToggle.addEventListener('change',()=>{if(districtToggle.checked)districts.addTo(m);else m.removeLayer(districts)});
+  let pbtLayer,pbtLoading=false;
+  pbtToggle.addEventListener('change',async()=>{
+   if(!pbtToggle.checked){if(pbtLayer)m.removeLayer(pbtLayer);return;}
+   if(pbtLayer){pbtLayer.addTo(m);return;}if(pbtLoading)return;pbtLoading=true;pbtToggle.disabled=true;
+   try{
+    const r=await fetch('assets/theme/selangor-pbt-boundaries.geojson');if(!r.ok)throw Error('No PBT layer');const data=await r.json();
+    if(req!==version||!dialog.open)return;if(data.features.length!==12)throw Error('Incomplete PBT layer');
+    pbtLayer=L.geoJSON(data,{pane:'pbt55',style:f=>({color:'#ffdc86',weight:2.3,opacity:1,dashArray:'6 4',fillColor:'#ecd199',fillOpacity:.10}),onEachFeature:(f,l)=>{const v=f.properties;l.bindTooltip(esc(v.code),{direction:'center',className:'pbt55-name'});l.on('click',()=>{status.innerHTML='<strong>'+esc(v.name)+'</strong> · '+esc(v.code);l.openTooltip()});}});
+    if(pbtToggle.checked)pbtLayer.addTo(m);
+   }catch(e){pbtToggle.checked=false;status.textContent=tr('Lapisan PBT tidak dapat dimuatkan.','Local authority layer could not load.')}
+   finally{pbtLoading=false;pbtToggle.disabled=false}
+  });
+  $('#district-reset').addEventListener('click',()=>{districtToggle.checked=true;if(!m.hasLayer(districts))districts.addTo(m);if(pbtToggle.checked){pbtToggle.checked=false;if(pbtLayer)m.removeLayer(pbtLayer)}chooseDistrict('')});
+  m.fitBounds(bounds,{padding:[24,24]});L.control.scale({imperial:false}).addTo(m);
+  requestAnimationFrame(()=>{if(districtMap===m&&req===version){m.invalidateSize();chooseDistrict(initialDistrict&&groups[initialDistrict]?initialDistrict:'',true)}});
+ }catch(err){if(req===version&&$('#district-map')){$('#district-map').innerHTML='<div class="district-loading">'+tr('Peta tidak dapat dimuatkan. Sila rujuk pelan rasmi Warta.','Map could not be loaded. Please refer to the official Gazette plan.')+'</div>';}}
 }
 function viewMedia(){
  showDialog('Dokumen WARTA & Video','<div class="card doc-card"><img src="assets/theme/cover-rsns.jpg" alt="Muka depan dokumen RS Negeri Selangor 2035 (Pengubahan)"><div><h3>RS Negeri Selangor 2035 (Pengubahan)</h3><p>WARTA No. 1000, 19 Mac 2026 · 473 halaman.</p>'+pdfLink()+'</div></div><h3>Video RS Negeri Selangor 2035</h3><iframe class="video-frame" title="Video daripada Google Drive" src="'+videoUrl+'/preview" allow="autoplay; fullscreen" allowfullscreen></iframe><p class="source-note">Jika video tidak dimainkan, <a href="'+videoUrl+'/view" target="_blank" rel="noopener">buka melalui Google Drive ↗</a>.</p>');
@@ -775,7 +812,7 @@ function b1Intro(){
 function b1Study(){
  const stats=[['792,116.09 ha',b1t('Keluasan Keseluruhan','Total area'),6],['9',b1t('Daerah Pentadbiran','Administrative districts'),4],['54',b1t('Mukim Keseluruhan','Total mukim'),3],['12',b1t('Pihak Berkuasa Tempatan (PBT)','Local authorities (PBT)'),1]];
  return '<div class="b1-topic-heading"><h2>1.2 '+esc(b1TabTitle('1.2'))+'</h2><p>'+b1t('Kawasan kajian meliputi keseluruhan Negeri Selangor di pantai barat Semenanjung Malaysia.','The study area covers the whole of Selangor on the west coast of Peninsular Malaysia.')+'</p></div><div class="b1-stats">'+stats.map((s,i)=>b1Stat(...s,i)).join('')+'</div>'+
- '<div class="b1-study-grid"><section class="b1-study-map"><h3 class="b1-section-title">'+b1t('Peta Kawasan Kajian (Rajah 1.1)','Study area map (Figure 1.1)')+'</h3><article class="b1-card b1-map-card"><div class="b1-map-composite"><figure class="b1-map-frame b1-map-full"><img src="assets/pelan/kawasan-kajian.jpg" alt="'+b1t('Rajah 1.1: Pelan rasmi kawasan kajian dan sempadan PBT Negeri Selangor','Figure 1.1: official study area and local authority boundaries in Selangor')+'"></figure><aside class="b1-legend"><h4>'+b1t('Petunjuk','Legend')+'</h4><span class="b1-legend-label">'+b1t('Pihak berkuasa tempatan','Local authorities')+'</span><div class="b1-legend-pbt">'+b1PbtLegend.map(r=>'<span><i style="background:'+r[1]+'"></i>'+r[0]+'</span>').join('')+'</div><div class="b1-legend-other"><span><i class="b1-line district"></i>'+b1t('Sempadan daerah','District boundary')+'</span><span><i class="b1-line state"></i>'+b1t('Negeri bersempadan','State boundary')+'</span><span><i class="b1-water"></i>'+b1t('Zon pesisiran pantai (3 batu nautika)','Coastal zone (3 nautical miles)')+'</span></div></aside></div><div class="b1-map-caption"><span><strong>'+b1t('Rajah 1.1 · Kawasan Kajian','Figure 1.1 · Study area')+'</strong><small>PLANMalaysia Selangor, 2023</small></span><button class="b1-secondary" type="button" data-action="district-map">'+b1t('Peta interaktif','Interactive map')+' ↗</button></div><p class="b1-small-note">'+b1t('Pelan asal dipaparkan sepenuhnya bersama petunjuk. Sempadan adalah indikatif.','The original plan is shown in full with its legend. Boundaries are indicative.')+'</p></article></section>'+
+ '<div class="b1-study-grid"><section class="b1-study-map"><h3 class="b1-section-title">'+b1t('Peta Kawasan Kajian (Rajah 1.1)','Study area map (Figure 1.1)')+'</h3><article class="b1-card b1-map-card"><div class="b1-map-composite"><figure class="b1-map-frame b1-map-full"><img src="assets/pelan/kawasan-kajian.jpg" alt="'+b1t('Rajah 1.1: Pelan rasmi kawasan kajian dan sempadan PBT Negeri Selangor','Figure 1.1: official study area and local authority boundaries in Selangor')+'"></figure><aside class="b1-legend"><h4>'+b1t('Petunjuk','Legend')+'</h4><span class="b1-legend-label">'+b1t('Pihak berkuasa tempatan','Local authorities')+'</span><div class="b1-legend-pbt">'+b1PbtLegend.map(r=>'<span><i style="background:'+r[1]+'"></i>'+r[0]+'</span>').join('')+'</div><div class="b1-legend-other"><span><i class="b1-line district"></i>'+b1t('Sempadan daerah','District boundary')+'</span><span><i class="b1-line state"></i>'+b1t('Negeri bersempadan','State boundary')+'</span><span><i class="b1-water"></i>'+b1t('Zon pesisiran pantai (3 batu nautika)','Coastal zone (3 nautical miles)')+'</span></div></aside></div><div class="b1-map-caption"><span><strong>'+b1t('Rajah 1.1 · Kawasan Kajian','Figure 1.1 · Study area')+'</strong><small>PLANMalaysia Selangor, 2023</small></span><button class="b1-secondary b1-expand-plan55" type="button" data-action="map" data-id="kawasan-kajian">'+icon(6)+' '+b1t('Besarkan peta penuh','Enlarge full plan')+' ↗</button></div><p class="b1-small-note">'+b1t('Pelan asal dipaparkan sepenuhnya bersama petunjuk. Sempadan adalah indikatif.','The original plan is shown in full with its legend. Boundaries are indicative.')+'</p></article></section>'+
  '<section class="b1-study-admin"><h3 class="b1-section-title">'+b1t('Sempadan & Struktur Pentadbiran','Boundaries & administration')+'</h3><article class="b1-card b1-border-card"><h4>'+b1t('Sempadan Geografi','Geographical boundaries')+'</h4><p>'+b1t('3 negeri dan 2 wilayah persekutuan bersempadan.','Borders 3 states and 2 federal territories.')+'</p><div class="b1-badges">'+['Perak','Pahang','Negeri Sembilan',b1t('WP Kuala Lumpur','FT Kuala Lumpur'),b1t('WP Putrajaya','FT Putrajaya')].map(n=>'<span>'+esc(n)+'</span>').join('')+'</div></article><article class="b1-card b1-district-card"><h4>'+b1t('Perincian Daerah & Pentadbiran','District & administrative details')+'</h4><p class="b1-table-guide">'+b1t('Pilih nama daerah untuk melihat perinciannya.','Select a district name to view its details.')+'</p><div class="b1-district-focus" id="b1-district-focus" aria-live="polite">'+b1DistrictFocus(0)+'</div><div class="b1-table-wrap"><table class="b1-table"><thead><tr><th scope="col">'+b1t('Daerah','District')+'</th><th scope="col">Mukim</th><th scope="col">'+b1t('Keluasan (ha)','Area (ha)')+'</th><th scope="col">PBT</th></tr></thead><tbody>'+b1Districts.map((d,i)=>'<tr data-b1-row="'+i+'" class="'+(i===0?'selected':'')+'"><th scope="row"><button type="button" class="b1-district-btn" data-b1-district="'+i+'" aria-pressed="'+(i===0?'true':'false')+'">'+esc(d[0])+' <span aria-hidden="true">›</span></button></th><td>'+d[1]+'</td><td>'+d[2]+'</td><td><strong>'+d[3]+'</strong><small>'+esc(d[4])+'</small></td></tr>').join('')+'</tbody><tfoot><tr><th scope="row">'+b1t('Jumlah negeri','State total')+'</th><td>54</td><td>792,116.09</td><td>12</td></tr></tfoot></table></div><p class="b1-small-note">'+b1t('PBT merentasi sempadan daerah; 12 ialah jumlah PBT unik. Keluasan Kuala Selangor menggunakan hlm. 23 (118,856.93 ha); Rajah 1.1 hlm. 25 memaparkan 118,858.63 ha.','Local authorities cross district boundaries; 12 is the unique total. Kuala Selangor area follows p. 23 (118,856.93 ha); Figure 1.1 on p. 25 shows 118,858.63 ha.')+'</p></article></section></div>';
 }
 function b1PhaseData(){
@@ -845,7 +882,7 @@ function b1Hierarchy(){
 }
 function b1DistrictFocus(i){
  const d=b1Districts[i],share=Number(d[2].replace(/,/g,''))/792116.09*100;
- return '<div class="b1-focus-top"><div><span>'+b1t('DAERAH DIPILIH','SELECTED DISTRICT')+'</span><h4>'+esc(d[0])+'</h4></div><button class="b1-focus-map" data-action="district-map" data-district="'+esc(d[0]==='Klang'?'Kelang':d[0])+'" type="button">'+icon(6)+' '+b1t('Lihat sempadan','View boundary')+' ↗</button></div><div class="b1-focus-metrics"><div><strong>'+d[2]+' <small>ha</small></strong><span>'+b1t('Keluasan','Area')+'</span></div><div><strong>'+d[1]+'</strong><span>Mukim</span></div><div><strong>'+d[3]+'</strong><span>PBT</span></div></div><div class="b1-share"><span>'+b1t('Bahagian daripada keluasan negeri','Share of state area')+'</span><strong>'+share.toFixed(1)+'%</strong></div><div class="b1-share-track"><i style="width:'+share.toFixed(2)+'%"></i></div><small class="b1-focus-pbt">'+b1t('PBT terlibat: ','Local authorities: ')+esc(d[4])+'</small>';
+ return '<div class="b1-focus-top"><div><span>'+b1t('DAERAH DIPILIH','SELECTED DISTRICT')+'</span><h4>'+esc(d[0])+'</h4></div><button class="b1-focus-map" data-action="district-map" data-district="'+esc(d[0]==='Klang'?'Kelang':d[0])+'" type="button">'+icon(6)+' '+b1t('Lihat peta GIS','View GIS map')+' ↗</button></div><div class="b1-focus-metrics"><div><strong>'+d[2]+' <small>ha</small></strong><span>'+b1t('Keluasan','Area')+'</span></div><div><strong>'+d[1]+'</strong><span>Mukim</span></div><div><strong>'+d[3]+'</strong><span>PBT</span></div></div><div class="b1-share"><span>'+b1t('Bahagian daripada keluasan negeri','Share of state area')+'</span><strong>'+share.toFixed(1)+'%</strong></div><div class="b1-share-track"><i style="width:'+share.toFixed(2)+'%"></i></div><small class="b1-focus-pbt">'+b1t('PBT terlibat: ','Local authorities: ')+esc(d[4])+'</small>';
 }
 function b1OfficialProcess(){
  const milestones=[
