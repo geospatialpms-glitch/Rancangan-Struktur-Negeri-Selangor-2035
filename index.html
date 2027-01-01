@@ -6,9 +6,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="theme-rsns.css?v=rsn-bab02-51">
+<link rel="stylesheet" href="theme-rsns.css?v=rsn-bab02-52">
 <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script defer src="data-rsns.js"></script><script defer src="language-rsns.js?v=8"></script><script defer src="story-rsns.js?v=rsn-bab02-51"></script>
+<script defer src="data-rsns.js"></script><script defer src="language-rsns.js?v=8"></script><script defer src="story-rsns.js?v=rsn-bab02-52"></script>
 </head>
 <body class="home-route">
 <a href="#main-content" class="skip-link">Langkau ke kandungan</a>
@@ -230,19 +230,26 @@
   const W=tex.width,H=tex.height;
   t.fillStyle="#eac16f";t.fillRect(0,0,W,H);
   t.fillStyle="#a54a5b";t.fillRect(0,0,W/2,H/2);t.fillRect(W/2,H/2,W/2,H/2);
-  const moon=document.createElement("canvas");moon.width=100;moon.height=100;
-  const m=moon.getContext("2d");
-  m.fillStyle="#fffdf5";m.beginPath();m.arc(48,50,43,0,Math.PI*2);m.fill();
-  m.globalCompositeOperation="destination-out";m.beginPath();m.arc(65,41,37,0,Math.PI*2);m.fill();
-  t.drawImage(moon,265,32,66,66);
-  t.fillStyle="#fffdf5";t.beginPath();
-  const cx=352,cy=65;
+  // Separate, proportion-preserving insignia: white crescent open to the right,
+  // and a regular five-point star with a right-facing tip, as on the state flag.
+  // Reference: Jabatan Penerangan Malaysia, Bendera Negeri dan Wilayah, p. 26.
+  const emblem=document.createElement("canvas");
+  emblem.width=260;emblem.height=208;
+  const e=emblem.getContext("2d");
+  e.fillStyle="#fffefa";
+  e.beginPath();e.arc(103,104,94,0,Math.PI*2);e.fill();
+  e.globalCompositeOperation="destination-out";
+  e.beginPath();e.arc(139,104,92,0,Math.PI*2);e.fill();
+  e.globalCompositeOperation="source-over";
+  e.fillStyle="#fffefa";e.beginPath();
+  // A regular pentagram, oriented towards the opening of the crescent.
+  const cx=188,cy=104,outer=59,inner=outer*(3-Math.sqrt(5))/2;
   for(let i=0;i<10;i++){
-    const a=-Math.PI/2+i*Math.PI/5,r=i%2?11.4:29;
+    const a=i*Math.PI/5,r=i%2?inner:outer;
     const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
-    if(i===0)t.moveTo(x,y);else t.lineTo(x,y);
+    if(i===0)e.moveTo(x,y);else e.lineTo(x,y);
   }
-  t.closePath();t.fill();
+  e.closePath();e.fill();
 
   const reduction=window.matchMedia("(prefers-reduced-motion: reduce)");
   let w=0,h=0,ratio=1,inView=false,raf=0,last=0,origin=0;
@@ -264,12 +271,12 @@
     ctx.clearRect(0,0,w,h);
     const fw=w*.99,fh=Math.min(w*.49,h*.94);
     const startX=w*.005,baseY=fh*.025;
-    const phase=seconds*1.6;
+    const phase=seconds*1.22;
     function shape(u){
       const f=TAU*1.46*u-phase;
-      const amp=.25+.75*u;
+      const amp=.14+.86*u;
       const x=startX+fw*(u+.009*Math.sin(f)*Math.sin(Math.PI*u));
-      const top=baseY+fh*(.055*amp*Math.sin(f)+.014*Math.sin(f*1.9+.6));
+      const top=baseY+fh*(.04*amp*Math.sin(f)+.009*Math.sin(f*1.9+.6));
       const height=fh*(.92+.044*Math.cos(f-.3)*amp+.013*Math.sin(f*2+.5));
       return {x,top,height,f};
     }
@@ -292,6 +299,15 @@
       if(sheen>.005){ctx.fillStyle="rgba(255,249,225,"+sheen.toFixed(3)+")";ctx.fillRect(dx,dy,dw,dh);}
       a=b;
     }
+    // Keep the shape and internal spacing stable on the upper red quarter.
+    // A small natural movement follows the cloth without scaling x/y independently.
+    const mark=shape(.255),nearLeft=shape(.235),nearRight=shape(.275);
+    const emblemH=Math.min(83,fw*.078,fh*.205),emblemW=emblemH*emblem.width/emblem.height;
+    const markY=mark.top+Math.max(6,Math.min(15,fh*.032))+emblemH/2;
+    const angle=Math.max(-.035,Math.min(.035,Math.atan2(nearRight.top-nearLeft.top,nearRight.x-nearLeft.x)*.32));
+    ctx.save();ctx.translate(mark.x,markY);ctx.rotate(angle);
+    ctx.drawImage(emblem,-emblemW/2,-emblemH/2,emblemW,emblemH);
+    ctx.restore();
     ctx.restore();
   }
   function tick(now){

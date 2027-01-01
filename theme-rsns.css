@@ -4058,3 +4058,72 @@ body.chapter-one-route .footer-source-links a[href*="19VA8PXdJJ-dIYwDzwRsj-fDcd4
 @container(max-width:510px){.b2-click-hint{font-size:13px;padding:8px 9px}.b2-trends .b2-trend-panel h3{font-size:20px}.b2-trends .b2-trend-bar strong.b2-bar-value{font-size:13.5px}.b2-trends .b2-trend-bar-label{font-size:12.7px;line-height:1.3}.b2-trends .b2-sector-panel .b2-trend-bar,.b2-trends .b2-land-bars .b2-trend-bar{grid-template-columns:minmax(96px,1fr) minmax(22px,.6fr) minmax(91px,auto);gap:5px}.b2-trends .b2-trend-bar-label>.b2-agenda-art{width:24px;height:24px}.b2-trends .b2-trend-insight{font-size:13.5px;padding:10px 11px}.b2-trends .b2-profile-grid button{padding:8px 6px;min-height:70px}.b2-trends .b2-profile-grid button small{font-size:12px}.b2-trends .b2-profile-grid button strong{font-size:20px}.b2-trends .b2-trend-poverty summary{padding:11px;flex-wrap:wrap;gap:9px}.b2-trend-poverty summary .b2-agenda-art{width:38px;height:38px;flex-basis:38px}.b2-trend-poverty .b2-poverty-open{flex:1 0 100%;min-height:40px}.b2-poverty-content{padding:10px}.b2-poverty-chart-row{grid-template-columns:1fr;gap:3px;padding:6px 9px}.b2-poverty-chart-row .b2-pbt-name{min-height:40px}.b2-poverty-chart-row .b2-pbt-logo{width:34px;height:34px;flex-basis:34px}.b2-poverty-bar-pair{padding:3px 2px 7px}.b2-poverty-total-cards>div{flex-basis:110px;padding:9px;gap:5px}.b2-poverty-total-cards strong{font-size:21px}.b2-poverty-total-cards span{font-size:12px}.b2-poverty-controls{width:100%}.b2-poverty-controls button{flex:1}.b2-trends .b2-map-open-row .b2-readable-cta{width:100%}.b2-trends .b2-trend-map-legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.b2-agenda-modal-visual{min-height:135px;max-height:175px;aspect-ratio:auto}.b2-agenda-modal-visual .b2-agenda-art{width:125px}.b2-agenda-explore .b2-topic-dots{max-width:145px}.b2-agenda-explore .b2-topic-nav{grid-template-columns:minmax(0,1fr) minmax(68px,1.15fr) minmax(0,1fr);gap:4px}.b2-agenda-explore .b2-topic-nav .btn{font-size:12px;padding:7px 8px}.b2-agenda-explore .b2-topic-modal-copy p{font-size:14.5px}.b2-map-tools>div{width:100%;justify-content:center}.b2-map-viewport{max-height:61dvh}#detail-dialog.b1-phase-dialog:has(.b2-map-detail) #dialog-body{padding:10px}}
 @media(prefers-reduced-motion:reduce){.b2-poverty-bar-pair .b2-track i{animation:none!important}.b2-map-image-button img,.b2-readable-cta,.b2-agenda-card .b2-agenda-more{transition:none!important}}
+
+/* Unified readable editorial headings and balanced supplementary Chapter 2.4 cards. */
+:root{--rsn-title:"Plus Jakarta Sans",Inter,Arial,sans-serif}
+/* Retain the formal masthead and opening cover; use the clearer display face
+   throughout browsable content, chapter headings and detail panels. */
+#home-view :is(h1,h2,h3,h4,h5),#story-chapters :is(h1,h2,h3,h4,h5),#dokumentasi :is(h1,h2,h3,h4,h5),#detail-dialog :is(h1,h2,h3,h4,h5){font-family:var(--rsn-title)!important;font-optical-sizing:auto;letter-spacing:-.018em;-webkit-text-stroke:0;font-weight:700}
+#story-chapters .b1-header h1{font-size:clamp(27px,2.55vw,39px);line-height:1.2;letter-spacing:-.035em;text-wrap:pretty}
+#story-chapters .b1-topic-heading h2{font-size:clamp(24px,2.15vw,32px);line-height:1.24;letter-spacing:-.026em;text-wrap:pretty}
+#story-chapters .chapter-head h1{font-weight:750;letter-spacing:-.03em;line-height:1.19}
+#story-chapters .subpage-head h2{line-height:1.26}
+#story-chapters :is(.b2-hero h3,.b1-feature h3){line-height:1.2;letter-spacing:-.026em}
+#story-chapters :is(.b1-section-title,.b2-trend-panel h3,.b2-chart-card h3,.b2-review-card h3,.b2-topic-title h3,.b2-panel h3){line-height:1.28}
+#story-chapters .b2-agenda-tabs strong{font-family:var(--rsn-title);font-size:clamp(17px,1.85vw,23px);font-weight:700;letter-spacing:-.024em}
+#story-chapters .b2-poverty-summary-text strong{font-family:var(--rsn-title);font-weight:700;letter-spacing:-.02em;line-height:1.27}
+#home-view .overview-top h2{font-size:clamp(23px,2.45vw,33px);line-height:1.2;letter-spacing:-.033em;text-wrap:balance}
+#home-view .bento-stats .stat-label{font-family:var(--rsn-title);font-size:clamp(12px,1.05vw,15px);font-weight:700;letter-spacing:.035em;line-height:1.3;-webkit-text-stroke:0}
+#home-view .bento-card-head{gap:8px}
+#home-view .chapter-section-heading h2{font-size:clamp(25px,2.6vw,34px);line-height:1.22;letter-spacing:-.03em}
+#home-view .chapter-carousel-copy h3{font-size:clamp(27px,3.2vw,45px);line-height:1.13;letter-spacing:-.035em;text-wrap:pretty}
+#detail-dialog .dialog-header h2{font-size:clamp(20px,2.1vw,27px);line-height:1.25;letter-spacing:-.024em;font-weight:700;text-wrap:pretty}
+#detail-dialog .b2-topic-modal-copy h3{font-size:clamp(19px,1.7vw,22px);line-height:1.32}
+#detail-dialog .b2-topic-action h4,#detail-dialog .b2-topic-context h4{font-size:15px;line-height:1.4;font-weight:700;letter-spacing:-.012em}
+/* The emblem is geometrically separate from the waving coloured cloth. Keep the
+   softly tinted flag to the right, away from the statistics heading. */
+.home-route .bento-flag-canvas{width:min(78%,1190px);right:-1%;top:0;opacity:.42}
+.home-route .bento-flag-plane{width:min(78%,1190px);right:-1%;top:-3%;opacity:.37}
+.bento-flag-emblem{display:block;left:25.5%;top:6%;width:clamp(66px,7.2vw,108px);height:auto;aspect-ratio:260/208;transform:translateX(-50%);transform-origin:center}
+.bento-flag-crescent{left:0;top:4%;width:73%;height:auto;aspect-ratio:1;border-radius:50%;background:#fffefa;-webkit-mask-image:radial-gradient(circle at 69% 50%,transparent 0 48%,#000 49%);mask-image:radial-gradient(circle at 69% 50%,transparent 0 48%,#000 49%)}
+.bento-flag-star{left:49%;top:20%;width:46%;aspect-ratio:1;transform:rotate(90deg);background:#fffefa}
+@media(max-width:850px){.home-route .bento-flag-canvas{width:78%;right:-10%;opacity:.34}.home-route .bento-flag-plane{width:78%;right:-10%;opacity:.30}}
+@media(max-width:560px){.home-route .bento-flag-canvas{width:88%;right:-25%;height:min(270px,100%);opacity:.25}.home-route .bento-flag-plane{width:92%;right:-25%;opacity:.23}.bento-flag-emblem{width:63px;top:6%}}
+/* 2.4 supplementary issues: equally sized cards with useful text and clear action. */
+.b2-other-topics{padding:18px;display:grid;gap:13px}
+.b2-other-heading{margin:0;gap:6px}
+#story-chapters .b2-other-heading h3{font-size:clamp(20px,1.75vw,24px);line-height:1.28}
+.b2-other-heading p{font-size:14px!important;line-height:1.55;color:#605448}
+.b2-other-topics>.b2-click-hint{margin:0}
+.b2-other-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch}
+.b2-other-grid .b2-other-card,.b2-other-grid .b2-other-card:nth-child(n+4),.b2-other-grid .b2-other-card:last-child{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:9px;grid-column:auto;padding:12px 10px;background:linear-gradient(160deg,#fffdf8,#f9f1df);text-align:left;border-radius:10px;min-height:190px;overflow:hidden;box-shadow:0 2px 6px #4a18220b}
+.b2-other-card-art{display:grid;place-items:center;min-height:68px;background:radial-gradient(ellipse at 50% 50%,#faf0d9,#fffaf0 73%);border-radius:8px;border:1px solid #eadbb9}
+.b2-other-card-art .b2-agenda-art{width:62px;height:62px;border:0;box-shadow:none;transition:transform .2s}
+.b2-other-card:hover .b2-other-card-art .b2-agenda-art{transform:scale(1.07)}
+.b2-other-card>span.b2-other-copy{display:flex;flex:1;flex-direction:column;gap:5px;min-width:0}
+.b2-other-copy strong{font-family:var(--rsn-title);font-size:14px;font-weight:750;line-height:1.32;color:#541d2b;min-height:2.65em}
+.b2-other-copy small{font-size:12.5px;line-height:1.45;color:#5d5144}
+.b2-other-card>span.b2-other-cta{display:flex;align-items:center;justify-content:space-between;min-height:33px;background:#5c2130;color:#fff9e8;border:1px solid #6f2e3e;border-radius:6px;padding:6px 9px;font-size:12px;line-height:1.3;font-weight:700;flex:0;margin-top:auto;gap:7px}
+.b2-other-cta i{font-style:normal;color:#f2d294;font-size:16px;line-height:1}
+.b2-other-card:hover .b2-other-cta,.b2-other-card:focus-visible .b2-other-cta{background:#773243}
+#detail-dialog.b1-phase-dialog:has(.b2-other-modal){width:min(870px,94vw)}
+.b2-other-modal .b2-topic-detail-layout{grid-template-columns:minmax(185px,.70fr) minmax(0,1.3fr);gap:18px;align-items:stretch}
+.b2-other-modal .b2-topic-aside{height:100%;align-content:stretch}
+.b2-other-modal .b2-topic-other-art{aspect-ratio:auto;min-height:230px;max-height:none;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:16px 10px;background:radial-gradient(ellipse at 50% 42%,#fffefa,#f3e8cb);overflow:hidden}
+.b2-other-modal .b2-topic-other-art .b2-agenda-art{width:min(77%,200px);height:auto;aspect-ratio:1;flex:none;border:0;box-shadow:none}
+.b2-other-modal .b2-topic-other-art small{display:inline-block;background:#f0dfb7;color:#795321;border:1px solid #e0ca94;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:750;line-height:1.35;text-align:center}
+.b2-other-modal .b2-other-modal-copy{gap:10px}
+.b2-other-modal .b2-other-modal-copy>p,.b2-other-modal .b2-topic-context p{font-size:15px;line-height:1.58;color:#4d443c}
+.b2-other-modal .b2-topic-context{margin-top:1px;padding-top:10px;border-top:1px solid #e5dac5}
+.b2-other-modal .b2-topic-action{margin:0;padding:11px 13px}
+.b2-other-modal .b2-topic-action li{font-size:14px;line-height:1.45;gap:9px}
+.b2-other-modal .b2-topic-action li>span:first-child{min-width:20px;height:20px;font-size:12px}
+.b2-other-modal .b2-other-detail-note{font-size:12px!important;line-height:1.45!important;color:#77694f!important;margin:0}
+.b2-other-modal .b2-topic-modal-source{font-size:12px}
+.b2-other-modal .b2-topic-progress{font-size:14px}
+.b2-other-modal .b2-topic-nav .btn{min-height:42px;font-size:13px}
+@container(max-width:1020px){.b2-other-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.b2-other-grid .b2-other-card{grid-column:span 2;display:grid;grid-template-columns:58px minmax(0,1fr);grid-template-rows:1fr auto;gap:9px;min-height:114px;align-items:center}.b2-other-grid .b2-other-card:nth-child(n+4),.b2-other-grid .b2-other-card:last-child{grid-column:span 3;display:grid;grid-template-columns:58px minmax(0,1fr);grid-template-rows:1fr auto;gap:9px;min-height:114px;align-items:center}.b2-other-card-art{min-height:62px;align-self:start}.b2-other-card-art .b2-agenda-art{width:53px;height:53px}.b2-other-copy strong{min-height:0}.b2-other-card>span.b2-other-cta{grid-column:1/-1}}
+@container(max-width:650px){.b2-other-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.b2-other-grid .b2-other-card,.b2-other-grid .b2-other-card:nth-child(n+4){grid-column:span 1;display:flex;min-height:190px;align-items:stretch}.b2-other-grid .b2-other-card:last-child{grid-column:1/-1;display:grid;grid-template-columns:70px minmax(0,1fr);min-height:0}.b2-other-card-art{align-self:stretch}.b2-other-copy strong{min-height:0}.b2-other-card>span.b2-other-cta{font-size:12px;min-height:36px}}
+@container(max-width:450px){.b2-other-topics{padding:12px;gap:10px}.b2-other-grid{grid-template-columns:1fr;gap:8px}.b2-other-grid .b2-other-card,.b2-other-grid .b2-other-card:nth-child(n+4),.b2-other-grid .b2-other-card:last-child{grid-column:1;display:grid;grid-template-columns:64px minmax(0,1fr);min-height:0;gap:8px;align-items:center;padding:10px}.b2-other-card-art{grid-row:span 2;min-height:68px}.b2-other-card>span.b2-other-cta{grid-column:2;font-size:12px}.b2-other-copy strong{font-size:14px}.b2-other-copy small{font-size:13px}}
+@media(max-width:650px){#story-chapters .b1-header h1{font-size:clamp(26px,6.4vw,31px);line-height:1.25}#story-chapters .b1-topic-heading h2{font-size:clamp(22px,5.5vw,27px);line-height:1.28}#detail-dialog .dialog-header h2{font-size:clamp(19px,4.7vw,23px);line-height:1.3}#home-view .overview-top h2{font-size:23px;text-wrap:pretty}#home-view .chapter-carousel-copy h3{font-size:clamp(25px,6vw,33px);line-height:1.15}.b2-other-modal .b2-topic-detail-layout{grid-template-columns:1fr;gap:13px}.b2-other-modal .b2-topic-other-art{min-height:140px;max-height:175px;height:auto;padding:9px;gap:7px}.b2-other-modal .b2-topic-other-art .b2-agenda-art{width:110px}.b2-other-modal .b2-other-modal-copy>p,.b2-other-modal .b2-topic-context p{font-size:14px}.b2-other-modal .b2-topic-action li{font-size:13.5px}.b2-other-modal .b2-topic-nav .btn{font-size:12px;padding:8px 9px}}
+@media(prefers-reduced-motion:reduce){.b2-other-card-art .b2-agenda-art{transition:none!important}}
