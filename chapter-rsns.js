@@ -7,7 +7,7 @@ const advE=x=>esc(advF(x));
 const advSource=(n,p)=>'<p class="adv-source">'+advT('Sumber: WARTA RS Negeri Selangor 2035 (Pengubahan) · Bab ','Source: Selangor State Structure Plan 2035 (Amendment) Gazette · Chapter ')+n+advT(', halaman PDF ',', PDF pages ')+esc(p)+'</p>';
 const advPhoto=(path)=>'assets/theme/'+path+'.webp';
 const advImages={
- city:'selangor-panorama-hd',growth:'bab02-photo-projek-8',industry:'bab02-photo-projek-1',port:'bab02-photo-isu-7',green:'bab02-photo-isu-5',agri:'bab02-photo-isu-3',digital:'bab02-photo-isu-6',homes:'bab02-photo-projek-3',rail:'bab02-photo-projek-6',river:'bab02-photo-projek-2',airport:'bab02-photo-projek-4',people:'bab02-real-other-5',water:'bab02-real-other-3',cost:'bab02-real-other-1',lowcarbon:'bab02-real-lowcarbon'
+ city:'selangor-panorama-hd',growth:'bab02-photo-projek-8',industry:'bab02-photo-projek-1',port:'bab02-photo-isu-7',green:'bab02-photo-isu-5',agri:'bab02-photo-isu-3',digital:'bab02-photo-isu-6',homes:'selangor-2035-konsep',rail:'bab02-photo-projek-6',river:'bab02-photo-projek-2',airport:'bab02-photo-projek-4',people:'bab02-real-other-5',water:'bab02-real-other-3',cost:'bab02-real-other-1',lowcarbon:'bab02-real-lowcarbon'
 };
 const advP=key=>advPhoto(advImages[key]||advImages.city);
 const advMeta={
